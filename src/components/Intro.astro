@@ -1,0 +1,113 @@
+---
+/**
+ * Entrada de marca: la firma original se escribe con sus propios trazos (primero «Almas», después «Lindas»),
+ * se sostiene un instante y viaja a su lugar definitivo en el header, mientras el fondo se disuelve hacia la página.
+ * Reutiliza el mismo calco y las mismas líneas centrales de la animación del header.
+ * Sólo en el inicio de cada propuesta, al entrar o recargar (no al volver desde una página interna).
+ * Con movimiento reducido no se muestra. Sin JS no se muestra. Si algo falla, se retira sola a los 4 s.
+ */
+import datos from '../assets/marca/firma-almas-lindas.json';
+const DUR = 1.45;
+const ritmo = (x: number) => 0.25 * x + 0.75 * (0.5 - 0.5 * Math.cos(Math.PI * x));
+const tramos = datos.tramos.map((t: { d: string; inicio: number; fin: number }) => {
+  const a = ritmo(t.inicio) * DUR;
+  const b = ritmo(t.fin) * DUR;
+  return { d: t.d, delay: (a + 0.15).toFixed(3), dur: Math.max(0.04, b - a).toFixed(3) };
+});
+const ancho = (datos.grosor * 2.1).toFixed(1);
+---
+<div class="intro" aria-hidden="true" data-intro>
+  <div class="intro-fondo"></div>
+  <svg class="intro-firma" viewBox={`0 0 ${datos.w} ${datos.h}`} width={datos.w} height={datos.h} focusable="false" data-intro-firma>
+    <defs>
+      <mask id="intro-mascara" maskUnits="userSpaceOnUse" x="-20" y="-20" width={datos.w + 40} height={datos.h + 40}>
+        <g fill="none" stroke="#fff" stroke-width={ancho} stroke-linecap="round" stroke-linejoin="round">
+          {tramos.map((t) => <path class="intro-tramo" d={t.d} pathLength="1" style={`--d:${t.delay}s;--t:${t.dur}s`} />)}
+        </g>
+      </mask>
+    </defs>
+    <path d={datos.contorno} fill="currentColor" mask="url(#intro-mascara)" />
+  </svg>
+</div>
+
+<script>
+  const raiz = document.documentElement;
+  const capa = document.querySelector<HTMLElement>('[data-intro]');
+  const firma = document.querySelector<SVGSVGElement>('[data-intro-firma]');
+  const fondo = capa?.querySelector<HTMLElement>('.intro-fondo');
+  if (raiz.classList.contains('intro') && capa && firma && fondo) {
+    let terminado = false;
+    const cerrar = () => {
+      if (terminado) return;
+      terminado = true;
+      raiz.classList.remove('intro');
+      raiz.classList.add('intro-listo');
+      capa.remove();
+    };
+    const viajar = () => {
+      if (terminado) return;
+      const destino = document.querySelector<HTMLElement>('.site-header .brand .firma');
+      const r0 = firma.getBoundingClientRect();
+      const r1 = destino?.getBoundingClientRect();
+      const fin = () => cerrar();
+      fondo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      if (r1 && r1.width) {
+        const s = r1.width / r0.width;
+        const dx = r1.left - r0.left;
+        const dy = r1.top - r0.top;
+        firma.animate(
+          [{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx}px,${dy}px) scale(${s})` }],
+          { duration: 680, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' },
+        ).finished.then(fin, fin);
+      } else {
+        firma.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished.then(fin, fin);
+      }
+    };
+    // escritura (~1,6 s) + pausa breve + viaje (~0,7 s)
+    const t = setTimeout(viajar, 1850);
+    const saltar = () => { clearTimeout(t); viajar(); };
+    capa.addEventListener('click', saltar);
+    addEventListener('keydown', saltar, { once: true });
+    setTimeout(cerrar, 4200);
+  } else {
+    capa?.remove();
+  }
+</script>
+
+<style>
+  .intro { display: none; }
+  :global(html.intro) .intro {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    cursor: pointer;
+    /* Red de seguridad: si el script no corre, la capa se retira sola */
+    animation: intro-retiro 0.4s 4.4s forwards;
+  }
+  .intro-fondo {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 80% at 50% 45%, #fffdfd 0%, var(--intro-bg, #f8f0f3) 70%, var(--intro-bg-2, #f3e3ea) 100%);
+  }
+  .intro-firma {
+    position: relative;
+    width: min(64vw, 440px);
+    height: auto;
+    color: var(--ink, #291e26);
+    transform-origin: 0 0;
+    will-change: transform;
+    overflow: visible;
+  }
+  .intro-tramo {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    animation: intro-escribir var(--t) linear var(--d) forwards;
+  }
+  @keyframes intro-escribir { to { stroke-dashoffset: 0; } }
+  @keyframes intro-retiro { to { opacity: 0; visibility: hidden; } }
+  :global(html.intro) { overflow: hidden; }
+  :global(html.intro .site-header .brand .firma) { opacity: 0; }
+</style>

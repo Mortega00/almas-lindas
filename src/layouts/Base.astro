@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import sansUrl from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
+import serifUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import serifItUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Intro from '../components/Intro.astro';
+import Icon from '../components/Icon.astro';
+import { waLink, mensajes } from '../lib/whatsapp';
+import { u, type Op } from '../lib/rutas';
+
+interface Props {
+  op: Op;
+  title: string;
+  description?: string;
+  /** Inicio de la propuesta: muestra la entrada animada de marca */
+  intro?: boolean;
+  waMensaje?: string;
+}
+const { op, title, description = 'Almas Lindas — Estética y formación profesional en Lomas de Zamora.', intro = false, waMensaje = mensajes.general() } = Astro.props;
+---
+<!doctype html>
+<html lang="es-AR" class={`op-${op.toLowerCase()}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Almas Lindas · Propuesta {op}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#fcfaf9" />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifItUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={u('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={u('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('rv');
+      })();
+    </script>
+    {intro && (
+      <script is:inline>
+        (function () {
+          var d = document.documentElement;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var n = performance.getEntriesByType('navigation')[0];
+          var tipo = n ? n.type : 'navigate';
+          if (tipo === 'back_forward') return;
+          var interna = false;
+          try {
+            var r = new URL(document.referrer);
+            interna = r.origin === location.origin && r.pathname !== location.pathname && r.pathname.indexOf(location.pathname) === 0;
+          } catch (e) {}
+          if (tipo === 'reload' || !interna) d.classList.add('intro');
+        })();
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {intro && <Intro />}
+    <Header op={op} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer op={op} />
+    <a class="volver" href={u('/')}><Icon name="grid" /><span><b>Propuesta {op}</b><span class="lg"> · </span><span class="lg">Ver las tres</span></span><span class="sr-only"> (volver al selector de propuestas)</span></a>
+    <a class="wa-float" href={waLink(waMensaje)} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp (se abre WhatsApp)"><Icon name="wa" /></a>
+    <script>
+      // Revelado una sola vez por bloque (umbral ~15 %). El contenido ya está visible sin JS.
+      if (document.documentElement.classList.contains('rv')) {
+        const io = new IntersectionObserver(
+          (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+          { threshold: 0.15, rootMargin: '0px 0px -4% 0px' },
+        );
+        document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

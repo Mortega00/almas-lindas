@@ -1,0 +1,12 @@
+---
+/** Firma manuscrita original de Almas Lindas (calco vectorial del logo de la clienta). Estática. */
+import clara from '../assets/marca/firma-almas-lindas-blanca.svg?url';
+import tinta from '../assets/marca/firma-almas-lindas-tinta.svg?url';
+import datos from '../assets/marca/firma-almas-lindas.json';
+interface Props { tono?: 'clara' | 'tinta'; alt?: string; class?: string; eager?: boolean }
+const { tono = 'tinta', alt = 'Almas Lindas', class: cls = '', eager = false } = Astro.props;
+---
+<img class:list={['firma', cls]} src={tono === 'clara' ? clara : tinta} width={datos.w} height={datos.h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+<style>
+  .firma { width: auto; height: var(--firma-h, 40px); aspect-ratio: 1038 / 414; }
+</style>

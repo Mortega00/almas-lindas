@@ -1,0 +1,121 @@
+---
+import Foto from '../Foto.astro';
+import Icon from '../Icon.astro';
+import { cursos, talleres } from '../../data/formacion';
+import { fotoDe } from '../../data/fotos';
+import { datosCortos, listaFechas } from '../../lib/capac';
+import { waLink, mensajes } from '../../lib/whatsapp';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('A');
+const fechas = listaFechas();
+const conFecha = fechas.filter((f) => f.fecha);
+const aConfirmar = fechas.filter((f) => !f.fecha);
+const grupos = [
+  { id: 'cursos', titulo: 'Cursos', bajada: 'Formaciones completas para aprender un oficio, con práctica desde la primera clase.', items: cursos },
+  { id: 'talleres', titulo: 'Talleres', bajada: 'Una técnica puntual, en pocas clases, para sumar a lo que ya hacés o empezar a trabajar.', items: talleres },
+];
+---
+<section class="wrap af-head">
+  <p class="kicker">Formación</p>
+  <h1 class="af-h1">Cursos y <em>talleres</em></h1>
+  <p class="af-intro">Todos presenciales, en grupos reducidos y con práctica en el salón. Elegí por especialidad o escribinos y te orientamos.</p>
+  <nav class="af-saltos" aria-label="En esta página">
+    <a href="#cursos">Cursos</a><a href="#talleres">Talleres</a><a href="#fechas">Próximas fechas</a>
+  </nav>
+</section>
+
+{grupos.map((g) => (
+  <section class="wrap af-grupo" id={g.id}>
+    <header class="af-g-head" data-r="up">
+      <h2 class="af-h2">{g.titulo}</h2>
+      <p>{g.bajada}</p>
+    </header>
+    <ol class="af-lista">
+      {g.items.map((c, i) => (
+        <li data-r="up" style={`--i:${i % 4}`}>
+          <a href={r.ficha(c.slug)} class="af-fila">
+            <span class="af-n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="af-nombre"><strong>{c.nombre}</strong><small>{c.nivel}</small></span>
+            <span class="af-datos">{datosCortos(c)}</span>
+            <span class="af-thumb media"><Foto id={fotoDe(c.slug)} sizes="160px" widths={[240, 400]} rotulo={false} /></span>
+            <Icon name="arrow" class="af-flecha" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+))}
+
+<section class="af-fechas" id="fechas">
+  <div class="wrap af-fechas-in">
+    <div data-r="up">
+      <h2 class="af-h2">Próximas <em>fechas</em></h2>
+      <p>Inicios publicados por Almas Lindas. Días, horarios y lugares disponibles se confirman por WhatsApp.</p>
+    </div>
+    <div>
+      <ul class="af-fl">
+        {conFecha.map((f) => (
+          <li data-r="up"><a href={r.ficha(f.slug)}><span class="af-dia"><b>{f.dia}</b>{f.mes}</span><span><strong>{f.nombre}</strong><small>{f.detalle}</small></span><Icon name="arrow" /></a></li>
+        ))}
+      </ul>
+      {aConfirmar.length > 0 && (
+        <p class="af-confirmar"><strong>Fecha a confirmar:</strong> {aConfirmar.map((f, i) => (<>{i > 0 && ', '}<a href={r.ficha(f.slug)}>{f.nombre}</a></>))}.</p>
+      )}
+    </div>
+  </div>
+</section>
+
+<section class="wrap af-orienta" data-r="up">
+  <h2 class="af-h2">¿No sabés por dónde <em>empezar</em>?</h2>
+  <p>Contanos qué te gustaría hacer y te recomendamos el curso o taller indicado.</p>
+  <a class="btn" href={waLink(mensajes.orientacion())} target="_blank" rel="noopener"><Icon name="wa" /><span>Pedir orientación</span></a>
+</section>
+
+<style>
+  .af-h1 { font-family: var(--f-display); font-weight: 360; font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.8rem); line-height: 1; letter-spacing: -.03em; margin-bottom: var(--s-5); }
+  .af-h2 { font-family: var(--f-display); font-weight: 380; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem); line-height: 1.05; letter-spacing: -.025em; margin-bottom: var(--s-3); }
+  .af-h1 em, .af-h2 em { font-style: italic; color: var(--magenta); }
+  .af-head { padding-block: var(--s-8) var(--s-7); }
+  .af-intro { font-size: var(--t-lg); max-width: 48ch; }
+  .af-saltos { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); }
+  .af-saltos a { font-size: var(--t-sm); font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-block: .5em; transition: color .2s var(--ease), border-color .2s var(--ease); }
+  .af-saltos a:hover { color: var(--magenta); border-color: var(--magenta); }
+  .af-grupo { padding-block: var(--s-7); scroll-margin-top: calc(var(--header-h) + 8px); }
+  .af-g-head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .af-g-head p { color: var(--muted); margin: 0; }
+  .af-lista { list-style: none; border-top: 1px solid var(--ink); }
+  .af-fila { display: grid; grid-template-columns: 2.2rem 1fr 64px; grid-template-areas: 'n nombre thumb' 'n datos thumb'; column-gap: var(--s-4); row-gap: .2rem; align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; color: var(--text); }
+  .af-n { grid-area: n; align-self: start; font-family: var(--f-display); color: var(--magenta); padding-top: .15em; }
+  .af-nombre { grid-area: nombre; display: grid; }
+  .af-nombre strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.85rem); line-height: 1.15; color: var(--ink); transition: color .2s var(--ease); }
+  .af-nombre small { font-size: var(--t-sm); color: var(--muted); }
+  .af-datos { grid-area: datos; font-size: var(--t-sm); color: var(--text); }
+  .af-thumb { grid-area: thumb; aspect-ratio: 1; }
+  .af-flecha { display: none; }
+  .af-fila:hover .af-nombre strong { color: var(--magenta); }
+  @media (min-width: 900px) {
+    .af-fila { grid-template-columns: 3rem minmax(0, 1.4fr) minmax(0, 1fr) 132px 28px; grid-template-areas: 'n nombre datos thumb flecha'; column-gap: var(--s-6); padding: var(--s-5) 0; }
+    .af-thumb { aspect-ratio: 4 / 3; filter: saturate(.2); opacity: .75; transition: filter .4s var(--ease), opacity .4s var(--ease); }
+    .af-fila:hover .af-thumb, .af-fila:focus-visible .af-thumb { filter: none; opacity: 1; }
+    .af-flecha { display: block; grid-area: flecha; width: 22px; height: 22px; color: var(--magenta); transition: transform .22s var(--ease); }
+    .af-fila:hover .af-flecha { transform: translateX(4px); }
+    .af-g-head { grid-template-columns: 1fr 1fr; align-items: end; }
+  }
+  .af-fechas { margin-top: var(--s-8); background: var(--paper-2); padding-block: var(--s-9); scroll-margin-top: var(--header-h); }
+  .af-fechas-in { display: grid; gap: var(--s-6); }
+  .af-fechas-in > div:first-child p { color: var(--muted); max-width: 40ch; }
+  .af-fl { list-style: none; border-top: 1px solid var(--line-strong); }
+  .af-fl a { display: grid; grid-template-columns: 4rem 1fr 22px; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; color: var(--text); }
+  .af-dia { display: grid; justify-items: start; line-height: 1; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .af-dia b { font-family: var(--f-display); font-weight: 400; font-size: 2rem; color: var(--magenta); letter-spacing: 0; margin-bottom: .15em; }
+  .af-fl strong { display: block; color: var(--ink); }
+  .af-fl small { color: var(--muted); font-size: var(--t-sm); }
+  .af-fl :global(svg) { width: 20px; height: 20px; color: var(--magenta); transition: transform .2s var(--ease); }
+  .af-fl a:hover :global(svg) { transform: translateX(4px); }
+  .af-fl a:hover strong { color: var(--magenta); }
+  .af-confirmar { margin-top: var(--s-5); font-size: var(--t-sm); color: var(--muted); }
+  .af-confirmar a { color: var(--ink); }
+  @media (min-width: 900px) { .af-fechas-in { grid-template-columns: 5fr 7fr; gap: var(--s-9); } }
+  .af-orienta { padding-block: var(--s-9); text-align: center; display: grid; justify-items: center; }
+  .af-orienta p { color: var(--muted); }
+</style>

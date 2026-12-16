@@ -1,0 +1,214 @@
+---
+/** Propuesta A — Editorial y premium. Fotografía protagonista, serifa amplia, cortes rectos y ritmo de revista. */
+import Foto from '../Foto.astro';
+import Icon from '../Icon.astro';
+import { negocio } from '../../data/negocio';
+import { waLink, mensajes } from '../../lib/whatsapp';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('A');
+---
+<section class="a-hero">
+  <div class="wrap a-hero-in">
+    <div class="a-hero-txt">
+      <p class="kicker">Estética &amp; Formación</p>
+      <h1 class="a-h1">Estética y formación <em>profesional</em></h1>
+      <p class="a-bajada">Tratamientos de estética, cursos y talleres presenciales con práctica en salón.</p>
+      <div class="btn-row">
+        <a class="btn" href={r.tratamientos}>Explorar tratamientos</a>
+        <a class="btn btn--ghost" href={r.formacion}>Ver cursos y talleres</a>
+      </div>
+    </div>
+    <div class="a-hero-dip">
+      <figure class="a-dip a-dip--1">
+        <a class="media zoom a-hero-media" href={r.tratamientos} tabindex="-1" aria-hidden="true"><Foto id="facial-brocha" priority sizes="(min-width: 960px) 40vw, 50vw" widths={[400, 700, 1000, 1400]} position="50% 30%" /></a>
+        <figcaption><span>01</span> Estética</figcaption>
+      </figure>
+      <figure class="a-dip a-dip--2">
+        <a class="media zoom a-hero-media" href={r.formacion} tabindex="-1" aria-hidden="true"><Foto id="barberia-fade-terminacion" sizes="(min-width: 960px) 28vw, 50vw" widths={[400, 700, 1000]} position="50% 40%" /></a>
+        <figcaption><span>02</span> Formación</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="a-ramas" aria-label="Qué podés hacer en Almas Lindas">
+  <article class="wrap a-rama a-rama--est">
+    <a class="a-rama-img media zoom" href={r.tratamientos} data-r="clip" tabindex="-1" aria-hidden="true">
+      <Foto id="facial-espuma" sizes="(min-width: 960px) 58vw, 100vw" position="50% 42%" />
+    </a>
+    <div class="a-rama-txt" data-r="up">
+      <p class="kicker">Estética</p>
+      <h2 class="a-h2">Tratamientos para tu piel, tus cejas y tu <em>cabello</em></h2>
+      <p>Faciales, cejas, capilares, labios y corporales, en gabinete y con productos profesionales.</p>
+      <a class="link-arrow" href={r.tratamientos}>Ver tratamientos <Icon name="arrow" /></a>
+    </div>
+  </article>
+
+  <article class="a-rama a-rama--for">
+    <div class="wrap a-rama-for-in">
+      <div class="a-rama-txt" data-r="up">
+        <p class="kicker">Formación</p>
+        <h2 class="a-h2">Cursos y talleres con <em>práctica real</em> desde la primera clase</h2>
+        <p>Peluquería, barbería, colorimetría y cosmetología, en grupos reducidos y con certificación según cada programa.</p>
+        <ul class="a-accesos">
+          <li><a href={`${r.formacion}#cursos`}><span>Cursos</span><small>Formaciones de uno a nueve meses</small><Icon name="arrow" /></a></li>
+          <li><a href={`${r.formacion}#talleres`}><span>Talleres</span><small>Una técnica puntual, en pocas clases</small><Icon name="arrow" /></a></li>
+        </ul>
+        <a class="a-fechas" href={`${r.formacion}#fechas`}>Ver próximas fechas</a>
+      </div>
+      <figure class="a-rama-img media" data-r="clip">
+        <Foto id="colorimetria-aplicacion-alumna" sizes="(min-width: 960px) 40vw, 100vw" />
+        <figcaption>Práctica de colorimetría en el salón</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<section class="a-trabajos" id="trabajos">
+  <div class="wrap">
+    <div class="a-trab-head" data-r="up">
+      <h2 class="a-h2">Trabajos <em>reales</em></h2>
+      <p>Resultados hechos en Almas Lindas.</p>
+    </div>
+    <div class="a-trab-grid">
+      <figure class="t-cap" data-r="up" style="--i:0">
+        <div class="media zoom"><Foto id="servicio-capilar-resultado" sizes="(min-width: 960px) 34vw, 100vw" position="50% 35%" /></div>
+        <figcaption><strong>Capilar</strong> Tratamiento con terminación lacia</figcaption>
+      </figure>
+      <figure class="t-cej" data-r="up" style="--i:1">
+        <div class="media zoom"><Foto id="servicio-cejas-laminado" sizes="(min-width: 960px) 50vw, 100vw" widths={[480, 819]} /></div>
+        <figcaption><strong>Cejas</strong> Laminado y diseño a medida</figcaption>
+      </figure>
+    </div>
+    <a class="link-arrow" href={`${r.gaby}#trabajos`}>Ver más trabajos <Icon name="arrow" /></a>
+  </div>
+</section>
+
+<section class="wrap a-gaby">
+  <div class="a-gaby-txt" data-r="up">
+    <p class="kicker">Quién está detrás</p>
+    <h2 class="a-h2 a-gaby-h">Almas Lindas es el espacio de <em>Gaby Coronel</em></h2>
+    <p>Gaby es directora y docente de Almas Lindas. Conocé cómo trabaja, el salón y la comunidad que se formó en sus clases.</p>
+    <a class="btn btn--ghost" href={r.gaby}>Conocer a Gaby</a>
+  </div>
+  <figure class="a-gaby-media media" data-r="clip">
+    <Foto id="practica-guiada-docente-color" sizes="(min-width: 960px) 40vw, 100vw" />
+    <figcaption>Clase práctica en el salón</figcaption>
+  </figure>
+</section>
+
+<section class="a-visita" id="visita">
+  <div class="wrap a-visita-in" data-r="up">
+    <div>
+      <p class="kicker">Visitanos</p>
+      <p class="a-dir">{negocio.direccion.calle}, {negocio.direccion.localidad}</p>
+      <p class="a-ref">A dos cuadras de la estación · {negocio.direccion.entreCalles}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span>Cómo llegar</span></a>
+      <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Consultar por WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .a-h2 { font-family: var(--f-display); font-weight: 380; font-size: clamp(1.9rem, 1.4rem + 2vw, 3.1rem); line-height: 1.06; letter-spacing: -.025em; }
+  .a-h2 em, .a-h1 em { font-style: italic; color: var(--magenta); font-weight: 360; }
+
+  /* Hero: texto y una sola foto, sin caja rígida de 100vh */
+  .a-hero { overflow-x: clip; padding-block: var(--s-6) var(--s-8); background: linear-gradient(180deg, var(--paper) 55%, var(--paper-2) 100%); }
+  .a-hero-in { display: grid; gap: var(--s-6); }
+  .a-h1 { font-family: var(--f-display); font-weight: 360; font-size: clamp(2.5rem, 1.4rem + 5vw, 6.6rem); line-height: .98; letter-spacing: -.035em; margin-bottom: var(--s-5); max-width: 11ch; }
+  .a-bajada { font-size: var(--t-lg); max-width: 34ch; color: var(--text); margin-bottom: var(--s-6); }
+  .a-hero-dip { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--s-4); align-items: start; }
+  .a-dip { margin: 0; }
+  .a-hero-media { display: block; aspect-ratio: 4 / 5; background: var(--petalo); }
+  .a-dip--2 { margin-top: var(--s-8); }
+  .a-dip figcaption { display: flex; gap: .7em; align-items: baseline; margin-top: var(--s-3); font-family: var(--f-display); font-size: var(--t-lg); color: var(--ink); }
+  .a-dip figcaption span { font-family: var(--f-sans); font-size: var(--t-xs); letter-spacing: .12em; color: var(--magenta); }
+  @media (prefers-reduced-motion: no-preference) {
+    .a-hero-media :global(img) { animation: a-encuadre 1.6s var(--ease) both; }
+    :global(html.intro) .a-hero-media :global(img) { animation-play-state: paused; }
+    @keyframes a-encuadre { from { transform: scale(1.07); } }
+    .a-hero-txt > * { animation: a-sube .5s var(--ease) both; }
+    .a-hero-txt > :nth-child(3) { animation-delay: .08s; }
+    .a-hero-txt > :nth-child(4) { animation-delay: .16s; }
+    :global(html.intro) .a-hero-txt > * { animation-play-state: paused; }
+    @keyframes a-sube { from { opacity: .001; transform: translateY(12px); } }
+  }
+  /* Escritorio: titular editorial a lo ancho y una foto panorámica a sangre debajo */
+  @media (min-width: 960px) {
+    .a-hero { padding-block: var(--s-7) 0; }
+    .a-hero-txt { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-8); align-items: end; }
+    .a-hero-txt .kicker { grid-column: 1 / -1; }
+    .a-h1 { grid-column: 1 / -1; max-width: none; margin-bottom: var(--s-6); }
+    .a-bajada { margin: 0; align-self: center; }
+    .a-hero-txt .btn-row { justify-self: end; }
+    .a-hero { padding-bottom: var(--s-9); }
+    .a-hero-dip { grid-template-columns: 7fr 5fr; gap: var(--s-7); margin-top: var(--s-4); }
+    .a-dip--1 .a-hero-media { aspect-ratio: 1 / 1; }
+    .a-dip--2 { margin-top: var(--s-9); }
+    .a-dip--2 .a-hero-media { aspect-ratio: 4 / 4.4; }
+  }
+
+  /* Dos ramas: escenas alternadas de distinta escala */
+  .a-ramas { padding-block: var(--s-9) 0; }
+  .a-rama-txt p:not(.kicker) { font-size: var(--t-lg); max-width: 40ch; }
+  .a-rama--est { display: grid; gap: var(--s-6); align-items: end; }
+  .a-rama--est .a-rama-img { aspect-ratio: 3 / 2; display: block; }
+  .a-rama-img figcaption, .a-gaby-media figcaption { position: absolute; left: 0; bottom: 0; padding: .5em .9em; background: var(--paper); font-size: var(--t-xs); color: var(--muted); }
+  @media (min-width: 960px) {
+    .a-rama--est { grid-template-columns: 7fr 5fr; gap: 0; }
+    .a-rama--est .a-rama-txt { background: var(--paper); padding: var(--s-7) 0 var(--s-2) var(--s-7); margin-left: calc(-1 * var(--s-9)); position: relative; }
+  }
+  .a-rama--for { margin-top: var(--s-9); background: var(--paper-2); padding-block: var(--s-9); }
+  .a-rama-for-in { display: grid; gap: var(--s-7); align-items: center; }
+  .a-rama--for .a-rama-img { aspect-ratio: 4 / 5; }
+  .a-accesos { list-style: none; margin: var(--s-6) 0 var(--s-4); border-top: 1px solid var(--line-strong); max-width: 30rem; }
+  .a-accesos a { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; color: var(--ink); }
+  .a-accesos span { font-family: var(--f-display); font-size: 1.6rem; line-height: 1.1; transition: color .2s var(--ease); }
+  .a-accesos small { grid-column: 1; color: var(--muted); font-size: var(--t-sm); }
+  .a-accesos :global(svg) { grid-row: 1 / span 2; grid-column: 2; width: 22px; height: 22px; color: var(--magenta); transition: transform .22s var(--ease); }
+  .a-accesos a:hover span { color: var(--magenta); }
+  .a-accesos a:hover :global(svg) { transform: translateX(4px); }
+  .a-fechas { font-size: var(--t-sm); color: var(--muted); text-underline-offset: .3em; display: inline-block; padding-block: .6em; }
+  .a-fechas:hover { color: var(--magenta); }
+  @media (min-width: 960px) {
+    .a-rama-for-in { grid-template-columns: 5fr 6fr; gap: var(--s-9); }
+  }
+
+  /* Trabajos: única banda ciruela, breve */
+  .a-trabajos { background: #3b2533; color: #ecdde4; padding-block: var(--s-9); }
+  .a-trabajos .a-h2 { color: #fffdfd; margin: 0; }
+  .a-trabajos .a-h2 em { color: #f3c6d9; }
+  .a-trab-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-7); }
+  .a-trab-head p { margin: 0; color: #d9c6cf; }
+  .a-trab-grid { display: grid; gap: var(--s-6); margin-bottom: var(--s-6); }
+  .t-cap .media { aspect-ratio: 3 / 4; }
+  .t-cej .media { aspect-ratio: 819 / 337; }
+  .a-trab-grid figcaption { margin-top: var(--s-3); font-size: var(--t-sm); color: #d9c6cf; }
+  .a-trab-grid strong { color: #fffdfd; margin-right: .5em; font-weight: 600; }
+  .a-trabajos .link-arrow { color: #f3c6d9; }
+  .a-trabajos .link-arrow:hover { color: #fffdfd; }
+  .a-trabajos :global(:focus-visible) { outline-color: var(--rosa); }
+  @media (min-width: 760px) {
+    .a-trab-grid { grid-template-columns: 5fr 7fr; align-items: end; gap: var(--s-7); }
+    .t-cap { max-width: 420px; }
+  }
+
+  /* Gaby */
+  .a-gaby { display: grid; gap: var(--s-7); align-items: center; padding-block: var(--s-9); }
+  .a-gaby-h { max-width: 16ch; }
+  .a-gaby-txt p:not(.kicker) { font-size: var(--t-lg); max-width: 42ch; margin-bottom: var(--s-6); }
+  .a-gaby-media { aspect-ratio: 4 / 5; }
+  @media (min-width: 960px) {
+    .a-gaby { grid-template-columns: 7fr 5fr; gap: var(--s-9); }
+  }
+
+  /* Visita */
+  .a-visita { border-top: 1px solid var(--line-strong); padding-block: var(--s-8); }
+  .a-visita-in { display: grid; gap: var(--s-6); align-items: end; }
+  .a-dir { font-family: var(--f-display); font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.7rem); line-height: 1.1; color: var(--ink); margin: 0 0 var(--s-2); }
+  .a-ref { color: var(--muted); margin: 0; }
+  @media (min-width: 960px) { .a-visita-in { grid-template-columns: 1fr auto; } }
+</style>

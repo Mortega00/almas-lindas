@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import Firma from './Firma.astro';
+import { negocio } from '../data/negocio';
+import { cursos, talleres } from '../data/formacion';
+import { waLink, mensajes } from '../lib/whatsapp';
+import { rutasOp, type Op } from '../lib/rutas';
+const { op } = Astro.props as { op: Op };
+const r = rutasOp(op);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-top">
+      <a class="f-logo" href={r.inicio} aria-label="Almas Lindas, inicio"><Firma tono="clara" alt="" /></a>
+      <p class="f-claim">Estética y formación profesional, con práctica real en el salón.</p>
+      <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Escribinos por WhatsApp</span></a>
+    </div>
+    <div class="f-grid">
+      <nav aria-label="Cursos">
+        <p class="f-h">Cursos</p>
+        <ul>{cursos.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Talleres y tratamientos">
+        <p class="f-h">Talleres</p>
+        <ul>{talleres.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
+        <p class="f-h f-h2">Estética</p>
+        <ul><li><a href={r.tratamientos}>Tratamientos</a></li></ul>
+      </nav>
+      <nav aria-label="Almas Lindas">
+        <p class="f-h">Almas Lindas</p>
+        <ul>
+          <li><a href={r.gaby}>Nosotros</a></li>
+          <li><a href={r.trabajos}>Trabajos</a></li>
+          <li><a href={r.contacto}>Contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="f-h">Visitanos</p>
+        <address>{negocio.direccion.calle}, {negocio.direccion.entreCalles}<br />{negocio.direccion.localidad}</address>
+        <ul>
+          <li><a href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Cómo llegar</a></li>
+          <li><a href={negocio.instagram.url} target="_blank" rel="noopener"><Icon name="ig" /> @{negocio.instagram.usuario}</a></li>
+          <li><a href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /> {negocio.whatsapp.visible}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-legal">
+      <p>© 2026 Almas Lindas — Estética &amp; Formación</p>
+      <p>Certificaciones avaladas por la {negocio.certificadora}, según cada programa.</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--negro); color: #e9dbe2; padding-top: var(--s-9); font-size: var(--t-sm); }
+  .f-top { display: grid; gap: var(--s-5); align-items: center; padding-bottom: var(--s-7); border-bottom: 1px solid var(--line-dark); }
+  .f-logo :global(.firma) { --firma-h: 64px; }
+  .f-claim { font-family: var(--f-display); font-size: var(--t-h3); line-height: 1.25; color: #fffdfd; margin: 0; max-width: 24ch; }
+  .f-top .btn { --bg: var(--rosa); --fg: var(--ink); justify-self: start; }
+  .f-top .btn:hover { --bg: #f6e8ee; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--s-6); padding-block: var(--s-7); }
+  .f-h { font-weight: 600; color: var(--rosa); margin-bottom: var(--s-3); }
+  .f-h2 { margin-top: var(--s-6); }
+  ul { list-style: none; display: grid; gap: .1rem; }
+  a:not(.btn) { display: inline-flex; align-items: center; gap: .55em; min-height: 36px; color: #fffdfd; text-decoration: none; transition: color .2s var(--ease); }
+  a:not(.btn):hover { color: var(--rosa); }
+  a :global(svg) { width: 17px; height: 17px; color: var(--rosa); }
+  address { font-style: normal; color: #d9c6cf; line-height: 1.7; margin-bottom: var(--s-3); }
+  .f-legal { border-top: 1px solid var(--line-dark); padding-top: var(--s-5); display: grid; gap: var(--s-1); font-size: var(--t-xs); color: #d9c6cf; }
+  .f-legal p { margin: 0; max-width: none; }
+  .site-footer :global(:focus-visible) { outline-color: var(--rosa); }
+  @media (min-width: 960px) {
+    .f-top { grid-template-columns: auto 1fr auto; gap: var(--s-7); }
+    .f-grid { grid-template-columns: repeat(4, 1fr); }
+    .f-legal { grid-template-columns: 1fr auto; }
+  }
+</style>

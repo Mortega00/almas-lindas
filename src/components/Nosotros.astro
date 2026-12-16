@@ -1,0 +1,185 @@
+---
+/**
+ * Nosotros / Conocé a Gaby — compartido por las tres propuestas, con composición propia de cada una.
+ * Sólo datos verificados: rol publicado por la cuenta oficial, condiciones de cursada de los programas,
+ * fotos reales del salón y dos fragmentos textuales de opiniones de Google con enlace para verificar.
+ * El retrato de Gaby está pendiente: se reserva su lugar en lugar de usar una foto de otra persona.
+ */
+import Foto from './Foto.astro';
+import Firma from './Firma.astro';
+import Icon from './Icon.astro';
+import { negocio } from '../data/negocio';
+import { resenasPublicas, resenasFuente } from '../data/resenas';
+import { waLink, mensajes } from '../lib/whatsapp';
+import { rutasOp, type Op } from '../lib/rutas';
+import type { FotoId } from '../data/fotos';
+
+const { op } = Astro.props as { op: Op };
+const r = rutasOp(op);
+const v = op.toLowerCase();
+const metodo = [
+  { t: 'Práctica desde el inicio', d: 'Se aprende en el salón, con modelos y herramientas profesionales.' },
+  { t: 'Grupos reducidos', d: 'Cada programa tiene un cupo máximo para acompañar a cada alumna y alumno.' },
+  { t: 'Acompañamiento personalizado', d: 'Los programas incluyen material de estudio y acompañamiento personalizado.' },
+  { t: 'Certificación avalada', d: `Según cada programa, por la ${negocio.certificadora}.` },
+];
+const trabajos: { id: FotoId; t: string; grupo: 'Resultado' | 'Práctica' }[] = [
+  { id: 'servicio-capilar-resultado', t: 'Tratamiento capilar', grupo: 'Resultado' },
+  { id: 'servicio-cejas-perfilado', t: 'Diseño y perfilado de cejas', grupo: 'Resultado' },
+  { id: 'barberia-fade-terminacion', t: 'Degradado en la práctica de barbería', grupo: 'Práctica' },
+  { id: 'practica-peluqueria-salon', t: 'Práctica de peluquería con docente', grupo: 'Práctica' },
+  { id: 'colorimetria-clase-teorica-estrella', t: 'Clase teórica de colorimetría', grupo: 'Práctica' },
+  { id: 'barberia-practica-dos-alumnos', t: 'Práctica de barbería con modelos', grupo: 'Práctica' },
+];
+---
+<div class={`nos nos--${v}`}>
+  <section class="wrap nos-hero">
+    <div class="nos-hero-txt">
+      <p class="kicker">Nosotros</p>
+      <h1 class="nos-h1">Conocé a <em>Gaby</em></h1>
+      <p class="nos-lead">{negocio.gaby.nombre} es directora y docente de Almas Lindas. Detrás de cada clase y cada tratamiento del espacio está su manera de trabajar.</p>
+      <div class="btn-row">
+        <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Escribile a Gaby</span></a>
+        <a class="btn btn--ghost" href={r.formacion}>Ver cursos y talleres</a>
+      </div>
+    </div>
+    <figure class="nos-retrato" aria-label="Espacio reservado para el retrato de Gaby">
+      <Firma alt="" />
+      <figcaption>Espacio reservado para el retrato de Gaby</figcaption>
+    </figure>
+  </section>
+
+  <section class="nos-metodo">
+    <div class="wrap">
+      <h2 class="nos-h2" data-r="up">Cómo se <em>trabaja</em></h2>
+      <ol class="nos-m-lista">
+        {metodo.map((m, i) => (<li data-r="up" style={`--i:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><h3>{m.t}</h3><p>{m.d}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap nos-salon">
+    <div class="nos-salon-txt" data-r="up">
+      <h2 class="nos-h2">El <em>salón</em></h2>
+      <p>Un mismo espacio para los tratamientos y las clases: puestos de trabajo, espejos y luz natural, {negocio.direccion.referencia}.</p>
+    </div>
+    <figure class="media nos-s1" data-r="clip"><Foto id="instalaciones-salon-ventanal" sizes="(min-width: 960px) 60vw, 100vw" /></figure>
+    <figure class="media nos-s2" data-r="clip"><Foto id="instalaciones-salon-vista-general" sizes="(min-width: 960px) 40vw, 100vw" /></figure>
+  </section>
+
+  <section class="nos-trabajos" id="trabajos">
+    <div class="wrap">
+      <h2 class="nos-h2" data-r="up">Trabajos y <em>prácticas</em></h2>
+      <p class="nos-sub" data-r="up">Resultados de tratamientos y momentos de clase, todos en Almas Lindas.</p>
+      <ul class="nos-galeria">
+        {trabajos.map((t, i) => (
+          <li data-r="up" style={`--i:${i % 3}`}>
+            <figure>
+              <div class="media zoom"><Foto id={t.id} sizes="(min-width: 960px) 30vw, 50vw" widths={[400, 700]} /></div>
+              <figcaption><span>{t.grupo}</span>{t.t}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {resenasPublicas.length > 0 && (
+    <section class="wrap nos-resenas">
+      <h2 class="nos-h2" data-r="up">Lo que dicen <em>quienes cursaron</em></h2>
+      <ul>
+        {resenasPublicas.map((x, i) => (
+          <li data-r="up" style={`--i:${i}`}><blockquote><p>«{x.texto}»</p></blockquote><span>{x.autor} · {x.sobre}</span></li>
+        ))}
+      </ul>
+      <a class="link-arrow" href={resenasFuente} target="_blank" rel="noopener">Ver opiniones en Google <Icon name="arrow" /></a>
+    </section>
+  )}
+
+  <section class="nos-cta" id="visita">
+    <div class="wrap nos-cta-in" data-r="up">
+      <h2 class="nos-h2">Te esperamos en <em>{negocio.direccion.calle}</em></h2>
+      <p>{negocio.direccion.entreCalles}, {negocio.direccion.localidad} · {negocio.direccion.referencia}.</p>
+      <div class="btn-row">
+        <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Consultar por WhatsApp</span></a>
+        <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span>Cómo llegar</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .nos-h1 { font-family: var(--f-display); font-weight: 360; font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.8rem); line-height: 1; letter-spacing: -.03em; margin-bottom: var(--s-5); }
+  .nos-h2 { font-family: var(--f-display); font-weight: 380; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem); line-height: 1.06; letter-spacing: -.025em; }
+  .nos-h1 em, .nos-h2 em { font-style: italic; color: var(--magenta); }
+  .nos-lead { font-size: var(--t-lg); max-width: 44ch; margin-bottom: var(--s-6); }
+  .nos-hero { display: grid; gap: var(--s-7); align-items: center; padding-block: var(--s-8); }
+  .nos-retrato { margin: 0; aspect-ratio: 4 / 5; background: linear-gradient(160deg, var(--paper-2), var(--petalo)); display: grid; place-items: center; align-content: center; gap: var(--s-4); padding: var(--s-6); max-height: 640px; }
+  .nos-retrato :global(.firma) { --firma-h: clamp(70px, 9vw, 120px); opacity: .85; }
+  .nos-retrato figcaption { font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  @media (min-width: 960px) { .nos-hero { grid-template-columns: 1.1fr .9fr; gap: var(--s-9); } }
+
+  .nos-metodo { background: var(--paper-2); padding-block: var(--s-9); }
+  .nos-m-lista { list-style: none; display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+  .nos-m-lista span { font-family: var(--f-display); color: var(--magenta); font-size: 1.3rem; }
+  .nos-m-lista h3 { font-family: var(--f-display); font-weight: 420; font-size: var(--t-xl); margin: var(--s-2) 0; }
+  .nos-m-lista p { font-size: var(--t-sm); margin: 0; color: var(--text); }
+  @media (min-width: 720px) { .nos-m-lista { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .nos-m-lista { grid-template-columns: repeat(4, 1fr); } }
+
+  .nos-salon { display: grid; gap: var(--s-5); padding-block: var(--s-9); }
+  .nos-salon-txt p { font-size: var(--t-lg); max-width: 44ch; }
+  .nos-s1, .nos-s2 { aspect-ratio: 16 / 10; margin: 0; }
+  @media (min-width: 960px) {
+    .nos-salon { grid-template-columns: 5fr 7fr; grid-template-areas: 'txt s1' 's2 s1'; column-gap: var(--s-7); }
+    .nos-salon-txt { grid-area: txt; }
+    .nos-s1 { grid-area: s1; aspect-ratio: 4 / 3.4; }
+    .nos-s2 { grid-area: s2; align-self: end; }
+  }
+
+  .nos-trabajos { padding-block: var(--s-9); background: #3b2533; color: #ecdde4; scroll-margin-top: var(--header-h); }
+  .nos-trabajos .nos-h2 { color: #fffdfd; }
+  .nos-trabajos .nos-h2 em { color: #f3c6d9; }
+  .nos-sub { color: #d9c6cf; margin-bottom: var(--s-6); }
+  .nos-galeria { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); }
+  .nos-galeria figure { margin: 0; }
+  .nos-galeria .media { aspect-ratio: 1; }
+  .nos-galeria figcaption { margin-top: var(--s-2); font-size: var(--t-sm); color: #fffdfd; display: grid; }
+  .nos-galeria figcaption span { font-size: var(--t-xs); letter-spacing: .1em; text-transform: uppercase; color: #f3c6d9; }
+  @media (min-width: 960px) { .nos-galeria { grid-template-columns: repeat(3, 1fr); gap: var(--s-6); } }
+
+  .nos-resenas { padding-block: var(--s-9); }
+  .nos-resenas ul { list-style: none; display: grid; gap: var(--s-6); margin: var(--s-6) 0; }
+  .nos-resenas blockquote { margin: 0; }
+  .nos-resenas blockquote p { font-family: var(--f-display); font-size: var(--t-h3); line-height: 1.3; color: var(--ink); margin-bottom: var(--s-3); }
+  .nos-resenas li > span { font-size: var(--t-sm); color: var(--muted); }
+  @media (min-width: 860px) { .nos-resenas ul { grid-template-columns: 1fr 1fr; gap: var(--s-8); } }
+
+  .nos-cta { background: var(--rosa-soft); padding-block: var(--s-8); scroll-margin-top: var(--header-h); }
+  .nos-cta-in { display: grid; gap: var(--s-3); justify-items: start; }
+  .nos-cta-in p { margin-bottom: var(--s-3); }
+
+  /* ---- B · contemporánea ---- */
+  .nos--b .nos-h1, .nos--b .nos-h2 { font-family: var(--f-sans); font-weight: 650; letter-spacing: -.035em; }
+  .nos--b .nos-h1 em, .nos--b .nos-h2 em { font-family: var(--f-display); font-weight: 400; letter-spacing: -.02em; }
+  .nos--b .nos-retrato, .nos--b .nos-s1, .nos--b .nos-s2, .nos--b .nos-galeria .media { border-radius: 22px; }
+  .nos--b .nos-m-lista li { background: var(--paper); border-radius: 20px; padding: var(--s-5); }
+  .nos--b .nos-trabajos { background: var(--paper); color: var(--text); }
+  .nos--b .nos-trabajos .nos-h2 { color: var(--ink); }
+  .nos--b .nos-trabajos .nos-h2 em { color: var(--magenta); }
+  .nos--b .nos-sub { color: var(--muted); }
+  .nos--b .nos-galeria figcaption { color: var(--ink); }
+  .nos--b .nos-galeria figcaption span { color: var(--magenta); }
+  .nos--b .nos-cta { background: none; }
+  .nos--b .nos-cta-in { background: var(--rosa-soft); border-radius: 28px; padding: var(--s-7); }
+
+  /* ---- C · cálida ---- */
+  .nos--c .nos-hero { padding-top: var(--s-7); }
+  .nos--c .nos-retrato { border-radius: 32px 32px 32px 160px; background: linear-gradient(160deg, #fbf1ec, #f1d6cf); }
+  .nos--c .nos-metodo { background: #fbf1ec; }
+  .nos--c .nos-s1, .nos--c .nos-s2 { border-radius: 28px; }
+  .nos--c .nos-galeria .media { border-radius: 22px; }
+  .nos--c .nos-trabajos { background: #4a2a37; }
+  .nos--c .nos-resenas blockquote p { font-style: italic; }
+  .nos--c .nos-cta { background: #f4e1da; border-radius: 40px 40px 0 0; }
+</style>

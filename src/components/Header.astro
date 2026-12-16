@@ -1,0 +1,276 @@
+---
+import Firma from './Firma.astro';
+import Icon from './Icon.astro';
+import { waLink, mensajes } from '../lib/whatsapp';
+import { rutasOp, type Op } from '../lib/rutas';
+
+const { op } = Astro.props as { op: Op };
+const r = rutasOp(op);
+const nav = [
+  { href: r.tratamientos, label: 'Tratamientos' },
+  { href: r.formacion, label: 'Cursos y talleres' },
+  { href: r.trabajos, label: 'Trabajos' },
+  { href: r.gaby, label: 'Nosotros' },
+  { href: r.contacto, label: 'Contacto' },
+];
+const extra = [{ href: r.inicio, label: 'Inicio' }];
+const path = Astro.url.pathname;
+const isActive = (href: string) => !href.includes('#') && href !== r.inicio && path.startsWith(href);
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={r.inicio} aria-label="Almas Lindas — Estética & Formación, inicio" data-brand>
+      <Firma tono="tinta" alt="" eager />
+      <span class="brand-desc" aria-hidden="true">Estética &amp; Formación</span>
+    </a>
+
+    <nav class="nav-desk" aria-label="Principal">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--ghost head-cta" href={waLink(mensajes.general())} target="_blank" rel="noopener" data-wa="header">
+      <Icon name="wa" /><span>WhatsApp</span><span class="sr-only"> (se abre WhatsApp)</span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-btn>
+      <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+      <span class="sr-only" data-menu-label>Abrir menú</span>
+    </button>
+  </div>
+
+  <div id="menu-movil" class="menu-movil" hidden data-menu>
+    <nav aria-label="Menú móvil">
+      <ul class="menu-main">
+        {nav.map((n) => (<li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>))}
+      </ul>
+      <ul class="menu-extra">
+        {extra.map((n) => (<li><a href={n.href}>{n.label}</a></li>))}
+      </ul>
+    </nav>
+    <a class="btn btn--wa btn--block" href={waLink(mensajes.general())} target="_blank" rel="noopener" data-wa="menu">
+      <Icon name="wa" /><span>Escribinos por WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open);
+      if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    matchMedia('(min-width: 1080px)').addEventListener('change', (m) => m.matches && set(false));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(252, 250, 249, 0.94);
+    backdrop-filter: blur(10px);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    height: var(--header-h);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 48px;
+  }
+  .brand :global(.firma) {
+    --firma-h: 34px;
+    flex: none;
+  }
+  .brand-desc {
+    display: none;
+    padding-left: var(--s-4);
+    border-left: 1px solid var(--line-strong);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .nav-desk {
+    display: none;
+  }
+  .nav-desk ul {
+    list-style: none;
+    display: flex;
+    gap: var(--s-1);
+  }
+  .nav-desk a {
+    display: block;
+    padding: 0.55em 0.7em;
+    text-decoration: none;
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--text);
+    position: relative;
+    transition: color 0.2s var(--ease);
+  }
+  .nav-desk a::after {
+    content: '';
+    position: absolute;
+    left: 0.7em;
+    right: 0.7em;
+    bottom: 0.25em;
+    height: 1px;
+    background: var(--magenta-strong);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  .nav-desk a:hover {
+    color: var(--magenta-strong);
+  }
+  .nav-desk a:hover::after,
+  .nav-desk a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .nav-desk a[aria-current='page'] {
+    color: var(--magenta-strong);
+  }
+  .head-cta {
+    display: none;
+    min-height: 40px;
+    padding: 0.5em 1.05em;
+    --fg: var(--ink);
+    --bd: var(--line-strong);
+  }
+  .head-cta:hover {
+    --bd: var(--magenta-strong);
+  }
+  .head-cta :global(svg) {
+    color: var(--magenta-strong);
+  }
+  .menu-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu-btn :global(svg) {
+    width: 24px;
+    height: 24px;
+    grid-area: 1 / 1;
+  }
+  .menu-btn :global(.i-close),
+  .menu-btn[aria-expanded='true'] :global(.i-open) {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] :global(.i-close) {
+    display: block;
+  }
+  .menu-movil {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: var(--s-5) var(--gutter) max(var(--s-6), env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-6);
+    overflow-y: auto;
+    border-top: 1px solid var(--line-dark);
+  }
+  .menu-movil[hidden] {
+    display: none;
+  }
+  .menu-main,
+  .menu-extra {
+    list-style: none;
+  }
+  .menu-main li {
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .menu-main a {
+    display: block;
+    padding: 0.55em 0;
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+    line-height: 1.2;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .menu-main a[aria-current='page'] {
+    color: var(--rosa);
+  }
+  .menu-extra {
+    margin-top: var(--s-4);
+  }
+  .menu-extra a {
+    display: block;
+    padding: 0.55em 0;
+    color: var(--muted-dark);
+    text-decoration: none;
+  }
+  .menu-movil :global(.btn) {
+    --bg: var(--rosa);
+    --fg: var(--ink);
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  :global(html.menu-open .wa-float) {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .head-cta {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1080px) {
+    .brand :global(.firma) {
+      --firma-h: 38px;
+    }
+    .nav-desk {
+      display: block;
+    }
+    .menu-btn {
+      display: none;
+    }
+  }
+  @media (min-width: 1240px) {
+    .brand-desc {
+      display: block;
+    }
+  }
+</style>

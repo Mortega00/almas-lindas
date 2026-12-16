@@ -1,0 +1,252 @@
+---
+/** Propuesta B — Contemporánea y profesional. Especialidades ordenadas, accesos diferenciados, tarjetas e interacción fluida. */
+import Foto from '../Foto.astro';
+import Icon from '../Icon.astro';
+import { negocio } from '../../data/negocio';
+import type { FotoId } from '../../data/fotos';
+import { waLink, mensajes } from '../../lib/whatsapp';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('B');
+const tratamientos: { id: string; t: string; d: string; f: FotoId }[] = [
+  { id: 'facial', t: 'Facial', d: 'Limpiezas y tratamientos de gabinete', f: 'facial-espuma' },
+  { id: 'cejas', t: 'Cejas', d: 'Diseño, perfilado y laminado', f: 'servicio-cejas-perfilado' },
+  { id: 'capilar', t: 'Capilar', d: 'Hidratación, nutrición y alisado', f: 'servicio-capilar-resultado' },
+  { id: 'labios', t: 'Labios', d: 'Hidratación sin agujas', f: 'labios' },
+  { id: 'corporal', t: 'Corporal', d: 'Técnicas manuales y aparatología', f: 'corporal' },
+];
+const areas: { t: string; d: string; f: FotoId; href: string }[] = [
+  { t: 'Peluquería', d: 'Integral, regular o intensiva', f: 'practica-peluqueria-salon', href: `${r.formacion}?area=peluqueria` },
+  { t: 'Barbería', d: 'Corte, degradados y barba', f: 'barberia-fade-terminacion', href: `${r.formacion}?area=barberia` },
+  { t: 'Colorimetría', d: 'Inicial y máster avanzado', f: 'colorimetria-clase-teorica-estrella', href: `${r.formacion}?area=color` },
+  { t: 'Estética', d: 'Cosmetología, cejas y manicuría', f: 'facial-mascarilla', href: `${r.formacion}?area=estetica` },
+];
+---
+<section class="b-hero">
+  <div class="wrap b-hero-in">
+    <div class="b-hero-txt">
+      <p class="b-pill"><span></span>Estética &amp; Formación</p>
+      <h1 class="b-h1">Estética y formación <em>profesional</em></h1>
+      <p class="b-bajada">Tratamientos de estética, cursos y talleres presenciales con práctica en salón.</p>
+      <div class="btn-row">
+        <a class="btn" href={r.tratamientos}>Explorar tratamientos</a>
+        <a class="btn btn--ghost" href={r.formacion}>Ver cursos y talleres</a>
+      </div>
+    </div>
+    <div class="b-hero-media media">
+      <Foto id="facial-gabinete" priority sizes="(min-width: 960px) 50vw, 100vw" widths={[480, 800, 1100, 1500]} position="50% 48%" />
+    </div>
+  </div>
+</section>
+
+<section class="b-ramas" aria-labelledby="b-ramas-t">
+  <div class="wrap">
+    <div class="b-ramas-head" data-r="up">
+      <h2 class="b-h2" id="b-ramas-t">¿Qué estás <em>buscando</em>?</h2>
+      <div class="b-seg" role="tablist" aria-label="Elegí un camino" data-seg>
+        <span class="b-seg-ind" aria-hidden="true"></span>
+        <button role="tab" id="tab-est" aria-controls="panel-est" aria-selected="true" type="button">Un tratamiento</button>
+        <button role="tab" id="tab-for" aria-controls="panel-for" aria-selected="false" tabindex="-1" type="button">Formarme</button>
+      </div>
+    </div>
+
+    <div class="b-panel" id="panel-est" role="tabpanel" aria-labelledby="tab-est" tabindex="0">
+      <ul class="b-tiles b-tiles--5">
+        {tratamientos.map((t, i) => (
+          <li data-r="scale" style={`--i:${i}`}>
+            <a class="b-tile" href={`${r.tratamientos}?cat=${t.id}`}>
+              <span class="media zoom"><Foto id={t.f} sizes="(min-width: 1100px) 20vw, (min-width: 640px) 33vw, 50vw" widths={[320, 520, 760]} rotulo={false} /></span>
+              <span class="b-tile-txt"><strong>{t.t}</strong><small>{t.d}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="b-panel-pie">
+        <p>Elegí un área y consultá por el tratamiento que te interese.</p>
+        <a class="link-arrow" href={r.tratamientos}>Ver todos los tratamientos <Icon name="arrow" /></a>
+      </div>
+    </div>
+
+    <div class="b-panel" id="panel-for" role="tabpanel" aria-labelledby="tab-for" tabindex="0" hidden>
+      <ul class="b-tiles b-tiles--4">
+        {areas.map((a, i) => (
+          <li data-r="scale" style={`--i:${i}`}>
+            <a class="b-tile" href={a.href}>
+              <span class="media zoom"><Foto id={a.f} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 33vw, 50vw" widths={[320, 520, 760]} rotulo={false} /></span>
+              <span class="b-tile-txt"><strong>{a.t}</strong><small>{a.d}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="b-panel-pie b-panel-pie--for">
+        <a class="b-acceso" href={`${r.formacion}?tipo=curso`}><strong>Cursos</strong><span>Para aprender un oficio</span><Icon name="arrow" /></a>
+        <a class="b-acceso" href={`${r.formacion}?tipo=taller`}><strong>Talleres</strong><span>Para sumar una técnica</span><Icon name="arrow" /></a>
+        <a class="link-arrow" href={`${r.formacion}#fechas`}>Ver próximas fechas <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<noscript><style>.b-panel[hidden] { display: block !important; }</style></noscript>
+
+<section class="wrap b-trabajos" id="trabajos">
+  <div class="b-sec-head" data-r="up">
+    <h2 class="b-h2">Trabajos <em>reales</em></h2>
+    <a class="btn btn--ghost" href={`${r.gaby}#trabajos`}>Ver trabajos</a>
+  </div>
+  <div class="b-trab-grid">
+    <figure class="b-card" data-r="scale">
+      <div class="media zoom b-tc1"><Foto id="servicio-cejas-perfilado" sizes="(min-width: 960px) 55vw, 100vw" widths={[480, 832]} /></div>
+      <figcaption><span class="tag">Cejas</span> Diseño y perfilado a medida</figcaption>
+    </figure>
+    <figure class="b-card" data-r="scale" style="--i:1">
+      <div class="media zoom b-tc2"><Foto id="barberia-fade-terminacion" sizes="(min-width: 960px) 35vw, 100vw" position="50% 35%" /></div>
+      <figcaption><span class="tag">Barbería</span> Degradado en la práctica</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap b-gaby">
+  <div class="b-gaby-card" data-r="scale">
+    <div class="b-gaby-txt">
+      <p class="kicker">Nosotros</p>
+      <h2 class="b-h2">Gaby Coronel, <em>directora y docente</em></h2>
+      <p>Conocé quién está detrás de Almas Lindas, cómo se trabaja en el salón y la comunidad de alumnas y alumnos.</p>
+      <a class="btn" href={r.gaby}>Conocer a Gaby</a>
+    </div>
+    <div class="media b-gaby-img"><Foto id="practica-guiada-docente-color" sizes="(min-width: 960px) 45vw, 100vw" position="50% 70%" /></div>
+  </div>
+</section>
+
+<section class="wrap b-visita" id="visita">
+  <div class="b-visita-card" data-r="up">
+    <span class="b-visita-ico"><Icon name="pin" /></span>
+    <div>
+      <p class="b-dir">{negocio.direccion.calle}, {negocio.direccion.localidad}</p>
+      <p class="b-ref">A dos cuadras de la estación · {negocio.direccion.entreCalles}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Consultar por WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Selector de caminos: pestañas ARIA con indicador deslizante (flechas, Inicio y Fin)
+  const seg = document.querySelector<HTMLElement>('[data-seg]');
+  if (seg) {
+    const tabs = [...seg.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const ind = seg.querySelector<HTMLElement>('.b-seg-ind')!;
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const mover = (t: HTMLElement) => { ind.style.width = `${t.offsetWidth}px`; ind.style.transform = `translateX(${t.offsetLeft - 4}px)`; };
+    const elegir = (i: number, foco = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+        if (on) {
+          panels[j].querySelectorAll('[data-r]').forEach((el) => el.classList.add('in'));
+          mover(t);
+          if (foco) t.focus();
+        }
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => elegir(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const k = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (k !== undefined) { e.preventDefault(); elegir(k, true); }
+      });
+    });
+    elegir(0);
+    seg.classList.add('listo');
+    addEventListener('resize', () => mover(tabs.find((t) => t.getAttribute('aria-selected') === 'true')!));
+  }
+</script>
+
+<style>
+  .b-h1 { font-weight: 660; font-size: clamp(2.4rem, 1.6rem + 3.5vw, 4.4rem); line-height: 1.02; letter-spacing: -.045em; margin-bottom: var(--s-5); max-width: 12ch; }
+  .b-h2 { font-weight: 650; font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem); line-height: 1.08; letter-spacing: -.04em; margin: 0; }
+  .b-h1 em, .b-h2 em { font-family: var(--f-display); font-style: italic; font-weight: 400; letter-spacing: -.025em; color: var(--magenta); }
+  .b-pill { display: inline-flex; align-items: center; gap: .6em; font-size: var(--t-xs); font-weight: 600; padding: .45em .95em; border-radius: 999px; background: var(--rosa-soft); color: var(--magenta-deep); margin-bottom: var(--s-5); }
+  .b-pill span { width: 6px; height: 6px; border-radius: 50%; background: var(--magenta); }
+  .b-bajada { font-size: var(--t-lg); max-width: 36ch; margin-bottom: var(--s-6); }
+
+  .b-hero { padding-block: var(--s-6) var(--s-8); }
+  .b-hero-in { display: grid; gap: var(--s-6); align-items: center; }
+  .b-hero-media { border-radius: 28px; aspect-ratio: 4 / 3.6; background: var(--petalo); }
+  @media (prefers-reduced-motion: no-preference) {
+    .b-hero-media { animation: b-entra .9s var(--ease) both; }
+    :global(html.intro) .b-hero-media { animation-play-state: paused; }
+    @keyframes b-entra { from { clip-path: inset(6% 6% 6% 6% round 28px); } to { clip-path: inset(0 0 0 0 round 28px); } }
+  }
+  @media (min-width: 960px) {
+    .b-hero-in { grid-template-columns: 1fr 1.05fr; gap: var(--s-8); }
+    .b-hero-media { aspect-ratio: 5 / 5.2; max-height: min(76vh, 680px); width: 100%; }
+  }
+
+  .b-ramas { padding-block: var(--s-8); background: var(--paper-2); }
+  .b-ramas-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); margin-bottom: var(--s-6); }
+  .b-seg { position: relative; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+  .b-seg button { position: relative; z-index: 1; min-height: 44px; padding: 0 1.3em; border: 0; border-radius: 999px; background: none; font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--muted); cursor: pointer; transition: color .2s var(--ease); }
+  .b-seg button[aria-selected='true'] { color: #fffdfd; }
+  .b-seg-ind { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: var(--magenta); transition: transform .32s var(--ease), width .32s var(--ease); }
+  .b-seg:not(.listo) .b-seg-ind { display: none; }
+  .b-seg:not(.listo) button[aria-selected='true'] { color: var(--magenta); }
+  .b-panel[hidden] { display: none; }
+  .b-panel + .b-panel { margin-top: var(--s-7); }
+  .b-panel:focus-visible { outline-offset: 8px; border-radius: 12px; }
+  .b-tiles { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .b-tile { display: grid; text-decoration: none; color: var(--ink); background: var(--paper); border-radius: 20px; overflow: hidden; height: 100%; transition: transform .22s var(--ease), box-shadow .22s var(--ease); }
+  .b-tile .media { aspect-ratio: 4 / 4.2; }
+  .b-tile-txt { display: grid; padding: var(--s-3) var(--s-4) var(--s-4); }
+  .b-tile strong { font-size: var(--t-lg); font-weight: 650; letter-spacing: -.02em; }
+  .b-tile small { color: var(--muted); font-size: var(--t-xs); }
+  .b-tile:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -20px rgba(41,30,38,.4); }
+  .b-tile:hover strong { color: var(--magenta); }
+  @media (min-width: 640px) { .b-tiles--5, .b-tiles--4 { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .b-tiles--5 { grid-template-columns: repeat(5, 1fr); } .b-tiles--4 { grid-template-columns: repeat(4, 1fr); } }
+  .b-panel-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-top: var(--s-5); }
+  .b-panel-pie p { margin: 0; color: var(--muted); font-size: var(--t-sm); }
+  .b-panel-pie--for { justify-content: start; }
+  .b-acceso { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: var(--s-4); align-items: center; padding: var(--s-3) var(--s-5); border-radius: 18px; background: var(--paper); text-decoration: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s var(--ease); }
+  .b-acceso strong { font-weight: 650; font-size: var(--t-lg); }
+  .b-acceso span { grid-column: 1; font-size: var(--t-xs); color: var(--muted); }
+  .b-acceso :global(svg) { grid-row: 1 / span 2; grid-column: 2; width: 20px; height: 20px; color: var(--magenta); transition: transform .2s var(--ease); }
+  .b-acceso:hover { box-shadow: inset 0 0 0 1.5px var(--magenta); }
+  .b-acceso:hover :global(svg) { transform: translateX(3px); }
+
+  .b-sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .b-trabajos { padding-block: var(--s-9) var(--s-8); }
+  .b-trab-grid { display: grid; gap: var(--s-4); }
+  .b-card { margin: 0; background: var(--paper-2); border-radius: 24px; overflow: hidden; display: grid; }
+  .b-card figcaption { padding: var(--s-4) var(--s-5); display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-sm); color: var(--ink); }
+  .b-tc1 { aspect-ratio: 832 / 329; }
+  .b-tc2 { aspect-ratio: 4 / 3; }
+  @media (min-width: 900px) {
+    .b-trab-grid { grid-template-columns: 1.6fr 1fr; align-items: stretch; }
+    .b-tc1 { aspect-ratio: auto; height: 100%; min-height: 300px; }
+    .b-card { grid-template-rows: 1fr auto; }
+  }
+
+  .b-gaby { padding-block: var(--s-6); }
+  .b-gaby-card { display: grid; border-radius: 28px; overflow: hidden; background: var(--rosa-soft); }
+  .b-gaby-txt { padding: var(--s-7) var(--s-6); }
+  .b-gaby-txt p:not(.kicker) { max-width: 40ch; margin-block: var(--s-4) var(--s-6); }
+  .b-gaby-img { aspect-ratio: 4 / 3; }
+  @media (min-width: 900px) {
+    .b-gaby-card { grid-template-columns: 1fr 1fr; }
+    .b-gaby-txt { padding: var(--s-8); align-self: center; }
+    .b-gaby-img { aspect-ratio: auto; min-height: 420px; }
+  }
+
+  .b-visita { padding-block: var(--s-6) var(--s-9); scroll-margin-top: var(--header-h); }
+  .b-visita-card { display: grid; gap: var(--s-5); align-items: center; padding: var(--s-6); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .b-visita-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--rosa-soft); color: var(--magenta); }
+  .b-visita-ico :global(svg) { width: 26px; height: 26px; }
+  .b-dir { font-weight: 650; font-size: var(--t-xl); letter-spacing: -.02em; color: var(--ink); margin: 0; }
+  .b-ref { margin: 0; color: var(--muted); font-size: var(--t-sm); }
+  @media (min-width: 900px) { .b-visita-card { grid-template-columns: auto 1fr auto; padding: var(--s-6) var(--s-7); } }
+</style>

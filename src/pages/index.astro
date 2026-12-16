@@ -1,0 +1,97 @@
+---
+/** Selector de propuestas para Gaby. Sin puntajes ni datos técnicos. */
+import '../styles/global.css';
+import Firma from '../components/Firma.astro';
+import Icon from '../components/Icon.astro';
+import { u, opciones } from '../lib/rutas';
+const detalle: Record<string, string[]> = {
+  A: ['Fotografía grande y protagonista', 'Tipografía elegante, de revista', 'Recorrido pausado, con aire'],
+  B: ['Todo ordenado en accesos claros', 'Filtros y pestañas para encontrar rápido', 'Tarjetas modernas y redondeadas'],
+  C: ['Gaby y la comunidad en primer plano', 'Tonos cálidos y formas suaves', 'Fotos reales de clases y opiniones'],
+};
+---
+<!doctype html>
+<html lang="es-AR" class="sel">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tres propuestas para Almas Lindas</title>
+    <meta name="description" content="Propuestas de diseño para el sitio de Almas Lindas, preparadas por NODO Digital." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#fcfaf9" />
+    <link rel="icon" href={u('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={u('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+  </head>
+  <body>
+    <main class="wrap s-main">
+      <header class="s-head">
+        <Firma alt="Almas Lindas" eager class="s-firma" />
+        <h1 class="s-h1">Tres propuestas para <em>Almas Lindas</em></h1>
+        <p class="s-bajada">Elegí la dirección visual que mejor represente tu espacio.</p>
+        <p class="s-nota">Las tres comparten la misma información, tu firma y tus colores. Cambia la manera de mostrarlos. Podés recorrer cada una como si fuera el sitio terminado.</p>
+      </header>
+
+      <ol class="s-lista">
+        {opciones.map((o, i) => (
+          <li class="s-op" style={`--i:${i}`}>
+            <a class="s-prev" href={u(`/opcion${o.op}/`)} tabindex="-1" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 699px)" srcset={u(`/previews/opcion${o.op}-movil.webp`)} />
+                <img src={u(`/previews/opcion${o.op}.webp`)} alt="" width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              </picture>
+            </a>
+            <div class="s-txt">
+              <p class="s-letra">{o.nombre}</p>
+              <h2>{o.titulo}</h2>
+              <p>{o.bajada}</p>
+              <ul>{detalle[o.op].map((d) => <li>{d}</li>)}</ul>
+              <a class="btn" href={u(`/opcion${o.op}/`)}>Explorar la {o.nombre.toLowerCase()} <Icon name="arrow" /></a>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <footer class="s-pie">
+        <p>Propuestas preparadas por NODO Digital para Gaby Coronel. Las fotos marcadas como ilustrativas se reemplazan por fotos propias antes de publicar.</p>
+      </footer>
+    </main>
+
+    <style>
+      .s-main { padding-block: clamp(40px, 7vw, 96px) var(--s-8); }
+      .s-head { display: grid; justify-items: center; text-align: center; gap: var(--s-3); max-width: 760px; margin-inline: auto; margin-bottom: clamp(40px, 6vw, 80px); }
+      .s-head :global(.s-firma) { --firma-h: clamp(56px, 7vw, 80px); margin-bottom: var(--s-3); }
+      .s-h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 2.8vw, 3.8rem); line-height: 1.05; letter-spacing: -.03em; color: var(--ink); }
+      .s-h1 em { font-style: italic; color: var(--magenta); }
+      .s-bajada { font-size: var(--t-xl); color: var(--ink); margin: 0; }
+      .s-nota { color: var(--muted); max-width: 54ch; margin: 0; }
+
+      .s-lista { list-style: none; display: grid; gap: clamp(48px, 7vw, 96px); }
+      .s-op { display: grid; gap: var(--s-5); align-items: center; }
+      .s-prev { display: block; border-radius: 20px; overflow: hidden; background: var(--paper-2); box-shadow: 0 1px 2px rgba(42, 26, 34, .06), 0 30px 60px -40px rgba(42, 26, 34, .45); transition: transform .35s var(--ease); }
+      .s-prev img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+      .s-prev:hover { transform: translateY(-4px); }
+      .s-letra { font-size: var(--t-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta); margin-bottom: var(--s-1); }
+      .s-txt h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.7rem); line-height: 1.1; color: var(--ink); margin-bottom: var(--s-3); }
+      .s-txt > p:not(.s-letra) { max-width: 40ch; }
+      .s-txt ul { list-style: none; display: grid; gap: var(--s-2); margin: var(--s-4) 0 var(--s-5); }
+      .s-txt li { position: relative; padding-left: 1.3em; font-size: var(--t-sm); }
+      .s-txt li::before { content: ''; position: absolute; left: 0; top: .6em; width: .45em; height: .45em; border-radius: 50%; background: var(--rosa); }
+      .s-txt .btn :global(svg) { width: 1em; height: 1em; }
+      @media (min-width: 900px) {
+        .s-op { grid-template-columns: 1.45fr 1fr; gap: clamp(40px, 5vw, 72px); }
+        .s-op:nth-child(2) .s-prev { order: 2; }
+      }
+      @media (max-width: 699px) {
+        .s-prev img { aspect-ratio: 390 / 600; }
+        .s-prev { max-width: 320px; margin-inline: auto; width: 100%; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .s-op { animation: s-in .8s var(--ease) both; animation-delay: calc(var(--i) * 120ms + 150ms); }
+        @keyframes s-in { from { opacity: 0; transform: translateY(16px); } }
+      }
+      .s-pie { margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line); text-align: center; }
+      .s-pie p { font-size: var(--t-sm); color: var(--muted); max-width: 60ch; margin-inline: auto; }
+    </style>
+  </body>
+</html>
