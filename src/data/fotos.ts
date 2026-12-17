@@ -1,7 +1,7 @@
 /**
  * Fotografías de las propuestas.
  * - Reales: material de Almas Lindas (copias optimizadas). Publicación sujeta a autorización de la clienta y de quienes aparecen.
- * - Ilustrativas: Unsplash (Licencia Unsplash). Se rotulan "Imagen ilustrativa" donde podrían confundirse con trabajos reales.
+ * - Ilustrativas: Unsplash (Licencia Unsplash) o Pexels (Licencia Pexels). Se rotulan "Imagen ilustrativa" donde podrían confundirse con trabajos reales.
  */
 import type { ImageMetadata } from 'astro';
 
@@ -12,6 +12,7 @@ export interface Credito { autor: string; url: string }
 interface Def { alt: string; ilustrativa?: Credito }
 
 const unsplash = (autor: string, id: string): Credito => ({ autor, url: `https://unsplash.com/photos/${id}` });
+const pexels = (autor: string, ruta: string): Credito => ({ autor, url: `https://www.pexels.com/photo/${ruta}/` });
 
 export const defs = {
   // Reales
@@ -31,6 +32,8 @@ export const defs = {
   'servicio-capilar-resultado': { alt: 'Cabello largo, lacio y con brillo después de un tratamiento capilar en Almas Lindas' },
   'hero-practica-celular': { alt: 'Alumnas trabajando sobre modelos bajo el cartel luminoso de Almas Lindas' },
   'gaby-coronel-retrato': { alt: 'Gaby Coronel, directora de Almas Lindas, con el delantal del centro en el salón' },
+  'colorimetria-formula-balanza': { alt: 'Preparación de una fórmula de decoloración: oxidante sobre el polvo decolorante en un bowl apoyado en la balanza' },
+  'alisado-fotonico-aplicacion': { alt: 'Aplicación del alisado fotónico: equipo de luz sobre un mechón de cabello, con guantes, en el salón de Almas Lindas' },
   'fachada-saenz-114': { alt: 'Frente de Almas Lindas en Sáenz 114, con el cartel de cursos y talleres avalados' },
   // Ilustrativas (Unsplash)
   'facial-brocha': { alt: 'Esteticista aplicando una máscara facial con pincel', ilustrativa: unsplash('Kimia Kazemi', 'Xxs9WvkUPLo') },
@@ -39,6 +42,7 @@ export const defs = {
   'facial-mascarilla': { alt: 'Esteticista aplicando una mascarilla facial', ilustrativa: unsplash('Kimia Kazemi', '2OVrIfOXDDY') },
   manicuria: { alt: 'Manicura profesional trabajando las cutículas', ilustrativa: unsplash('Giorgio Trovato', 'gb6gtiTZKB8') },
   labios: { alt: 'Primer plano de labios hidratados', ilustrativa: unsplash('Tony Litvyak', 'V1HlnmgS1fM') },
+  'colorimetria-barberia-aplicacion': { alt: 'Aplicación de color con pincel sobre cabello masculino con laterales degradados', ilustrativa: pexels('John Diez', 'black-man-and-master-dying-hair-in-salon-7389077') },
   corporal: { alt: 'Masaje corporal de gabinete sobre camilla con toalla blanca', ilustrativa: unsplash('Mat Kilkeary', 'yBLLzNcA6GU') },
 } satisfies Record<string, Def>;
 
@@ -59,11 +63,12 @@ const porCapacitacion: Record<string, FotoId> = {
   'peluqueria-integral-intensivo': 'practica-color-grupo',
   'barberia-nivel-1': 'barberia-practica-dos-alumnos',
   'colorimetria-inicial': 'colorimetria-clase-teorica-estrella',
-  'master-colorimetria-avanzada': 'colorimetria-apuntes-colores-frios',
+  'master-colorimetria-avanzada': 'colorimetria-formula-balanza',
+  'colorimetria-barberos-lady-barber': 'colorimetria-barberia-aplicacion',
   'cosmetologia-inicial': 'facial-gabinete',
   'manicuria-inicial': 'manicuria',
   'tratamientos-capilares': 'servicio-capilar-resultado',
-  'alisado-fotonico-laser': 'instalaciones-salon-ventanal',
+  'alisado-fotonico-laser': 'alisado-fotonico-aplicacion',
   'taller-de-cejas': 'servicio-cejas-laminado',
 };
 export const fotoDe = (slug: string): FotoId => porCapacitacion[slug] ?? 'instalaciones-salon-vista-general';

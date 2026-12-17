@@ -2,9 +2,10 @@
  * Alumnas y alumnos con su certificado (fotos enviadas por el centro, dic. 2026).
  *
  * PRIVACIDAD
- * - Las imágenes viven en src/assets/egresados/ y están excluidas del repositorio (.gitignore) hasta que
- *   Gabriela confirme la autorización de cada persona. Sin esos archivos la galería no se muestra:
- *   el sitio publicado no incluye ninguna de estas fotos.
+ * - Las imágenes viven en src/assets/egresados/. Gabriela confirmó la autorización de las personas retratadas
+ *   (17/12/2026), así que las 33 copias anonimizadas se versionan y se publican. Para retirar una foto,
+ *   marcarla con `publicar: false` (o borrar el archivo): la galería se arma sólo con las disponibles.
+ * - La cantidad de fotos NO equivale al número de egresados: no usarla como dato institucional.
  * - En cada copia se ocultó de forma irreversible el certificado (nombre, DNI, QR, firmas), se quitaron los
  *   metadatos y no se modificaron rostros. Los originales quedan en material-nuevo/ (fuera del repositorio).
  * - No se registran nombres. Excluidas: una foto con un niño, una con una persona que podría ser menor, un

@@ -18,6 +18,8 @@ export interface Capacitacion {
   slug: string;
   tipo: Tipo;
   area: Area;
+  /** Otras especialidades donde también se lista (una sola ficha y URL canónica) */
+  areasExtra?: Area[];
   nombre: string;
   /** Nombre corto para tarjetas y mensajes */
   nombreCorto?: string;
@@ -32,6 +34,8 @@ export interface Capacitacion {
   cargaHoraria?: string;
   totalClases?: string;
   cupoMaximo?: number;
+  /** Docente a cargo, sólo cuando figura en el programa entregado */
+  docente?: string;
   aprenderas: string[];
   programa: Modulo[];
   incluye: string[];
@@ -207,7 +211,7 @@ export const capacitaciones: Capacitacion[] = [
     foto: 'barberia-practica-dos-alumnos',
     fotosExtra: ['barberia-fade-terminacion'],
     programaCompleto: true,
-    relacionados: ['peluqueria-integral-profesional', 'peluqueria-integral-intensivo', 'master-colorimetria-avanzada'],
+    relacionados: ['colorimetria-barberos-lady-barber', 'peluqueria-integral-profesional', 'peluqueria-integral-intensivo'],
     seo: {
       titulo: 'Curso de Barbería en Lomas de Zamora — Nivel 1',
       descripcion:
@@ -272,7 +276,7 @@ export const capacitaciones: Capacitacion[] = [
     foto: 'colorimetria-clase-teorica-estrella',
     fotosExtra: ['colorimetria-apuntes-colores-frios'],
     programaCompleto: true,
-    relacionados: ['master-colorimetria-avanzada', 'peluqueria-integral-profesional', 'tratamientos-capilares'],
+    relacionados: ['master-colorimetria-avanzada', 'colorimetria-barberos-lady-barber', 'peluqueria-integral-profesional'],
     seo: {
       titulo: 'Curso de Colorimetría Inicial en Zona Sur',
       descripcion:
@@ -420,7 +424,7 @@ export const capacitaciones: Capacitacion[] = [
     incluye: ['Formación presencial', 'Material de estudio', 'Acompañamiento docente durante todo el curso', 'Certificación avalada por la Cámara Argentina'],
     certificada: true,
     certificacionDetalle: 'El certificado se entrega tras aprobar la evaluación final teórica y práctica.',
-    foto: 'colorimetria-apuntes-colores-frios',
+    foto: 'colorimetria-formula-balanza',
     fotosExtra: ['practica-grupal-colorimetria-salon'],
     video: { src: '/video/colorimetria-formula-balanza.mp4', poster: '/video/colorimetria-formula-balanza.jpg', pie: 'Preparación de una fórmula de decoloración con balanza', ancho: 540, alto: 960 },
     programaCompleto: true,
@@ -429,6 +433,92 @@ export const capacitaciones: Capacitacion[] = [
       titulo: 'Máster en Colorimetría Avanzada en Lomas de Zamora',
       descripcion:
         'Especializate en color: formulación con balanza, decoloración, iluminación, rubios, correcciones y color creativo. 4 meses presenciales en Lomas de Zamora.',
+    },
+  },
+  {
+    // Fuente: Colorimetria_Inicial_Barberos_Lady_Barber_Almas_Lindas_FINAL.pdf (material-nuevo, 17/12/2026).
+    // El PDF dice "sin conocimientos previos"; Gabriela comentó que apunta a barberos ya recibidos.
+    // Hasta validarlo no se publican requisitos de ingreso (ver docs/pendientes-reunion-gabriela.md).
+    slug: 'colorimetria-barberos-lady-barber',
+    tipo: 'curso',
+    area: 'color',
+    areasExtra: ['barberia'],
+    nombre: 'Colorimetría Inicial para Barberos y Lady Barber',
+    nombreCorto: 'Colorimetría para Barberos y Lady Barber',
+    nivel: 'Nivel inicial',
+    resumen: 'Color aplicado a la barbería: aclaraciones, rubios, platinados, matización y colores fantasía sobre cabello corto.',
+    presentacion:
+      'Una capacitación para aprender colorimetría y aplicarla al rubro de la barbería. Se trabajan los fundamentos del color, las mezclas, las aclaraciones y las técnicas de coloración orientadas a cabellos cortos, estilos masculinos y tendencias actuales, combinando teoría con prácticas guiadas para ganar seguridad y criterio profesional.',
+    dirigidoA: [
+      'Barberos que quieran incorporar servicios de color.',
+      'Lady Barbers.',
+      'Personas interesadas en aprender colorimetría aplicada a la barbería.',
+    ],
+    requisitos: '',
+    duracion: '4 meses',
+    frecuencia: '1 clase por semana',
+    cargaHoraria: '3 horas por clase',
+    docente: 'Gabriela Coronel',
+    aprenderas: [
+      'Comprender la teoría del color y aplicarla en trabajos de barbería.',
+      'Interpretar tonos, reflejos y fondos de aclaración.',
+      'Preparar mezclas y proporciones de manera correcta.',
+      'Realizar aclaraciones globales, rubios, platinados y tonalizaciones básicas.',
+      'Incorporar colores fantasía y cuidar la fibra capilar.',
+    ],
+    programa: [
+      {
+        titulo: 'Módulo 1 · Fundamentos de colorimetría',
+        items: [
+          'Introducción a la colorimetría capilar.',
+          'Estructura del cabello y melanina.',
+          'Teoría del color y estrella cromática.',
+          'Altura de tonos y reflejos.',
+          'Neutralización de reflejos.',
+        ],
+      },
+      {
+        titulo: 'Módulo 2 · Aclaración y decoloración',
+        items: [
+          'Fondos de aclaración.',
+          'Diagnóstico capilar básico.',
+          'Productos decolorantes y aguas oxigenadas: volúmenes y usos.',
+          'Técnicas básicas de aclaración.',
+          'Cuidados de la fibra capilar durante y después del proceso.',
+        ],
+      },
+      {
+        titulo: 'Módulo 3 · Coloración masculina',
+        items: [
+          'Interpretación de cartas de color.',
+          'Tipos de coloración.',
+          'Preparación de mezclas y proporciones.',
+          'Aplicación de tonos claros y rubios.',
+          'Cobertura de canas y correcciones básicas de color.',
+        ],
+      },
+      {
+        titulo: 'Módulo 4 · Prácticas y tendencias en barbería',
+        items: [
+          'Aclaraciones globales en cabello masculino.',
+          'Rubios, platinados y tonalización.',
+          'Matización de tonos amarillos y anaranjados.',
+          'Introducción a colores fantasía: azul, violeta, rosa y rojo.',
+          'Diseños de color adaptados al cabello corto.',
+          'Prácticas integradoras.',
+        ],
+      },
+    ],
+    incluye: ['Material de estudio', 'Prácticas guiadas', 'Acompañamiento docente', 'Evaluación teórica y práctica', 'Certificación avalada por la Cámara Argentina'],
+    certificada: true,
+    certificacionDetalle:
+      'Examen final y certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa.',
+    programaCompleto: true,
+    relacionados: ['colorimetria-inicial', 'barberia-nivel-1', 'master-colorimetria-avanzada'],
+    seo: {
+      titulo: 'Colorimetría para Barberos y Lady Barber en Lomas de Zamora',
+      descripcion:
+        'Curso de colorimetría aplicada a la barbería: aclaraciones, rubios, platinados, matización y colores fantasía en cabello corto. 4 meses presenciales en Lomas de Zamora.',
     },
   },
   {
@@ -713,6 +803,7 @@ export const capacitaciones: Capacitacion[] = [
     incluye: ['Material de estudio', 'Práctica supervisada', 'Aplicación de la técnica paso a paso', 'Certificación avalada por la Cámara Argentina'],
     certificada: true,
     certificacionDetalle: 'Certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa',
+    foto: 'alisado-fotonico-aplicacion',
     video: { src: '/video/alisado-fotonico-laser.mp4', poster: '/video/alisado-fotonico-laser.jpg', pie: 'Aplicación con equipo de luz en el salón de Almas Lindas', ancho: 540, alto: 960 },
     programaCompleto: true,
     relacionados: ['tratamientos-capilares', 'peluqueria-integral-profesional', 'master-colorimetria-avanzada'],
@@ -791,6 +882,9 @@ export const areas: Record<Area, string> = {
   color: 'Colorimetría',
   estetica: 'Estética',
 };
+
+/** Todas las especialidades en las que se lista una capacitación (la principal primero). */
+export const areasDe = (c: Pick<Capacitacion, 'area' | 'areasExtra'>): Area[] => [c.area, ...(c.areasExtra ?? [])];
 
 export function rutaDe(c: Pick<Capacitacion, 'slug' | 'tipo'>): string {
   return `/${c.tipo === 'curso' ? 'cursos' : 'talleres'}/${c.slug}/`;

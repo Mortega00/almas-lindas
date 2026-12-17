@@ -4,9 +4,8 @@ dist/
 *.log
 .env*
 
-# Material privado: fotos de egresados con certificados (copias ya anonimizadas).
-# No se versionan hasta confirmar las autorizaciones de cada persona.
-src/assets/egresados/
+# Fotos de egresados: se versionan sólo las 33 copias anonimizadas de src/assets/egresados/
+# (autorización confirmada el 17/12/2026). Los originales siguen fuera, en material-nuevo/.
 # Originales del cliente y documentos con aranceles
 material-nuevo/
 _cliente/

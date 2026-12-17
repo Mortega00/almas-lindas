@@ -1,41 +1,57 @@
-# Pendientes para la reunión con Gabriela
+# Pendientes para el lanzamiento definitivo
 
-## Para confirmar
-1. **Autorizaciones de imagen.**
-   - Fotos de alumnas y alumnos con su certificado: 33 preparadas y con los datos ocultos. La galería está lista, pero no se publica hasta confirmar la autorización de cada persona.
-   - Personas que aparecen en las fotos de clases y resultados, incluida la foto del hero del inicio, donde se ve a una docente y alumnas.
-2. **Cantidad de alumnos formados.** El inicio muestra «+70». Confirmar el número (se cambia en `src/data/negocio.ts`).
-3. **Docente del Máster en Colorimetría Avanzada.**
-   - Se quitó de la ficha la foto en la que presumimos que aparecía la docente anterior.
-   - Confirmar quién da el programa ahora y si la persona de esa foto es la docente anterior.
-4. **Video de inauguración.**
-   - Sobre la puerta se lee «Distribuidor Saphirus» y en el vidrio hay usuarios de otra cuenta.
-   - Confirmar que es la inauguración de Almas Lindas y que se puede publicar.
-   - El pie dice sólo «Inauguración del local de Sáenz 114».
-5. **Alisado Fotónico Láser.**
-   - Confirmar que el video de la luz azul muestra esta técnica.
-   - Confirmar si el taller de 6 horas se da en uno o dos encuentros.
-6. **Manicuría.** El flyer dice «avalados por la Cámara Argentina», pero el programa sólo menciona «certificación de la formación». ¿Este curso lleva el aval de la Cámara?
-7. **Convocatorias de los flyers.**
-   - Confirmar el año (se asumió enero de 2027).
-   - Barbería N1: el flyer dice «Miércoles 7», pero el 7 de enero de 2027 es jueves.
-   - Las fechas no se publican: se consultan por WhatsApp.
-8. **Peluquería Integral.** Los certificados dicen 96 horas y el programa intensivo, 108. ¿Cuál es la carga correcta?
-9. **Nombre de Colorimetría.** Los certificados dicen «Colorimetría Capilar – Nivel Inicial» y el sitio, «Colorimetría Inicial». ¿Unificamos?
-10. **Barbería.** Falta información completa del programa.
-11. **Condiciones de certificación** de cada programa (asistencia o aprobación, requisitos).
-12. **Dirección en Google Maps.**
-    - El enlace oficial figura como «Antonio Sáenz 122». La dirección confirmada es Sáenz 114, entre Pellegrini y Alem.
-    - ¿Corregimos el Perfil de Empresa? ¿Se escribe «Sáenz» o «Antonio Sáenz»?
-13. **Perfil de Google.** No tiene teléfono, horario ni sitio web cargados.
-14. **Fotos propias** para reemplazar las ilustrativas: estética facial, labios, corporal, cosmetología y manicuría.
-15. **Fotos de cejas** en mayor resolución.
-16. **Dominio definitivo** y aprobación para la publicación (ver `seo-checklist-publicacion.md`).
+Actualizado el 17/12/2026, después de la consolidación de la propuesta D.
+
+## Para confirmar con Gabriela antes del lanzamiento
+1. **Cantidad de alumnos formados.** El inicio muestra «+70». Falta que Gabriela confirme el número; se cambia en `src/data/negocio.ts`. La cantidad de fotos de la galería (33) no es un dato de egresados y no se usa como tal.
+2. **Docente actual del Máster en Colorimetría Avanzada.** El sitio no nombra a ninguna docente para este curso.
+3. **Alisado Fotónico Láser: distribución de las 6 horas.**
+   - Gabriela comentó que el taller se hace en dos días.
+   - El PDF indica 6 horas: 2 de teoría y 4 de práctica.
+   - La ficha dice «6 horas» y no afirma que sea una sola jornada. Hay que confirmar cómo se reparten antes de publicar la modalidad.
+   - También falta confirmar que el video de la luz azul corresponde a esta técnica.
+4. **Colorimetría Inicial para Barberos y Lady Barber: requisitos de ingreso.**
+   - Gabriela indicó que está pensado sobre todo para barberos ya recibidos.
+   - El PDF dice «Nivel inicial · sin conocimientos previos».
+   - Mientras no se valide, la ficha no publica requisitos y omite la frase «no se necesitan conocimientos previos». En el campo Requisitos se lee: «Sin requisitos previos publicados. Consultá por WhatsApp».
+5. **Manicuría Inicial: posible convocatoria del miércoles 13 de enero de 2027, a las 10 h.**
+   - Confirmar que corresponde a Manicuría Inicial.
+   - Confirmar si convive con la del flyer (martes 12, 11 h) o la reemplaza.
+   - Está cargada en `src/data/convocatorias.ts` como «a confirmar». No se publica, porque `publicarFechas = false`.
+6. **Certificación de Manicuría.** El flyer dice «avalados por la Cámara Argentina», pero el programa sólo menciona «certificación de la formación». La ficha no menciona la Cámara.
+7. **Barbería Nivel 1: fecha.**
+   - El flyer dice «Lunes 4 y Miércoles 7», pero el 7 de enero de 2027 es jueves.
+   - Confirmar también el año de los flyers, que se asumió como 2027.
+8. **Carga horaria de Peluquería Integral.** Los certificados dicen 96 h y el programa intensivo, 108 h.
+9. **Nombre institucional de Colorimetría Inicial.** Los certificados dicen «Colorimetría Capilar – Nivel Inicial» y el sitio, «Colorimetría Inicial».
+10. **Video de inauguración.** Sobre la puerta se lee «Distribuidor Saphirus». Confirmar que es la inauguración de Almas Lindas.
+11. **Autorizaciones de las fotos de clases**, incluida la del hero del inicio (docente y alumnas). Las 33 fotos de egresados ya están autorizadas.
+12. **Condiciones de certificación** de cada programa: asistencia o aprobación, y requisitos.
+13. **Dirección en Google Maps.** El perfil figura como «Antonio Sáenz 122», pero la dirección confirmada es Sáenz 114, entre Pellegrini y Alem. Además, el Perfil de Empresa no tiene teléfono, horario ni sitio web.
+14. **Fotos propias para reemplazar las ilustrativas:**
+    - estética facial, labios, corporal, cosmetología y manicuría;
+    - coloración en barbería, para el curso nuevo.
+15. **Dominio definitivo y aprobación para indexar.** Hoy el sitio sigue con `noindex` (ver `seo-checklist-publicacion.md`).
 
 ## Resuelto en esta etapa
-- Programa de Manicuría Inicial completo (módulos, modalidad y duración, sin aranceles).
-- Ficha de Alisado Fotónico Láser actualizada con el programa vigente.
-- Retrato de Gaby y fachada incorporados.
+- **Retrato institucional:** el de Gaby de pie, con delantal y la mano en el bolsillo. Se conserva sin cambios.
+- **Galería de egresados publicada:**
+  - 33 fotos autorizadas;
+  - certificados ilegibles de forma irreversible;
+  - sin metadatos;
+  - sin las 5 descartadas.
+- **Máster en Colorimetría Avanzada:**
+  - la tarjeta y la ficha usan un fotograma real de la preparación con balanza;
+  - el video sigue en la ficha.
+- **Taller de Alisado Fotónico Láser:**
+  - la tarjeta y la ficha usan un fotograma real de la aplicación con el equipo;
+  - el video sigue en la ficha.
+- **Colorimetría Inicial:** conserva la foto grupal de la clase.
+- **Ficha nueva: Colorimetría Inicial para Barberos y Lady Barber.**
+  - Lleva los 4 módulos completos.
+  - Tiene una sola URL y aparece en los filtros de Barbería y de Colorimetría.
+  - No publica aranceles, cuotas ni costos de examen.
+- Programa de Manicuría Inicial completo, sin aranceles.
 
 ## Sin cambios en esta etapa
 - Sin agenda, reservas, pagos, cuentas, panel ni inscripciones online.

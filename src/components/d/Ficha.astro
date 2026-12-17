@@ -29,6 +29,7 @@ const datos = [
   { k: 'Clases', v: c.totalClases, i: 'book' },
   { k: 'Grupo', v: c.cupoMaximo ? `Hasta ${c.cupoMaximo} personas` : undefined, i: 'users' },
   { k: 'Modalidad', v: 'Presencial, en el salón', i: 'pin' },
+  { k: 'Docente', v: c.docente, i: 'users' },
 ].filter((d) => Boolean(d.v)) as { k: string; v: string; i: 'clock' | 'book' | 'users' | 'pin' }[];
 const relacionados = c.relacionados.map(porSlug).filter(Boolean);
 const tipoTxt = c.tipo === 'curso' ? 'Curso' : 'Taller';

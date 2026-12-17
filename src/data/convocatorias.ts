@@ -137,6 +137,19 @@ export const convocatorias: Convocatoria[] = [
     // Flyer: «Comienza Martes 12/1 a las 11 hs · Duración 2 Meses · 1 vez por semana».
     publicar: false,
   },
+  {
+    id: 'manicuria-2027-01-mie',
+    capacitacion: 'manicuria-inicial',
+    inicio: '2027-01-13',
+    dias: ['miércoles'],
+    horario: '10:00',
+    estado: 'a-confirmar',
+    // Informada por NODO el 17/12/2026 como posible convocatoria: miércoles 13 de enero de 2027, 10 h.
+    // A confirmar con Gabriela: que sea de Manicuría Inicial y si es un segundo grupo o reemplaza al del martes 12, 11 h.
+    // No se sobrescribe la entrada del flyer hasta tener esa confirmación.
+    observaciones: 'Posible convocatoria: confirmar capacitación y si convive con la del martes 12.',
+    publicar: false,
+  },
 ];
 
 export const estadoTexto: Record<EstadoConvocatoria, string> = {
