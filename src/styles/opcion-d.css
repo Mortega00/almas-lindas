@@ -15,6 +15,12 @@
   --d-sobre-oscuro: #ecdde4;
   --d-acento-oscuro: #f3c6d9;
   --d-sec: clamp(4rem, 2.8rem + 5vw, 7.5rem); /* ritmo entre secciones */
+  /* Dorado champagne institucional: complemento, nunca protagonista. Sólo trazos, estados y números
+     grandes; no se usa para texto chico (no alcanza contraste AA sobre fondos claros). */
+  --d-oro: #b49a68;
+  --d-oro-hondo: #8a7243; /* dorado legible sobre claro (4.5:1 sobre porcelana) */
+  --d-oro-suave: rgba(180, 154, 104, .38);
+  --d-oro-claro: #d9c69c; /* sobre ciruela y sobre fotos oscuras */
 }
 
 /* Tipografía */
@@ -23,8 +29,7 @@
 .d-h3 { font-family: var(--f-display); font-weight: 420; font-size: clamp(1.35rem, 1.2rem + .6vw, 1.75rem); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); margin: 0 0 var(--s-2); }
 .d-h1 em, .d-h2 em, .d-h3 em { font-style: italic; font-weight: 340; color: var(--magenta); }
 .d-lead { font-size: var(--t-lg); line-height: 1.6; color: var(--text); max-width: 44ch; }
-.d-eyebrow { display: inline-flex; align-items: center; gap: .7em; margin: 0 0 var(--s-4); font-size: var(--t-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta); }
-.d-eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+.d-eyebrow { display: block; margin: 0 0 var(--s-3); font-size: var(--t-xs); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--magenta); }
 .d-num { font-family: var(--f-display); font-style: italic; color: var(--magenta); }
 
 /* Ritmo */
@@ -49,8 +54,8 @@
 
 /* Chips de filtro (de B, con las medidas de D) */
 .d-chip { flex: none; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 1.15em; border-radius: 999px; border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
-.d-chip:hover { box-shadow: inset 0 0 0 1px var(--magenta); }
-.d-chip[aria-pressed='true'], .d-chip[aria-current='true'] { background: var(--ink); color: #fffdfd; box-shadow: none; }
+.d-chip:hover { box-shadow: inset 0 0 0 1px var(--d-oro); }
+.d-chip[aria-pressed='true'], .d-chip[aria-current='true'] { background: var(--ink); color: #fffdfd; box-shadow: inset 0 0 0 1px var(--d-oro), inset 0 0 0 3px var(--ink); }
 .d-chip:active { transform: scale(.97); }
 .d-chip small { font-size: var(--t-xs); font-weight: 600; opacity: .6; }
 
@@ -76,3 +81,12 @@
 .d-oscuro .d-h2 em, .d-oscuro .d-h3 em { color: var(--d-acento-oscuro); }
 .d-oscuro .d-eyebrow { color: var(--d-acento-oscuro); }
 .d-oscuro :focus-visible { outline-color: var(--rosa); }
+
+/* Subrayado dorado que crece al pasar o enfocar (enlaces de texto con intención) */
+.d-subraya { text-decoration: none; background: linear-gradient(var(--d-oro), var(--d-oro)) left 100% / 0 1px no-repeat; transition: background-size .35s var(--ease), color .2s var(--ease); }
+.d-subraya:hover, .d-subraya:focus-visible { background-size: 100% 1px; }
+
+/* Respuesta táctil: un destello dorado breve al tocar (en táctil no hay hover) */
+@media (hover: none) {
+  .d-chip:active, .btn:active { box-shadow: inset 0 0 0 1px var(--d-oro); }
+}

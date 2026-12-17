@@ -19,6 +19,11 @@ export const negocio = {
   mapsUrl: 'https://maps.app.goo.gl/ginKD4rqcgpMeGs78',
   gaby: { nombre: 'Gaby Coronel', rol: 'Directora y docente de Almas Lindas' },
   certificadora: 'Cámara Argentina para la Formación Profesional y la Capacitación Laboral',
+  /**
+   * Alumnos formados (respaldo bajo el hero). Dato informado por NODO; falta que Gabriela lo confirme
+   * antes de publicarlo como afirmación institucional definitiva. Para cambiarlo, editar sólo `valor`.
+   */
+  alumnosFormados: { valor: 70, prefijo: '+', confirmado: false },
 };
 
 /** Dirección en una línea: «Sáenz 114, entre Pellegrini y Alem, Lomas de Zamora, Buenos Aires». */

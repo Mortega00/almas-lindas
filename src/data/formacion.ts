@@ -38,6 +38,8 @@ export interface Capacitacion {
   /** Aval documentado en el material de la clienta */
   certificada: boolean;
   certificacionDetalle?: string;
+  /** Video corto del procedimiento (reproducción voluntaria, sin sonido) */
+  video?: { src: string; poster: string; pie: string; ancho: number; alto: number };
   /** Próximo inicio: sólo cuando esté confirmado */
   proximoInicio?: string;
   foto?: FotoId;
@@ -418,8 +420,9 @@ export const capacitaciones: Capacitacion[] = [
     incluye: ['Formación presencial', 'Material de estudio', 'Acompañamiento docente durante todo el curso', 'Certificación avalada por la Cámara Argentina'],
     certificada: true,
     certificacionDetalle: 'El certificado se entrega tras aprobar la evaluación final teórica y práctica.',
-    foto: 'colorimetria-aplicacion-alumna',
+    foto: 'colorimetria-apuntes-colores-frios',
     fotosExtra: ['practica-grupal-colorimetria-salon'],
+    video: { src: '/video/colorimetria-formula-balanza.mp4', poster: '/video/colorimetria-formula-balanza.jpg', pie: 'Preparación de una fórmula de decoloración con balanza', ancho: 540, alto: 960 },
     programaCompleto: true,
     relacionados: ['colorimetria-inicial', 'peluqueria-integral-profesional', 'alisado-fotonico-laser'],
     seo: {
@@ -508,22 +511,93 @@ export const capacitaciones: Capacitacion[] = [
     area: 'estetica',
     nombre: 'Manicuría Inicial',
     nivel: 'Nivel inicial',
-    resumen: 'Estamos terminando de preparar el programa. Escribinos y te avisamos cuando esté disponible.',
+    resumen: 'Preparación de la uña natural, esmaltado semipermanente y kapping gel, con demostraciones y prácticas guiadas.',
     presentacion:
-      'El curso de Manicuría Inicial se dicta de forma presencial en grupos de hasta 4 personas. Estamos terminando de preparar el programa completo: si te interesa, escribinos y te avisamos cuando esté disponible.',
-    dirigidoA: [],
+      'Una formación para iniciarse en el mundo de la manicuría y adquirir los conocimientos básicos para realizar servicios de esmaltado semipermanente y kapping gel. El objetivo es brindar herramientas teóricas y prácticas para preparar la uña natural, utilizar correctamente los productos y desarrollar ambas técnicas de manera prolija y segura.',
+    dirigidoA: ['Personas que desean iniciarse en el mundo de la manicuría.', 'Quienes quieren aprender esmaltado semipermanente y kapping gel.'],
     requisitos: '',
+    duracion: '2 meses',
+    frecuencia: '1 clase por semana',
+    cargaHoraria: '2 horas por clase',
     cupoMaximo: 4,
-    aprenderas: [],
-    programa: [],
-    incluye: [],
+    aprenderas: [
+      'Preparar la uña natural: cutículas, limado y superficie.',
+      'Trabajar con higiene y bioseguridad profesional.',
+      'Aplicar esmaltado semipermanente y retirarlo de forma segura.',
+      'Aplicar, nivelar y mantener kapping gel.',
+      'Reconocer y corregir errores, y orientar a la clienta sobre los cuidados.',
+    ],
+    programa: [
+      {
+        titulo: 'Introducción a la manicuría',
+        items: [
+          'Introducción a la manicuría profesional.',
+          'Anatomía y estructura de la uña natural.',
+          'Tipos y formas de uñas.',
+          'Reconocimiento de alteraciones y patologías ungueales.',
+          'Herramientas y materiales de trabajo.',
+        ],
+      },
+      {
+        titulo: 'Higiene y bioseguridad',
+        items: [
+          'Higiene y preparación del espacio de trabajo.',
+          'Limpieza y desinfección de herramientas.',
+          'Medidas de seguridad e higiene profesional.',
+          'Prevención de contaminación cruzada.',
+        ],
+      },
+      {
+        titulo: 'Preparación de la uña natural',
+        items: [
+          'Higienización y preparación de manos.',
+          'Trabajo de cutículas.',
+          'Limado y definición de la forma.',
+          'Preparación de la superficie ungueal.',
+          'Aplicación de productos preparadores.',
+        ],
+      },
+      {
+        titulo: 'Esmaltado semipermanente',
+        items: [
+          'Conocimiento de productos y materiales.',
+          'Preparación de la uña natural.',
+          'Aplicación de base, color y top coat.',
+          'Uso correcto de lámpara LED/UV.',
+          'Técnicas de esmaltado y sellado.',
+          'Retiro seguro del producto.',
+        ],
+      },
+      {
+        titulo: 'Kapping gel',
+        items: [
+          'Introducción al sistema de kapping.',
+          'Diferencias entre esmaltado semipermanente y kapping.',
+          'Preparación de la uña natural.',
+          'Aplicación y nivelación del gel.',
+          'Construcción y refuerzo de la uña natural.',
+          'Limado y terminación del servicio.',
+          'Mantenimiento y retiro.',
+        ],
+      },
+      {
+        titulo: 'Práctica profesional',
+        items: [
+          'Práctica de esmaltado semipermanente.',
+          'Práctica de kapping gel.',
+          'Reconocimiento y corrección de errores.',
+          'Cuidados posteriores y recomendaciones para la clienta.',
+        ],
+      },
+    ],
+    incluye: ['Formación presencial', 'Material de estudio', 'Demostraciones y prácticas guiadas', 'Acompañamiento docente', 'Certificación de la formación'],
+    // El programa dice "Certificación de la formación" sin nombrar el aval: no se afirma el de la Cámara hasta confirmarlo.
     certificada: false,
-    programaCompleto: false,
-    notaPrograma: 'Programa en preparación',
+    programaCompleto: true,
     relacionados: ['cosmetologia-inicial', 'taller-de-cejas'],
     seo: {
       titulo: 'Curso de Manicuría Inicial en Lomas de Zamora',
-      descripcion: 'Curso presencial de Manicuría Inicial en Almas Lindas, Lomas de Zamora. Programa en preparación: consultá por WhatsApp.',
+      descripcion: 'Curso presencial de Manicuría Inicial en Lomas de Zamora: uña natural, esmaltado semipermanente y kapping gel. 2 meses, una clase por semana.',
     },
   },
   // ——— TALLERES ———
@@ -599,46 +673,53 @@ export const capacitaciones: Capacitacion[] = [
     nombre: 'Taller de Alisado Fotónico Láser',
     nombreCorto: 'Alisado Fotónico Láser',
     nivel: 'Taller intensivo',
-    resumen: 'Diagnóstico, protocolo completo y aplicación paso a paso del alisado fotónico láser, con práctica supervisada.',
+    resumen: 'Taller intensivo de 6 horas: diagnóstico capilar, protocolo completo y aplicación paso a paso, con práctica supervisada.',
     presentacion:
-      'Un taller teórico-práctico para aprender el protocolo completo del alisado fotónico láser: desde el diagnóstico capilar hasta la aplicación paso a paso y los cuidados posteriores, con consejos para ofrecer el servicio de manera profesional.',
+      'Un taller intensivo para aprender el protocolo completo del alisado fotónico láser: desde el diagnóstico capilar hasta la aplicación paso a paso y los cuidados posteriores, con recomendaciones para potenciar los resultados y consejos para ofrecer el servicio de manera profesional.',
     dirigidoA: ['Quienes quieren incorporar el alisado fotónico láser a sus servicios.'],
     requisitos: '',
-    duracion: '6 horas en dos encuentros',
+    duracion: '6 horas',
     cargaHoraria: '2 horas de teoría + 4 horas de práctica',
-    cupoMaximo: 8,
     aprenderas: [
       'Diagnóstico capilar.',
       'Protocolo completo del alisado fotónico láser.',
       'Aplicación correcta paso a paso.',
-      'Cuidados posteriores y recomendaciones para potenciar resultados.',
+      'Cuidados posteriores.',
+      'Recomendaciones para potenciar resultados.',
       'Consejos para ofrecer el servicio de manera profesional.',
     ],
     programa: [
       {
-        titulo: 'Día 1 · Teoría',
+        titulo: 'Qué vas a aprender',
         items: [
-          'Fundamentos del alisado fotónico.',
-          'Principios activos y beneficios.',
           'Diagnóstico capilar.',
-          'Bioseguridad y protocolos.',
-          'Uso correcto del láser.',
+          'Protocolo completo del alisado fotónico láser.',
+          'Aplicación correcta paso a paso.',
           'Cuidados posteriores.',
+          'Recomendaciones para potenciar resultados.',
+          'Consejos para ofrecer el servicio de manera profesional.',
         ],
       },
       {
-        titulo: 'Día 2 · Práctica',
-        items: ['Preparación del cabello.', 'Aplicación paso a paso.', 'Trabajo con modelos.', 'Resolución de dudas.', 'Tips profesionales.'],
+        titulo: 'Cómo se cursa',
+        items: [
+          'Taller intensivo de 6 horas: 2 horas de teoría y 4 horas de práctica.',
+          'Práctica supervisada y aplicación de la técnica paso a paso.',
+          'Material de estudio.',
+          'Cupos limitados para acompañar la práctica de cada alumna.',
+        ],
       },
     ],
     incluye: ['Material de estudio', 'Práctica supervisada', 'Aplicación de la técnica paso a paso', 'Certificación avalada por la Cámara Argentina'],
     certificada: true,
+    certificacionDetalle: 'Certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa',
+    video: { src: '/video/alisado-fotonico-laser.mp4', poster: '/video/alisado-fotonico-laser.jpg', pie: 'Aplicación con equipo de luz en el salón de Almas Lindas', ancho: 540, alto: 960 },
     programaCompleto: true,
     relacionados: ['tratamientos-capilares', 'peluqueria-integral-profesional', 'master-colorimetria-avanzada'],
     seo: {
       titulo: 'Taller de Alisado Fotónico Láser en Lomas de Zamora',
       descripcion:
-        'Taller teórico-práctico de alisado fotónico láser: diagnóstico, protocolo y aplicación con práctica supervisada. 6 horas presenciales en Lomas de Zamora.',
+        'Taller intensivo de alisado fotónico láser: diagnóstico capilar, protocolo y aplicación paso a paso con práctica supervisada. 6 horas en Lomas de Zamora.',
     },
   },
   {

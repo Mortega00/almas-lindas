@@ -29,6 +29,9 @@ export const defs = {
   'servicio-cejas-perfilado': { alt: 'Cejas con diseño y perfilado realizados en Almas Lindas' },
   'servicio-cejas-laminado': { alt: 'Cejas con laminado realizado en Almas Lindas' },
   'servicio-capilar-resultado': { alt: 'Cabello largo, lacio y con brillo después de un tratamiento capilar en Almas Lindas' },
+  'hero-practica-celular': { alt: 'Alumnas trabajando sobre modelos bajo el cartel luminoso de Almas Lindas' },
+  'gaby-coronel-retrato': { alt: 'Gaby Coronel, directora de Almas Lindas, con el delantal del centro en el salón' },
+  'fachada-saenz-114': { alt: 'Frente de Almas Lindas en Sáenz 114, con el cartel de cursos y talleres avalados' },
   // Ilustrativas (Unsplash)
   'facial-brocha': { alt: 'Esteticista aplicando una máscara facial con pincel', ilustrativa: unsplash('Kimia Kazemi', 'Xxs9WvkUPLo') },
   'facial-gabinete': { alt: 'Tratamiento facial de gabinete: aplicación de máscara con guantes', ilustrativa: unsplash('Kimia Kazemi', 'RbIcMsh0NSk') },
@@ -56,7 +59,7 @@ const porCapacitacion: Record<string, FotoId> = {
   'peluqueria-integral-intensivo': 'practica-color-grupo',
   'barberia-nivel-1': 'barberia-practica-dos-alumnos',
   'colorimetria-inicial': 'colorimetria-clase-teorica-estrella',
-  'master-colorimetria-avanzada': 'colorimetria-aplicacion-alumna',
+  'master-colorimetria-avanzada': 'colorimetria-apuntes-colores-frios',
   'cosmetologia-inicial': 'facial-gabinete',
   'manicuria-inicial': 'manicuria',
   'tratamientos-capilares': 'servicio-capilar-resultado',

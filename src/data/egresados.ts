@@ -1,0 +1,58 @@
+/**
+ * Alumnas y alumnos con su certificado (fotos enviadas por el centro, dic. 2026).
+ *
+ * PRIVACIDAD
+ * - Las imágenes viven en src/assets/egresados/ y están excluidas del repositorio (.gitignore) hasta que
+ *   Gabriela confirme la autorización de cada persona. Sin esos archivos la galería no se muestra:
+ *   el sitio publicado no incluye ninguna de estas fotos.
+ * - En cada copia se ocultó de forma irreversible el certificado (nombre, DNI, QR, firmas), se quitaron los
+ *   metadatos y no se modificaron rostros. Los originales quedan en material-nuevo/ (fuera del repositorio).
+ * - No se registran nombres. Excluidas: una foto con un niño, una con una persona que podría ser menor, un
+ *   duplicado exacto, una de baja calidad, una grupal de un taller fuera del catálogo y el flyer de Manicuría.
+ *
+ * certificado: 'aprobacion' (cursos) o 'asistencia' (talleres), según lo que dice cada certificado.
+ * curso: slug de la capacitación cuando se pudo leer en el certificado; null si no es legible.
+ */
+export type TipoCertificado = 'aprobacion' | 'asistencia';
+export interface Egresado { id: string; certificado: TipoCertificado; curso: string | null; publicar?: boolean }
+
+export const textoCertificado: Record<TipoCertificado, string> = {
+  aprobacion: 'Certificado de aprobación',
+  asistencia: 'Certificado de asistencia',
+};
+
+export const egresados: Egresado[] = [
+  { id: 'egresado-17', certificado: 'aprobacion', curso: 'peluqueria-integral-profesional' },
+  { id: 'egresado-20', certificado: 'aprobacion', curso: 'peluqueria-integral-profesional' },
+  { id: 'egresado-21', certificado: 'aprobacion', curso: 'peluqueria-integral-profesional' },
+  { id: 'egresado-22', certificado: 'aprobacion', curso: 'peluqueria-integral-profesional' },
+  { id: 'egresado-42', certificado: 'aprobacion', curso: 'peluqueria-integral-profesional' },
+  { id: 'egresado-43', certificado: 'aprobacion', curso: 'peluqueria-integral-profesional' },
+  { id: 'egresado-11', certificado: 'aprobacion', curso: 'master-colorimetria-avanzada' },
+  { id: 'egresado-12', certificado: 'aprobacion', curso: 'master-colorimetria-avanzada' },
+  { id: 'egresado-26', certificado: 'aprobacion', curso: 'master-colorimetria-avanzada' },
+  { id: 'egresado-31', certificado: 'aprobacion', curso: 'master-colorimetria-avanzada' },
+  { id: 'egresado-33', certificado: 'aprobacion', curso: 'master-colorimetria-avanzada' },
+  { id: 'egresado-14', certificado: 'aprobacion', curso: 'colorimetria-inicial' },
+  { id: 'egresado-15', certificado: 'aprobacion', curso: 'colorimetria-inicial' },
+  { id: 'egresado-28', certificado: 'aprobacion', curso: 'colorimetria-inicial' },
+  { id: 'egresado-29', certificado: 'aprobacion', curso: 'colorimetria-inicial' },
+  { id: 'egresado-34', certificado: 'aprobacion', curso: 'barberia-nivel-1' },
+  { id: 'egresado-37', certificado: 'aprobacion', curso: 'barberia-nivel-1' },
+  { id: 'egresado-16', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-18', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-23', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-25', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-32', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-36', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-38', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-39', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-40', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-41', certificado: 'asistencia', curso: 'tratamientos-capilares' },
+  { id: 'egresado-07', certificado: 'asistencia', curso: 'taller-de-cejas' },
+  { id: 'egresado-09', certificado: 'asistencia', curso: 'taller-de-cejas' },
+  { id: 'egresado-10', certificado: 'asistencia', curso: 'taller-de-cejas' },
+  { id: 'egresado-27', certificado: 'asistencia', curso: 'taller-de-cejas' },
+  { id: 'egresado-19', certificado: 'asistencia', curso: 'alisado-fotonico-laser' },
+  { id: 'egresado-13', certificado: 'asistencia', curso: null },
+];

@@ -4,6 +4,11 @@
  * Por ahora NO se publican: las fechas conocidas salen de posteos históricos de Instagram y no están
  * confirmadas como próximas convocatorias. Las fechas y horarios se consultan por WhatsApp.
  *
+ * Fuentes (dic. 2026): flyers de WhatsApp de diciembre de 2026 (Tratamientos Capilares, Barbería N1, Cosmetología,
+ * Colorimetría Inicial, Peluquería Integral y Manicuría). Los flyers no indican el año: se asume enero de 2027
+ * porque los días de la semana coinciden con ese mes (salvo la discrepancia de Barbería, ver abajo). A confirmar con Gabriela.
+ * Máster en Colorimetría Avanzada: la fecha sale de un posteo anterior y no figura en los flyers nuevos.
+ *
  * Para publicar una convocatoria cuando la clienta lo pida:
  *   1. Cargar o editar la entrada en `convocatorias` (inicio en formato AAAA-MM-DD, días, horario).
  *   2. Marcarla con `publicar: true`.
@@ -32,10 +37,12 @@ export const convocatorias: Convocatoria[] = [
   {
     id: 'barberia-2027-01',
     capacitacion: 'barberia-nivel-1',
-    inicio: null,
+    inicio: '2027-01-04',
     dias: ['lunes', 'miércoles'],
     horario: '18:00',
     estado: 'a-confirmar',
+    // El flyer dice «Lunes 4 y Miércoles 7»: el 7 de enero de 2027 es jueves (el miércoles es el 6). Confirmar.
+    observaciones: 'Fecha del segundo encuentro a confirmar.',
     publicar: false,
   },
   {
@@ -103,7 +110,7 @@ export const convocatorias: Convocatoria[] = [
     estado: 'abierta',
     publicar: false,
   },
-  // Anunciados para enero de 2027 sin fecha ni horario publicados:
+  // Sin fecha ni horario en las fuentes disponibles:
   {
     id: 'cejas-2027',
     capacitacion: 'taller-de-cejas',
@@ -121,11 +128,13 @@ export const convocatorias: Convocatoria[] = [
     publicar: false,
   },
   {
-    id: 'manicuria-2027',
+    id: 'manicuria-2027-01',
     capacitacion: 'manicuria-inicial',
-    inicio: null,
-    dias: [],
-    estado: 'a-confirmar',
+    inicio: '2027-01-12',
+    dias: ['martes'],
+    horario: '11:00',
+    estado: 'abierta',
+    // Flyer: «Comienza Martes 12/1 a las 11 hs · Duración 2 Meses · 1 vez por semana».
     publicar: false,
   },
 ];

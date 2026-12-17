@@ -3,6 +3,7 @@
  * Opción D · Inicio. Base editorial de A con una sola fotografía protagonista (la del hero de B),
  * dos caminos claros, una selección breve de trabajos reales, el centro y la visita.
  */
+import { getImage } from 'astro:assets';
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import Ampliable from './Ampliable.astro';
@@ -10,7 +11,17 @@ import { negocio } from '../../data/negocio';
 import { resenasPublicas, resenasFuente } from '../../data/resenas';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
+import { foto } from '../../data/fotos';
 const r = rutasOp('D');
+// Hero: dos encuadres de la misma práctica real (escritorio apaisado, celular vertical con el cartel luminoso arriba).
+const hEsc = foto('practica-color-grupo');
+const hCel = foto('hero-practica-celular');
+const srcset = async (src: ImageMetadata, ws: number[], format: 'avif' | 'webp' | 'jpg') =>
+  (await Promise.all(ws.filter((w) => w <= src.width).map(async (w) => `${(await getImage({ src, width: w, format, quality: 74 })).src} ${w}w`))).join(', ');
+const heroEsc = { avif: await srcset(hEsc.src, [960, 1280, 1600], 'avif'), webp: await srcset(hEsc.src, [960, 1280, 1600], 'webp') };
+const heroCel = { avif: await srcset(hCel.src, [480, 800], 'avif'), webp: await srcset(hCel.src, [480, 800], 'webp') };
+const heroFallback = await getImage({ src: hEsc.src, width: 1280, format: 'jpg', quality: 74 });
+const alumnos = negocio.alumnosFormados;
 const estetica = [
   { t: 'Facial', href: `${r.tratamientos}#facial` },
   { t: 'Cejas', href: `${r.tratamientos}#cejas` },
@@ -29,18 +40,39 @@ const formacion = [
 const cita = resenasPublicas[0];
 ---
 <section class="d-hero" aria-labelledby="d-hero-t">
-  <div class="d-hero-txt">
-    <p class="d-eyebrow">Estética &amp; Formación</p>
+  <picture class="d-hero-media">
+    <source media="(max-width: 699px)" type="image/avif" srcset={heroCel.avif} sizes="100vw" />
+    <source media="(max-width: 699px)" type="image/webp" srcset={heroCel.webp} sizes="100vw" />
+    <source type="image/avif" srcset={heroEsc.avif} sizes="100vw" />
+    <source type="image/webp" srcset={heroEsc.webp} sizes="100vw" />
+    <img src={heroFallback.src} alt={hEsc.alt} width={hEsc.src.width} height={hEsc.src.height} fetchpriority="high" loading="eager" decoding="sync" />
+  </picture>
+  <div class="d-hero-velo" aria-hidden="true"></div>
+  <div class="wrap d-hero-txt">
     <h1 class="d-h1" id="d-hero-t">Estética y formación <em>profesional</em></h1>
-    <p class="d-lead">Tratamientos de estética, cursos y talleres presenciales con práctica en el salón, en Lomas de Zamora.</p>
+    <p class="d-lead">Tratamientos de estética y cursos con práctica real en nuestro salón de Lomas de Zamora.</p>
     <div class="btn-row">
-      <a class="btn" href={r.tratamientos}>Ver tratamientos</a>
-      <a class="btn btn--ghost" href={r.formacion}>Cursos y talleres</a>
+      <a class="btn btn--claro" href={r.tratamientos}>Ver tratamientos</a>
+      <a class="btn btn--velo" href={r.formacion}>Cursos y talleres</a>
     </div>
   </div>
-  <div class="d-hero-foto">
-    <Foto id="facial-gabinete" priority sizes="(min-width: 960px) 58vw, 100vw" widths={[480, 800, 1100, 1500, 2000]} position="50% 42%" />
-  </div>
+</section>
+
+<section class="d-respaldo" aria-label="Respaldo de la formación en Almas Lindas">
+  <ul class="wrap d-resp">
+    <li class="d-resp-alumnos">
+      <strong class="d-resp-num" data-contador={alumnos.valor} data-prefijo={alumnos.prefijo}>{alumnos.prefijo}{alumnos.valor}</strong>
+      <span>alumnos formados</span>
+    </li>
+    <li>
+      <span class="d-resp-ic" aria-hidden="true"><Icon name="users" /></span>
+      <span><strong>Práctica real</strong>Formación con modelos en el salón</span>
+    </li>
+    <li>
+      <span class="d-resp-ic" aria-hidden="true"><Icon name="cert" /></span>
+      <span><strong>Certificación avalada</strong>Según cada programa</span>
+    </li>
+  </ul>
 </section>
 
 <section class="d-sec d-caminos" aria-labelledby="d-caminos-t">
@@ -65,7 +97,7 @@ const cita = resenasPublicas[0];
       </article>
       <article class="d-camino d-camino--b">
         <a class="d-foto d-camino-foto" href={r.formacion} tabindex="-1" aria-hidden="true" data-r="wipe">
-          <Foto id="colorimetria-aplicacion-alumna" sizes="(min-width: 900px) 44vw, 100vw" widths={[480, 800]} position="50% 30%" />
+          <Foto id="practica-peluqueria-salon" sizes="(min-width: 900px) 44vw, 100vw" widths={[480, 800, 1100]} position="50% 35%" />
         </a>
         <div class="d-camino-txt" data-r="up">
           <p class="d-eyebrow">Formación</p>
@@ -133,6 +165,7 @@ const cita = resenasPublicas[0];
 
 <section class="d-visita" id="visita" aria-labelledby="d-visita-t">
   <div class="wrap d-visita-in" data-r="up">
+    <figure class="d-foto d-visita-foto"><Foto id="fachada-saenz-114" sizes="(min-width: 960px) 40vw, 100vw" widths={[480, 800, 1200, 1574]} /></figure>
     <div>
       <p class="d-eyebrow">Visitanos</p>
       <h2 class="d-h2" id="d-visita-t">{negocio.direccion.calle}</h2>
@@ -146,39 +179,100 @@ const cita = resenasPublicas[0];
   </div>
 </section>
 
-<style>
-  /* ---------- Hero: una foto dominante y un texto breve ---------- */
-  .d-hero { display: grid; background: linear-gradient(180deg, var(--paper) 0%, var(--d-porcelana) 100%); overflow-x: clip; }
-  .d-hero-txt { padding: var(--s-6) var(--gutter) var(--s-7); }
-  .d-hero-txt .d-lead { max-width: 34ch; margin-bottom: var(--s-6); }
-  .d-hero-foto { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 72svh; background: var(--d-porcelana); }
-  .d-hero-foto :global(picture), .d-hero-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (min-width: 600px) and (max-width: 959px) {
-    .d-hero-foto { aspect-ratio: 16 / 11; }
+<script>
+  /*
+   * Contador del respaldo. Adaptado del comportamiento de «Number Ticker» (Magic UI, licencia MIT,
+   * https://magicui.design/docs/components/number-ticker) a JS sin dependencias: cuenta una sola vez al
+   * entrar en pantalla, después de la animación de la firma. El HTML ya trae el valor final (sin JS y con
+   * movimiento reducido se ve el número real, sin animación). Ancho fijo en ch: no mueve la composición.
+   */
+  const el = document.querySelector<HTMLElement>('[data-contador]');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !quieto && 'IntersectionObserver' in window) {
+    const fin = Number(el.dataset.contador);
+    const pre = el.dataset.prefijo ?? '';
+    el.style.minWidth = `${(pre + fin).length}ch`;
+    el.textContent = pre + '0';
+    const correr = () => {
+      const t0 = performance.now(), dur = 1300;
+      const paso = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = pre + Math.round(fin * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+    const html = document.documentElement;
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      if (!html.classList.contains('intro')) return correr();
+      const mo = new MutationObserver(() => { if (!html.classList.contains('intro')) { mo.disconnect(); correr(); } });
+      mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    }, { threshold: 0.35 });
+    io.observe(el);
   }
-  @media (min-width: 960px) {
-    .d-hero {
-      grid-template-columns: max(var(--gutter), (100% - var(--wrap)) / 2) minmax(0, 5fr) minmax(0, 7fr);
-      min-height: clamp(560px, calc(100svh - var(--header-h)), 860px);
-    }
-    .d-hero-txt { grid-column: 2; align-self: center; padding: var(--s-8) var(--s-8) var(--s-8) 0; }
-    .d-hero .d-h1 { font-size: clamp(3.4rem, 1.2rem + 4.2vw, 5.8rem); }
-    .d-hero-foto { grid-column: 3; aspect-ratio: auto; max-height: none; height: 100%; }
+</script>
+
+<style>
+  /* ---------- Hero: fotografía real a todo el ancho, texto sobre la imagen ---------- */
+  .d-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(540px, 84svh, 700px); overflow: hidden; background: var(--d-ciruela-2); color: #fffdfd; }
+  .d-hero-media, .d-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .d-hero-media { z-index: -2; }
+  .d-hero-media img { object-fit: cover; object-position: 50% 0%; filter: saturate(.92) contrast(1.03); }
+  /* Velo localizado: oscurece sólo donde va el texto y funde la foto con la franja de respaldo */
+  .d-hero-velo { position: absolute; inset: 0; z-index: -1; background:
+      linear-gradient(180deg, rgba(46, 29, 40, 0) 26%, rgba(46, 29, 40, .55) 52%, rgba(46, 29, 40, .93) 80%, var(--d-ciruela-2) 100%); }
+  .d-hero-txt { padding-block: var(--s-8) var(--s-6); }
+  .d-hero .d-h1 { color: #fffdfd; font-size: clamp(2.3rem, 1.2rem + 5vw, 3.4rem); max-width: 14ch; margin-bottom: var(--s-4); text-wrap: balance; }
+  .d-hero .d-h1 em { color: var(--d-acento-oscuro); }
+  .d-hero .d-lead { color: #f1e4ea; max-width: 34ch; margin-bottom: var(--s-6); }
+  .d-hero .btn-row { gap: var(--s-3); }
+  .btn--claro { --bg: #fffdfd; --fg: var(--ink); --bd: transparent; }
+  .btn--claro:hover { --bg: #f6ecef; --bd: var(--d-oro-claro); }
+  .btn--velo { --bg: rgba(255, 253, 253, .06); --fg: #fffdfd; --bd: rgba(255, 253, 253, .62); }
+  .btn--velo:hover { --bg: rgba(255, 253, 253, .12); --bd: var(--d-oro-claro); }
+  @media (max-width: 479px) {
+    .d-hero .btn-row { display: grid; grid-template-columns: 1fr 1fr; }
+    .d-hero .btn-row .btn { justify-content: center; padding-inline: .8em; white-space: nowrap; }
+  }
+  @media (max-width: 374px) { .d-hero .btn-row { grid-template-columns: 1fr; } }
+  @media (min-width: 700px) {
+    .d-hero { align-items: center; min-height: clamp(560px, calc(92svh - var(--header-h)), 760px); }
+    .d-hero-media img { object-position: 62% 12%; }
+    .d-hero-velo { background:
+        linear-gradient(90deg, rgba(46, 29, 40, .9) 0%, rgba(46, 29, 40, .74) 30%, rgba(46, 29, 40, .3) 58%, rgba(46, 29, 40, 0) 78%),
+        linear-gradient(180deg, rgba(46, 29, 40, 0) 70%, var(--d-ciruela-2) 100%); }
+    .d-hero-txt { padding-block: var(--s-9); }
+    .d-hero .d-h1 { font-size: clamp(3rem, 1rem + 4.4vw, 5.1rem); max-width: 12ch; }
+    .d-hero .d-lead { max-width: 36ch; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .d-hero-foto { animation: d-descubrir 1.3s var(--ease) .1s both; }
-    .d-hero-foto :global(img) { animation: d-encuadre 2.2s var(--ease) both; }
-    .d-hero-txt > * { animation: d-sube .7s var(--ease) both; }
-    .d-hero-txt > :nth-child(2) { animation-delay: .08s; }
-    .d-hero-txt > :nth-child(3) { animation-delay: .16s; }
-    .d-hero-txt > :nth-child(4) { animation-delay: .24s; }
-    :global(html.intro) .d-hero-foto, :global(html.intro) .d-hero-foto :global(img), :global(html.intro) .d-hero-txt > * { animation-play-state: paused; }
-    @keyframes d-descubrir { from { clip-path: inset(0 0 0 100%); } }
-    @keyframes d-encuadre { from { transform: scale(1.1); } }
+    .d-hero-media img { animation: d-encuadre 2.4s var(--ease) both; }
+    .d-hero-txt > * { animation: d-sube .8s var(--ease) both; }
+    .d-hero-txt > :nth-child(2) { animation-delay: .1s; }
+    .d-hero-txt > :nth-child(3) { animation-delay: .2s; }
+    :global(html.intro) .d-hero-media img, :global(html.intro) .d-hero-txt > * { animation-play-state: paused; }
+    @keyframes d-encuadre { from { transform: scale(1.06); } }
     @keyframes d-sube { from { opacity: .001; transform: translateY(14px); } }
   }
-  @media (prefers-reduced-motion: no-preference) and (max-width: 959px) {
-    @keyframes d-descubrir { from { clip-path: inset(100% 0 0 0); } }
+
+  /* ---------- Respaldo: tres datos compactos, continuación del hero ---------- */
+  .d-respaldo { background: var(--d-ciruela-2); color: var(--d-sobre-oscuro); padding-block: var(--s-5) var(--s-7); }
+  .d-resp { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-5); border-top: 1px solid rgba(217, 198, 156, .32); padding-top: var(--s-5); }
+  .d-resp li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-sm); line-height: 1.35; }
+  .d-resp li > span:last-child { display: grid; }
+  .d-resp strong { color: #fffdfd; font-weight: 600; }
+  .d-resp-alumnos { grid-column: 1 / -1; align-items: baseline !important; }
+  .d-resp-num { font-family: var(--f-display); font-weight: 360; font-size: clamp(2.6rem, 2rem + 2.4vw, 3.6rem); line-height: 1; letter-spacing: -.03em; color: var(--d-oro-claro) !important; font-variant-numeric: tabular-nums; display: inline-block; }
+  .d-resp-alumnos > span { font-size: var(--t-base); color: #fffdfd; }
+  .d-resp-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--d-oro-claro); box-shadow: inset 0 0 0 1px rgba(217, 198, 156, .5); }
+  .d-resp-ic :global(svg) { width: 19px; height: 19px; }
+  @media (min-width: 760px) {
+    .d-resp { grid-template-columns: auto 1fr 1fr; align-items: center; gap: 0; }
+    .d-resp li { padding-inline: clamp(1.25rem, -1rem + 4vw, 3.5rem); }
+    .d-resp li:first-child { padding-left: 0; grid-column: auto; }
+    .d-resp li + li { border-left: 1px solid rgba(217, 198, 156, .32); }
   }
 
   /* ---------- Dos caminos ---------- */
@@ -248,6 +342,7 @@ const cita = resenasPublicas[0];
   /* ---------- Visita ---------- */
   .d-visita { background: var(--d-petalo); padding-block: var(--s-8); }
   .d-visita-in { display: grid; gap: var(--s-6); align-items: end; }
+  .d-visita-foto { margin: 0; aspect-ratio: 1574 / 1015; }
   .d-visita .d-h2 { margin-bottom: var(--s-3); }
   .d-visita-dir { margin: 0; color: var(--text); font-size: var(--t-lg); }
   .d-contacto { list-style: none; display: grid; border-top: 1px solid var(--line-strong); }
@@ -259,6 +354,7 @@ const cita = resenasPublicas[0];
   .d-contacto a:hover strong { color: var(--magenta); }
   .d-contacto a:hover :global(.d-c-fl) { transform: translateX(4px); }
   @media (min-width: 760px) {
-    .d-visita-in { grid-template-columns: 1fr minmax(300px, 420px); gap: clamp(2rem, -1rem + 6vw, 6.5rem); }
+    .d-visita-in { grid-template-columns: 1fr minmax(300px, 420px); gap: var(--s-6) clamp(2rem, -1rem + 6vw, 6.5rem); }
+    .d-visita-foto { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
   }
 </style>

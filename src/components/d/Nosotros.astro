@@ -1,12 +1,13 @@
 ---
 /**
  * Opción D · Nosotros. La calidez de C con el sistema editorial de D. Presenta el centro y a Gaby como directora.
- * Sólo datos verificados. Hasta tener el retrato de Gaby, el encabezado usa fotos reales del salón (sin atribuirlas a ella).
- * Cada foto aparece una sola vez en la página.
+ * Sólo datos verificados. El encabezado usa el retrato de Gaby provisto por el centro; el local se presenta con
+ * el video de la inauguración (reproducción voluntaria) y la foto del frente. Cada foto aparece una sola vez en la página.
  */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import Ampliable from './Ampliable.astro';
+import Video from './Video.astro';
 import { negocio } from '../../data/negocio';
 import { resenasPublicas, resenasFuente } from '../../data/resenas';
 import { foto, type FotoId } from '../../data/fotos';
@@ -35,7 +36,6 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
 <section class="d-n-hero">
   <div class="wrap d-n-hero-in">
     <div class="d-n-hero-txt">
-      <p class="d-eyebrow">Nosotros</p>
       <h1 class="d-h1">Conocé <em>Almas Lindas</em></h1>
       <p class="d-lead">Un centro de estética y formación profesional. Los tratamientos y las clases comparten el mismo salón y la misma forma de trabajar, bajo la dirección de {negocio.gaby.nombre}, directora y docente.</p>
       <div class="btn-row">
@@ -43,18 +43,16 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
         <a class="btn btn--ghost" href={r.formacion}>Ver cursos y talleres</a>
       </div>
     </div>
-    <div class="d-n-collage">
-      <figure class="d-foto d-n-c1"><Foto id="practica-grupal-colorimetria-salon" sizes="(min-width: 960px) 40vw, 90vw" widths={[480, 800, 1100]} priority /></figure>
-      <figure class="d-foto d-n-c2"><Foto id="instalaciones-salon-ventanal" sizes="(min-width: 960px) 20vw, 45vw" widths={[320, 600]} /></figure>
-      <p class="d-n-c-pie">Clase práctica de colorimetría en el salón</p>
-    </div>
+    <figure class="d-n-retrato">
+      <div class="d-foto"><Foto id="gaby-coronel-retrato" sizes="(min-width: 960px) 34vw, 90vw" widths={[480, 800, 1122]} position="50% 30%" priority /></div>
+      <figcaption>{negocio.gaby.nombre}, directora y docente</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="d-sec d-n-metodo" aria-labelledby="d-n-met">
   <div class="wrap">
     <div class="d-head" data-r="up">
-      <p class="d-eyebrow">La forma de enseñar</p>
       <h2 class="d-h2" id="d-n-met">Cómo se <em>trabaja</em></h2>
     </div>
     <ol class="d-n-m-lista">
@@ -63,10 +61,22 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
   </div>
 </section>
 
+<section class="d-sec d-n-local" aria-labelledby="d-n-loc">
+  <div class="wrap d-n-local-in">
+    <div class="d-n-local-txt" data-r="up">
+      <h2 class="d-h2" id="d-n-loc">El local de <em>{negocio.direccion.calle}</em></h2>
+      <p class="d-lead">Almas Lindas atiende y da clases en {negocio.direccion.calle}, {negocio.direccion.entreCalles}, en {negocio.direccion.localidad}. Así fue la inauguración del local.</p>
+    </div>
+    <div class="d-n-local-video" data-r="up">
+      <Video src="/video/inauguracion.mp4" poster="/video/inauguracion.jpg" pie="Inauguración del local de Sáenz 114" ancho={464} alto={832} sonido etiqueta="Ver la inauguración" />
+    </div>
+    <figure class="d-foto d-n-fachada" data-r="wipe"><Foto id="fachada-saenz-114" sizes="(min-width: 960px) 44vw, 100vw" widths={[480, 800, 1200, 1574]} /></figure>
+  </div>
+</section>
+
 <section class="d-sec d-n-salon" aria-labelledby="d-n-sal">
   <div class="wrap d-n-salon-in">
     <div class="d-n-salon-txt" data-r="up">
-      <p class="d-eyebrow">El espacio</p>
       <h2 class="d-h2" id="d-n-sal">El <em>salón</em></h2>
       <p class="d-lead">Un mismo espacio para los tratamientos y las clases: puestos de trabajo, espejos y luz natural.</p>
     </div>
@@ -78,7 +88,6 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
   <div class="wrap">
     <div class="d-head d-head--split" data-r="up">
       <div>
-        <p class="d-eyebrow">Galería</p>
         <h2 class="d-h2" id="d-n-trab">Trabajos y <em>prácticas</em></h2>
       </div>
       <p>Resultados de tratamientos y momentos de clase, todos en Almas Lindas. Tocá una foto para verla más grande.</p>
@@ -100,7 +109,6 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
   <section class="d-sec d-n-resenas" aria-labelledby="d-n-res">
     <div class="wrap">
       <div class="d-head" data-r="up">
-        <p class="d-eyebrow">Opiniones</p>
         <h2 class="d-h2" id="d-n-res">Lo que dicen <em>quienes cursaron</em></h2>
       </div>
       <ul>
@@ -116,7 +124,6 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
 <section class="d-n-cta" id="visita" aria-labelledby="d-n-cta-t">
   <div class="wrap d-n-cta-in" data-r="up">
     <div>
-      <p class="d-eyebrow">Visitanos</p>
       <h2 class="d-h2" id="d-n-cta-t">Te esperamos en <em>{negocio.direccion.calle}</em></h2>
       <p>{negocio.direccion.entreCalles}, {negocio.direccion.localidad}, {negocio.direccion.provincia}.</p>
     </div>
@@ -131,12 +138,23 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
   .d-n-hero { background: linear-gradient(180deg, var(--paper) 0%, var(--d-crema) 100%); padding-block: var(--s-7) var(--s-8); }
   .d-n-hero-in { display: grid; gap: var(--s-7); align-items: center; }
   .d-n-hero-txt .d-lead { margin-bottom: var(--s-6); }
-  .d-n-collage { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: var(--s-3); }
-  .d-n-collage figure { margin: 0; }
-  .d-n-c1 { grid-column: 1 / -1; aspect-ratio: 4 / 3; border-radius: var(--d-radius-lg) var(--d-radius-lg) var(--d-radius-lg) 96px; }
-  .d-n-c2 { grid-column: 2; aspect-ratio: 4 / 3; margin-top: -22% !important; box-shadow: 0 0 0 6px var(--d-crema); }
-  .d-n-c-pie { grid-column: 1; grid-row: 2; align-self: start; margin: 0; padding-top: var(--s-1); font-size: var(--t-xs); color: var(--muted); }
-  @media (min-width: 960px) { .d-n-hero-in { grid-template-columns: 1.1fr .9fr; gap: var(--s-9); } }
+  .d-n-retrato { margin: 0; max-width: 460px; }
+  .d-n-retrato .d-foto { aspect-ratio: 4 / 5; border-radius: 999px 999px var(--d-radius-lg) var(--d-radius-lg); }
+  .d-n-retrato figcaption { margin-top: var(--s-3); font-size: var(--t-sm); color: var(--muted); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
+  @media (min-width: 960px) { .d-n-hero-in { grid-template-columns: 1.15fr .85fr; gap: var(--s-9); } .d-n-retrato { justify-self: end; width: 100%; } }
+
+  .d-n-local { background: var(--d-crema); }
+  .d-n-local-in { display: grid; gap: var(--s-6); }
+  .d-n-local-video { width: min(240px, 62%); justify-self: center; order: 3; }
+  .d-n-local-txt { order: 1; }
+  .d-n-fachada { order: 2; }
+  .d-n-fachada { margin: 0; aspect-ratio: 1574 / 1015; }
+  @media (min-width: 900px) {
+    .d-n-local-in { grid-template-columns: minmax(240px, 300px) 1fr; grid-template-areas: 'txt txt' 'video foto'; column-gap: var(--s-7); align-items: end; }
+    .d-n-local-txt { grid-area: txt; max-width: 52ch; }
+    .d-n-local-video { grid-area: video; width: auto; justify-self: stretch; }
+    .d-n-fachada { grid-area: foto; }
+  }
 
   .d-n-metodo { background: var(--paper); }
   .d-n-m-lista { list-style: none; display: grid; gap: var(--s-4); }

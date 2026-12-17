@@ -1,0 +1,96 @@
+# Material nuevo del cliente — inventario y uso (diciembre de 2026)
+
+Carpeta revisada: `C:\NODO\almas-lindas\material-nuevo` (49 archivos). **La carpeta original quedó intacta** y no está en el repositorio. El sitio usa sólo copias preparadas para la web. Este documento no registra nombres de alumnas ni alumnos ni datos de los certificados.
+
+## Clasificación
+
+| Grupo | Cantidad | Detalle |
+| --- | --- | --- |
+| Flyers de convocatoria | 6 | Tratamientos Capilares, Barbería N1, Cosmetología, Colorimetría Inicial, Peluquería Integral y Manicuría |
+| Fotos de alumnas y alumnos con su certificado | 38 | Tomadas en el salón, frente al logo de Almas Lindas |
+| Fachada | 1 | Frente de Sáenz 114 |
+| Retrato de Gaby | 1 | Con el delantal del centro |
+| Video | 1 | Inauguración del local (4,9 s, con sonido) |
+| Documentos PDF | 2 | Taller de Alisado Láser y Manicuría Inicial (contienen aranceles: **no se publican**) |
+
+Además se revisaron tres videos de procedimientos enviados por WhatsApp (fuera de la carpeta).
+
+## Duplicados, similares y calidad
+
+- **Duplicado exacto:** dos fotos idénticas (mismo archivo). Se usa una.
+- **La misma persona en varias fotos:** tres casos (una persona con tres certificados distintos y dos personas con dos). Se conservan: cada foto corresponde a un curso diferente.
+- **Baja calidad:** una foto angosta y de baja resolución. Descartada.
+- **Flyers:** se usaron sólo como fuente de información (no aparecen como imágenes en el sitio).
+
+## Certificados identificados
+
+Se distinguió el tipo de certificado según lo que dice cada uno. No se inventó ningún dato: cuando el curso no se lee, queda sin curso.
+
+| Programa | Tipo | Fotos |
+| --- | --- | --- |
+| Peluquería Integral Profesional | Aprobación | 6 |
+| Máster en Colorimetría Avanzada | Aprobación | 5 |
+| Colorimetría Capilar – Nivel Inicial | Aprobación | 4 |
+| Barbería Nivel 1 | Aprobación | 4 (2 excluidas) |
+| Taller de Tratamientos Capilares (12 h) | Asistencia | 11 (1 excluida por calidad) |
+| Taller de Cejas | Asistencia | 4 |
+| Taller de Alisado Fotónico Láser (6 h) | Asistencia | 1 |
+| Curso no legible | Asistencia | 1 |
+| Taller de Operadora Láser (grupal, fuera del catálogo) | Participación | 1 (excluida) |
+
+## Seleccionados y descartados
+
+**Seleccionadas: 33 fotos de alumnas y alumnos.** Descartadas: 5, por estos motivos:
+- 1 con un niño junto a la egresada;
+- 1 con una persona que podría ser menor de edad;
+- 1 duplicado exacto;
+- 1 de baja calidad;
+- 1 grupal de un taller que no está en el catálogo.
+
+Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
+- **Certificado oculto de forma irreversible** con pixelado, desenfoque y velado: nombre, DNI, QR y firmas quedan ilegibles también al ampliar.
+- Encuadre uniforme 3:4, a 900×1200 px.
+- Leve ajuste de contraste y nitidez, sin tocar rostros, cuerpos ni resultados.
+- Guardadas sin metadatos.
+
+## Dónde se usa cada recurso
+
+| Recurso | Uso |
+| --- | --- |
+| Retrato de Gaby | Encabezado de Nosotros |
+| Fachada | Inicio (sección Visitanos) y Nosotros (El local de Sáenz 114) |
+| Video de inauguración | Nosotros, con reproducción voluntaria y sonido sólo si la persona lo activa |
+| Video de 17,6 s (aplicación con luz azul) | Ficha de Alisado Fotónico Láser, sin sonido |
+| Video de 8,3 s (fórmula en balanza) | Ficha del Máster en Colorimetría Avanzada, sin sonido |
+| Video de 6,2 s | No se usa (repite el de 17,6 s) |
+| 33 fotos con certificado | Galería «Alumnas y alumnos con su certificado» en Cursos y talleres. **Sólo se activa cuando Gaby confirme las autorizaciones**; hoy el sitio publicado no la muestra |
+| PDF de Alisado Láser | Fuente de la ficha (duración, carga horaria, contenidos). Sin aranceles |
+| PDF de Manicuría Inicial | Fuente de la ficha completa (módulos, modalidad, duración). Sin aranceles ni recargos |
+| Flyers | Fuente de `src/data/convocatorias.ts` (no se publican fechas) |
+
+## Flyers frente a los programas
+
+| Programa | Flyer | Coincide con el programa |
+| --- | --- | --- |
+| Tratamientos Capilares | 1 mes, 1 vez por semana, sin conocimientos previos · viernes 8, 17 h | Sí |
+| Barbería N1 | 1 mes, 2 veces por semana, sin conocimientos previos · lunes 4 y «miércoles 7», 18 h | Sí (ver discrepancia de fecha) |
+| Cosmetología | 6 meses, 1 vez por semana · miércoles 13, 14 h, o viernes 15, 10 h | Sí |
+| Colorimetría Inicial | 4 meses, 1 vez por semana, sin conocimientos previos · jueves 14, 17 h | Sí |
+| Peluquería Integral | 9 meses, 1 vez por semana · sábado 16, 17 h; intensivo de 4 meses y medio, martes y jueves 12 y 14, 13 h | Sí |
+| Manicuría | 2 meses, 1 vez por semana · martes 12/1, 11 h | Sí |
+
+### Discrepancias para confirmar (no se sobrescribió nada confirmado)
+
+1. **Barbería N1:** el flyer dice «Miércoles 7», pero el 7 de enero de 2027 es jueves.
+2. **Año de las convocatorias:** los flyers no lo indican. Los días de la semana coinciden con enero de 2027.
+3. **Manicuría:**
+   - El flyer dice «cursos y talleres avalados por la Cámara Argentina».
+   - El PDF sólo dice «certificación de la formación».
+   - La ficha no menciona la Cámara hasta confirmarlo.
+4. **Peluquería Integral:** los certificados dicen 96 horas y el programa intensivo suma 108 horas.
+5. **Nombre del curso:** los certificados dicen «Colorimetría Capilar – Nivel Inicial» y el sitio, «Colorimetría Inicial».
+6. **Máster en Colorimetría Avanzada:** la fecha cargada (sábado 16, 13 h) es de un posteo anterior y no está en los flyers nuevos.
+7. **Alisado Láser:**
+   - El PDF actual habla de un intensivo de 6 horas.
+   - La versión anterior de la ficha decía «dos encuentros» (día 1 teoría, día 2 práctica).
+   - Se tomó el PDF. Hay que confirmar si son uno o dos encuentros.

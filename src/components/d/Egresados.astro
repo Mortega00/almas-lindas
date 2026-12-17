@@ -1,0 +1,134 @@
+---
+/**
+ * Galería de alumnas y alumnos con su certificado. Carril horizontal con miniaturas verticales:
+ * 2–3 visibles en el celular, 4–6 en escritorio. Se navega con los botones, el teclado o deslizando, y cada foto
+ * se amplía en el visor compartido. «Ver todas» despliega la grilla completa.
+ *
+ * Sólo se muestra si las imágenes existen (están fuera del repositorio hasta confirmar las autorizaciones),
+ * así que el sitio publicado no la incluye. Ver src/data/egresados.ts.
+ */
+import { getImage, Picture } from 'astro:assets';
+import { egresados, textoCertificado } from '../../data/egresados';
+import { capacitaciones } from '../../data/formacion';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('D');
+const archivos = import.meta.glob<{ default: ImageMetadata }>('../../assets/egresados/*.jpg', { eager: true });
+const img = (id: string) => archivos[`../../assets/egresados/${id}.jpg`]?.default;
+// Alterna cursos para que el carril no muestre muchas fotos seguidas del mismo programa.
+const grupos = new Map<string, typeof egresados>();
+for (const e of egresados.filter((x) => x.publicar !== false && img(x.id))) {
+  const k = e.curso ?? '—';
+  grupos.set(k, [...(grupos.get(k) ?? []), e]);
+}
+const alternados: typeof egresados = [];
+for (let i = 0; alternados.length < [...grupos.values()].flat().length; i++) for (const g of grupos.values()) if (g[i]) alternados.push(g[i]);
+const items = await Promise.all(
+  alternados
+    .map(async (e) => {
+      const c = e.curso ? capacitaciones.find((x) => x.slug === e.curso) : undefined;
+      const src = img(e.id)!;
+      const grande = await getImage({ src, width: Math.min(1200, src.width), format: 'webp', quality: 80 });
+      const curso = c?.nombre ?? null;
+      return { ...e, src, grande: grande.src, curso, href: c ? r.ficha(c.slug) : null, pie: `${textoCertificado[e.certificado]}${curso ? ` · ${curso}` : ''}` };
+    }),
+);
+---
+{items.length > 0 && (
+  <section class="d-sec d-eg" aria-labelledby="d-eg-t" data-eg>
+    <div class="wrap">
+      <div class="d-head d-head--split" data-r="up">
+        <h2 class="d-h2" id="d-eg-t">Alumnas y alumnos <em>con su certificado</em></h2>
+        <div class="d-eg-ctrl">
+          <p>Fotos tomadas en el salón al terminar cada curso o taller. Tocá una para verla más grande.</p>
+          <div class="d-eg-nav" data-eg-nav hidden>
+            <button type="button" class="d-eg-btn" data-eg-prev aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+            <button type="button" class="d-eg-btn" data-eg-next aria-label="Fotos siguientes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <ul class="d-eg-carril" data-eg-carril tabindex="0" aria-label={`Galería de ${items.length} fotos de alumnas y alumnos`}>
+        {items.map((e) => (
+          <li>
+            <figure>
+              <button type="button" class="d-eg-foto" data-visor={e.grande} data-visor-alt="Alumna o alumno de Almas Lindas con su certificado" data-visor-pie={e.pie} aria-label={`Ampliar foto: ${e.pie}`}>
+                <Picture src={e.src} formats={['avif', 'webp']} widths={[300, 600]} sizes="(min-width: 1100px) 18vw, (min-width: 700px) 28vw, 44vw" alt="Alumna o alumno de Almas Lindas con su certificado" loading="lazy" />
+              </button>
+              <figcaption>
+                <span>{textoCertificado[e.certificado]}</span>
+                {e.href ? <a class="d-subraya" href={e.href}>{e.curso}</a> : e.curso && <>{e.curso}</>}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="btn btn--ghost d-eg-todas" data-eg-todas hidden aria-expanded="false">Ver todas las fotos ({items.length})</button>
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-eg]').forEach((sec) => {
+    const carril = sec.querySelector<HTMLElement>('[data-eg-carril]')!;
+    const nav = sec.querySelector<HTMLElement>('[data-eg-nav]')!;
+    const prev = sec.querySelector<HTMLButtonElement>('[data-eg-prev]')!;
+    const next = sec.querySelector<HTMLButtonElement>('[data-eg-next]')!;
+    const todas = sec.querySelector<HTMLButtonElement>('[data-eg-todas]')!;
+    nav.hidden = false;
+    todas.hidden = false;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const paso = () => carril.clientWidth * 0.85;
+    const estado = () => {
+      const abierto = sec.classList.contains('d-eg--todas');
+      prev.disabled = abierto || carril.scrollLeft < 4;
+      next.disabled = abierto || carril.scrollLeft + carril.clientWidth >= carril.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => carril.scrollBy({ left: -paso(), behavior: quieto ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => carril.scrollBy({ left: paso(), behavior: quieto ? 'auto' : 'smooth' }));
+    carril.addEventListener('scroll', estado, { passive: true });
+    addEventListener('resize', estado);
+    todas.addEventListener('click', () => {
+      const abierto = sec.classList.toggle('d-eg--todas');
+      todas.setAttribute('aria-expanded', String(abierto));
+      todas.textContent = abierto ? 'Ver menos' : `Ver todas las fotos (${carril.children.length})`;
+      carril.scrollLeft = 0;
+      if (!abierto) sec.scrollIntoView({ block: 'start', behavior: quieto ? 'auto' : 'smooth' });
+      estado();
+    });
+    estado();
+  });
+</script>
+
+<style>
+  .d-eg { background: var(--d-crema); }
+  .d-eg-ctrl { display: grid; gap: var(--s-4); }
+  .d-eg-ctrl p { margin: 0; }
+  .d-eg-nav { display: flex; gap: var(--s-2); }
+  .d-eg-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .2s var(--ease), box-shadow .2s var(--ease), opacity .2s; }
+  .d-eg-btn:hover:not(:disabled), .d-eg-btn:focus-visible { border-color: var(--d-oro); box-shadow: inset 0 0 0 1px var(--d-oro); }
+  .d-eg-btn:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--d-oro); }
+  .d-eg-btn:disabled { opacity: .35; cursor: default; }
+
+  .d-eg-carril { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--s-3)) / 2.3); gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: var(--s-2); margin-bottom: var(--s-5); border-radius: var(--d-radius); }
+  .d-eg-carril::-webkit-scrollbar { display: none; }
+  .d-eg-carril:focus-visible { outline: 2px solid var(--d-oro-hondo); outline-offset: 4px; }
+  .d-eg-carril li { scroll-snap-align: start; min-width: 0; }
+  .d-eg-carril figure { margin: 0; }
+  .d-eg-foto { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: var(--d-radius); overflow: hidden; background: var(--d-petalo); cursor: zoom-in; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .25s var(--ease); }
+  .d-eg-foto :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .d-eg-foto:focus-visible { outline: 2px solid var(--d-oro-hondo); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .d-eg-foto:hover :global(img) { transform: scale(1.03); } }
+  .d-eg-carril figcaption { display: grid; gap: 2px; margin-top: var(--s-2); font-size: var(--t-sm); line-height: 1.35; color: var(--ink); }
+  .d-eg-carril figcaption span { font-size: var(--t-xs); color: var(--muted); }
+  .d-eg-carril figcaption a { color: var(--ink); justify-self: start; }
+
+  .d-eg--todas .d-eg-carril { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; row-gap: var(--s-5); }
+  @media (min-width: 700px) {
+    .d-eg-carril { grid-auto-columns: calc((100% - 3 * var(--s-4)) / 3.4); gap: var(--s-4); }
+    .d-eg--todas .d-eg-carril { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .d-eg-ctrl { grid-template-columns: 1fr auto; align-items: end; gap: var(--s-6); }
+    .d-eg-carril { grid-auto-columns: calc((100% - 4 * var(--s-4)) / 5.25); }
+    .d-eg--todas .d-eg-carril { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+</style>

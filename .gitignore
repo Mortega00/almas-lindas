@@ -3,3 +3,11 @@ dist/
 .astro/
 *.log
 .env*
+
+# Material privado: fotos de egresados con certificados (copias ya anonimizadas).
+# No se versionan hasta confirmar las autorizaciones de cada persona.
+src/assets/egresados/
+# Originales del cliente y documentos con aranceles
+material-nuevo/
+_cliente/
+*.pdf

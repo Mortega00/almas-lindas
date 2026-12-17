@@ -8,6 +8,7 @@
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import Ampliable from './Ampliable.astro';
+import Video from './Video.astro';
 import { porSlug, areas, type Capacitacion } from '../../data/formacion';
 import { negocio } from '../../data/negocio';
 import { fotoDe } from '../../data/fotos';
@@ -87,7 +88,6 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
         <div class="wrap">
           <div class="d-fi-aprender" data-r="up">
             <div class="d-fi-aprender-head">
-              <p class="d-eyebrow">El programa en pocas palabras</p>
               <h2 class="d-h2" id="d-fi-aprender">Qué vas a <em>aprender</em></h2>
               <p class="d-lead">{c.presentacion}</p>
             </div>
@@ -118,8 +118,7 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
       <section class="wrap d-fi-sec d-fi-prog" id="programa" aria-labelledby="d-fi-prog-t">
         <div class="d-fi-prog-head" data-r="up">
           <div>
-            <p class="d-eyebrow">Temario completo</p>
-            <h2 class="d-h2" id="d-fi-prog-t">Programa</h2>
+            <h2 class="d-h2" id="d-fi-prog-t">Programa <em>completo</em></h2>
             <p>{c.programa.length} {c.programa.length === 1 ? 'módulo' : 'módulos'} · {totalTemas} {totalTemas === 1 ? 'tema' : 'temas'}</p>
           </div>
           {c.programa.length > 1 && <button type="button" class="d-chip" data-todo aria-pressed="false" hidden>Abrir todos</button>}
@@ -138,10 +137,11 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
         </div>
       </section>
 
-      {extra.length > 0 && (
+      {(extra.length > 0 || c.video) && (
         <section class="wrap d-fi-sec" aria-labelledby="d-fi-clase">
           <h2 class="d-h3" id="d-fi-clase" data-r="up">Así se trabaja <em>en clase</em></h2>
-          <ul class="d-fi-extra">
+          <ul class={`d-fi-extra${c.video ? ' d-fi-extra--video' : ''}`}>
+            {c.video && (<li class="d-fi-extra-video"><Video {...c.video} /></li>)}
             {extra.map((id, i) => (<li class="d-foto" data-r="up" style={`--i:${i}`}><Ampliable id={id} pie="Práctica en el salón de Almas Lindas" sizes="(min-width: 900px) 30vw, 50vw" widths={[400, 700, 1000]} /></li>))}
           </ul>
         </section>
@@ -324,10 +324,15 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
   .d-fi-extra li { aspect-ratio: 4 / 3; }
   .d-fi-extra li:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; max-width: 760px; }
   @media (min-width: 900px) { .d-fi-extra { grid-template-columns: repeat(3, 1fr); } .d-fi-extra li:only-child { grid-column: 1 / span 2; } }
+  .d-fi-extra li.d-fi-extra-video { aspect-ratio: auto; grid-column: 1 / -1; max-width: min(280px, 78%); }
+  @media (min-width: 700px) {
+    .d-fi-extra--video { grid-template-columns: minmax(240px, 300px) repeat(2, minmax(0, 1fr)); align-items: start; }
+    .d-fi-extra--video li.d-fi-extra-video { grid-column: 1; grid-row: span 2; max-width: none; }
+  }
 
   /* Certificación */
-  .d-fi-cert { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: start; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--d-radius-lg); background: var(--d-porcelana); }
-  .d-fi-cert-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--white); color: var(--magenta); }
+  .d-fi-cert { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: start; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--d-radius-lg); background: var(--d-porcelana); box-shadow: inset 0 0 0 1px var(--d-oro-suave); }
+  .d-fi-cert-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--white); color: var(--d-oro-hondo); box-shadow: inset 0 0 0 1px var(--d-oro), 0 0 0 4px rgba(180, 154, 104, .12); }
   .d-fi-cert-ic :global(svg) { width: 26px; height: 26px; }
   .d-fi-cert p { margin: 0 0 var(--s-2); }
 
