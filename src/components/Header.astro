@@ -45,7 +45,7 @@ const isActive = (href: string) => !href.includes('#') && href !== r.inicio && p
   <div id="menu-movil" class="menu-movil" hidden data-menu>
     <nav aria-label="Menú móvil">
       <ul class="menu-main">
-        {nav.map((n) => (<li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>))}
+        {nav.map((n, i) => (<li style={`--i:${i}`}><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>))}
       </ul>
       <ul class="menu-extra">
         {extra.map((n) => (<li><a href={n.href}>{n.label}</a></li>))}
@@ -62,23 +62,38 @@ const isActive = (href: string) => !href.includes('#') && href !== r.inicio && p
   const menu = document.querySelector<HTMLElement>('[data-menu]');
   const label = document.querySelector<HTMLElement>('[data-menu-label]');
   if (btn && menu) {
-    const set = (open: boolean) => {
+    // Mientras el menú está abierto, el resto de la página queda inerte (ni foco ni toques por detrás).
+    const fuera = () => [...document.body.children].filter((el) => !el.contains(menu) && el.tagName !== 'SCRIPT') as HTMLElement[];
+    const set = (open: boolean, foco = false) => {
       btn.setAttribute('aria-expanded', String(open));
       menu.hidden = !open;
       document.documentElement.classList.toggle('menu-open', open);
+      fuera().forEach((el) => (el.inert = open));
       if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      if (open && foco) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
     };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    btn.addEventListener('click', (e) => set(btn.getAttribute('aria-expanded') !== 'true', (e as PointerEvent).detail === 0));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'Escape') {
         set(false);
-        btn.focus();
+        btn.focus({ preventScroll: true });
+      } else if (e.key === 'Tab') {
+        // El foco circula entre el botón de cierre y los enlaces del menú. Se mueve sin desplazar la página:
+        // con el fondo bloqueado, el foco nativo sobre el header fijo hacía saltar la posición.
+        e.preventDefault();
+        const items = [btn, ...menu.querySelectorAll<HTMLElement>('a')];
+        const i = items.indexOf(document.activeElement as HTMLElement);
+        const n = items.length;
+        const sig = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + n) % n;
+        items[sig].focus({ preventScroll: true });
       }
     });
     menu.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) set(false);
     });
     matchMedia('(min-width: 1080px)').addEventListener('change', (m) => m.matches && set(false));
+    addEventListener('pageshow', () => btn.getAttribute('aria-expanded') === 'true' && set(false));
   }
 </script>
 
@@ -86,11 +101,23 @@ const isActive = (href: string) => !href.includes('#') && href !== r.inicio && p
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: rgba(252, 250, 249, 0.94);
-    backdrop-filter: blur(10px);
+    z-index: 60;
     color: var(--ink);
     border-bottom: 1px solid var(--line);
+  }
+  /* El desenfoque vive en una capa propia: si estuviera en el header, éste se volvería el bloque contenedor
+     del panel fijo del menú y el panel quedaría encerrado en la altura del header. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(252, 250, 249, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  :global(html.menu-open) .site-header::before {
+    background: var(--paper);
   }
   .bar {
     display: flex;
@@ -208,7 +235,15 @@ const isActive = (href: string) => !href.includes('#') && href !== r.inicio && p
     justify-content: space-between;
     gap: var(--s-6);
     overflow-y: auto;
+    overscroll-behavior: contain;
     border-top: 1px solid var(--line-dark);
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-movil:not([hidden]) { animation: menu-in 0.28s var(--ease); }
+    .menu-movil:not([hidden]) .menu-main li { animation: menu-li 0.42s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms + 60ms); }
+    @keyframes menu-in { from { opacity: 0; } }
+    @keyframes menu-li { from { opacity: 0; transform: translateY(8px); } }
   }
   .menu-movil[hidden] {
     display: none;
@@ -249,7 +284,8 @@ const isActive = (href: string) => !href.includes('#') && href !== r.inicio && p
   :global(html.menu-open) {
     overflow: hidden;
   }
-  :global(html.menu-open .wa-float) {
+  :global(html.menu-open .wa-float),
+  :global(html.menu-open .volver) {
     display: none;
   }
   @media (min-width: 640px) {

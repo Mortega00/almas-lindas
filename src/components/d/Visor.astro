@@ -1,0 +1,47 @@
+---
+/** Visor de fotos de la opción D: un solo <dialog> por página. Esc, clic fuera o el botón lo cierran. */
+---
+<dialog class="d-visor" aria-label="Foto ampliada" data-visor-dialog>
+  <figure>
+    <img alt="" data-visor-img />
+    <figcaption data-visor-cap></figcaption>
+  </figure>
+  <button type="button" class="d-visor-cerrar" data-visor-cerrar><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr-only">Cerrar</span></button>
+</dialog>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-visor-dialog]');
+  const img = dlg?.querySelector<HTMLImageElement>('[data-visor-img]');
+  const cap = dlg?.querySelector<HTMLElement>('[data-visor-cap]');
+  if (dlg && img && cap) {
+    let origen: HTMLElement | null = null;
+    document.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-visor]');
+      if (!b) return;
+      origen = b;
+      img.src = b.dataset.visor!;
+      img.alt = b.dataset.visorAlt ?? '';
+      cap.textContent = b.dataset.visorPie ?? '';
+      dlg.showModal();
+      document.documentElement.classList.add('visor-abierto');
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).closest('[data-visor-cerrar]')) dlg.close(); });
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('visor-abierto'); origen?.focus(); });
+  }
+</script>
+<style>
+  .d-visor { width: min(1100px, 100vw - 2rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; background: transparent; color: #fffdfd; overflow: visible; }
+  .d-visor::backdrop { background: rgba(31, 23, 28, .9); }
+  .d-visor figure { margin: 0; display: grid; gap: var(--s-3); justify-items: center; }
+  .d-visor img { max-width: 100%; max-height: calc(100dvh - 7rem); width: auto; height: auto; border-radius: 10px; }
+  .d-visor figcaption { font-size: var(--t-sm); color: #ecdde4; text-align: center; }
+  .d-visor-cerrar { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 253, 253, .14); color: #fffdfd; cursor: pointer; }
+  .d-visor-cerrar:hover { background: rgba(255, 253, 253, .24); }
+  .d-visor :focus-visible { outline-color: var(--rosa); }
+  @media (prefers-reduced-motion: no-preference) {
+    .d-visor[open] { animation: d-visor-in .35s var(--ease); }
+    .d-visor[open]::backdrop { animation: d-visor-fondo .35s var(--ease); }
+    @keyframes d-visor-in { from { opacity: 0; transform: scale(.97); } }
+    @keyframes d-visor-fondo { from { opacity: 0; } }
+  }
+  :global(html.visor-abierto) { overflow: hidden; }
+</style>

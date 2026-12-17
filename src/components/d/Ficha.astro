@@ -1,0 +1,356 @@
+---
+/**
+ * Opción D · Ficha de capacitación. Toda la información del programa original, con el criterio de C
+ * para «Qué vas a aprender» y el temario: aprendizajes en una lista clara y el programa en módulos desplegables.
+ * Orden: datos → qué vas a aprender → para quién y requisitos → cursada y materiales → programa →
+ * certificación → próximos inicios → consulta → relacionados. Si falta un dato, no se muestra.
+ */
+import Foto from '../Foto.astro';
+import Icon from '../Icon.astro';
+import Ampliable from './Ampliable.astro';
+import { porSlug, areas, type Capacitacion } from '../../data/formacion';
+import { negocio } from '../../data/negocio';
+import { fotoDe } from '../../data/fotos';
+import { inicios, datosCortos } from '../../lib/capac';
+import { waLink, mensajes } from '../../lib/whatsapp';
+import { rutasOp } from '../../lib/rutas';
+
+interface Props { c: Capacitacion }
+const { c } = Astro.props;
+const r = rutasOp('D');
+const nombre = c.nombreCorto ?? c.nombre;
+const fechas = inicios(c.slug);
+const consulta = c.programaCompleto ? waLink(mensajes.capacitacion(nombre, c.tipo)) : waLink(mensajes.novedades(c.nombre));
+const datos = [
+  { k: 'Duración', v: c.duracion, i: 'clock' },
+  { k: 'Frecuencia', v: c.frecuencia, i: 'book' },
+  { k: 'Carga horaria', v: c.cargaHoraria, i: 'clock' },
+  { k: 'Clases', v: c.totalClases, i: 'book' },
+  { k: 'Grupo', v: c.cupoMaximo ? `Hasta ${c.cupoMaximo} personas` : undefined, i: 'users' },
+  { k: 'Modalidad', v: 'Presencial, en el salón', i: 'pin' },
+].filter((d) => Boolean(d.v)) as { k: string; v: string; i: 'clock' | 'book' | 'users' | 'pin' }[];
+const relacionados = c.relacionados.map(porSlug).filter(Boolean);
+const tipoTxt = c.tipo === 'curso' ? 'Curso' : 'Taller';
+const hermana = c.slug === 'peluqueria-integral-profesional' ? porSlug('peluqueria-integral-intensivo') : c.slug === 'peluqueria-integral-intensivo' ? porSlug('peluqueria-integral-profesional') : null;
+const totalTemas = c.programa.reduce((n, m) => n + m.items.length, 0);
+const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
+---
+<article class="d-ficha">
+  <header class="d-fi-hero">
+    <div class="wrap d-fi-hero-in">
+      <div class="d-fi-txt">
+        <nav class="d-migas" aria-label="Ubicación"><a href={r.formacion}>Cursos y talleres</a><span aria-hidden="true">/</span><span>{areas[c.area]}</span></nav>
+        <p class="d-fi-badges"><span class={`d-fi-tipo d-fi-tipo--${c.tipo}`}>{tipoTxt}</span><span>{c.nivel}</span></p>
+        <h1 class="d-h1 d-fi-h1">{c.nombre}</h1>
+        <p class="d-lead">{c.resumen}</p>
+        <div class="btn-row">
+          <a class="btn" href={consulta} target="_blank" rel="noopener"><Icon name="wa" /><span>{c.programaCompleto ? `Consultar por este ${c.tipo}` : 'Avisame cuando esté'}</span></a>
+          {c.programaCompleto && <a class="btn btn--ghost" href="#programa">Ver el programa</a>}
+        </div>
+      </div>
+      <div class="d-foto d-fi-foto">
+        <Foto id={fotoDe(c.slug)} priority sizes="(min-width: 960px) 44vw, 100vw" widths={[480, 800, 1100, 1400]} />
+      </div>
+    </div>
+    {datos.length > 0 && (
+      <div class="wrap">
+        <dl class="d-fi-datos">
+          {datos.map((d) => (<div><dt><Icon name={d.i} />{d.k}</dt><dd>{d.v}</dd></div>))}
+        </dl>
+      </div>
+    )}
+  </header>
+
+  {!c.programaCompleto ? (
+    <section class="wrap d-fi-sec">
+      <div class="d-fi-pend">
+        <p class="d-eyebrow">{c.notaPrograma ?? 'Programa en preparación'}</p>
+        <h2 class="d-h2">Estamos preparando el <em>programa</em></h2>
+        <p>{c.presentacion}</p>
+        <p class="d-fi-nota">Publicaremos el temario, la duración y la modalidad cuando Almas Lindas confirme la información.</p>
+        <a class="btn" href={consulta} target="_blank" rel="noopener"><Icon name="wa" /><span>Quiero que me avisen</span></a>
+      </div>
+    </section>
+  ) : (
+    <>
+      {hermana && (
+        <aside class="wrap d-fi-sec d-fi-alt" aria-label="Otra modalidad del mismo programa" data-r="up">
+          <p class="d-eyebrow">Dos formas de cursar el mismo programa</p>
+          <div class="d-fi-alt-grid">
+            <div class="d-fi-alt-actual"><strong>{nombre}</strong><span>{datosCortos(c)}</span><span class="d-fi-alt-tag">Estás viendo esta</span></div>
+            <a href={r.ficha(hermana.slug)}><strong>{hermana.nombreCorto ?? hermana.nombre}</strong><span>{datosCortos(hermana)}</span><span class="d-fi-alt-tag">Ver esta modalidad <Icon name="arrow" /></span></a>
+          </div>
+        </aside>
+      )}
+
+      <section class="d-fi-sec" aria-labelledby="d-fi-aprender">
+        <div class="wrap">
+          <div class="d-fi-aprender" data-r="up">
+            <div class="d-fi-aprender-head">
+              <p class="d-eyebrow">El programa en pocas palabras</p>
+              <h2 class="d-h2" id="d-fi-aprender">Qué vas a <em>aprender</em></h2>
+              <p class="d-lead">{c.presentacion}</p>
+            </div>
+            <ol class="d-fi-logros">
+              {c.aprenderas.map((a, i) => (<li><span class="d-num">{String(i + 1).padStart(2, '0')}</span><p>{a}</p></li>))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap d-fi-sec d-fi-duo" aria-label="Para quién es y requisitos">
+        <div class="d-fi-caja" data-r="up">
+          <h2 class="d-h3">Para quién <em>es</em></h2>
+          <ul class="d-check">{c.dirigidoA.map((a) => <li>{a}</li>)}</ul>
+        </div>
+        <div class="d-fi-caja" data-r="up" style="--i:1">
+          <h2 class="d-h3">Requisitos</h2>
+          <p>{c.requisitos || 'Sin requisitos previos publicados. Consultá por WhatsApp si tenés dudas.'}</p>
+          {c.incluye.length > 0 && (
+            <>
+              <h3 class="d-fi-sub">Cursada y materiales</h3>
+              <ul class="d-fi-chips">{c.incluye.map((a) => <li>{a}</li>)}</ul>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section class="wrap d-fi-sec d-fi-prog" id="programa" aria-labelledby="d-fi-prog-t">
+        <div class="d-fi-prog-head" data-r="up">
+          <div>
+            <p class="d-eyebrow">Temario completo</p>
+            <h2 class="d-h2" id="d-fi-prog-t">Programa</h2>
+            <p>{c.programa.length} {c.programa.length === 1 ? 'módulo' : 'módulos'} · {totalTemas} {totalTemas === 1 ? 'tema' : 'temas'}</p>
+          </div>
+          {c.programa.length > 1 && <button type="button" class="d-chip" data-todo aria-pressed="false" hidden>Abrir todos</button>}
+        </div>
+        <div class="d-fi-mods" data-mods>
+          {c.programa.map((m, i) => (
+            <details class="d-fi-mod" open={i === 0}>
+              <summary>
+                <span class="d-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="d-fi-mod-t">{m.titulo}<small>{m.items.length} {m.items.length === 1 ? 'tema' : 'temas'}</small></span>
+                <Icon name="plus" class="d-fi-mas" />
+              </summary>
+              <ul class="d-check">{m.items.map((it) => <li>{it}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {extra.length > 0 && (
+        <section class="wrap d-fi-sec" aria-labelledby="d-fi-clase">
+          <h2 class="d-h3" id="d-fi-clase" data-r="up">Así se trabaja <em>en clase</em></h2>
+          <ul class="d-fi-extra">
+            {extra.map((id, i) => (<li class="d-foto" data-r="up" style={`--i:${i}`}><Ampliable id={id} pie="Práctica en el salón de Almas Lindas" sizes="(min-width: 900px) 30vw, 50vw" widths={[400, 700, 1000]} /></li>))}
+          </ul>
+        </section>
+      )}
+
+      {c.certificada && (
+        <section class="wrap d-fi-sec" aria-labelledby="d-fi-cert">
+          <div class="d-fi-cert" data-r="up">
+            <span class="d-fi-cert-ic"><Icon name="cert" /></span>
+            <div>
+              <h2 class="d-h3" id="d-fi-cert">Certificación</h2>
+              <p>{c.certificacionDetalle ?? `Certificado avalado por la ${negocio.certificadora}.`}</p>
+              <p class="d-fi-nota">Es una certificación de formación profesional. No es un título universitario ni una habilitación oficial.</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="wrap d-fi-sec" id="inicios" aria-labelledby="d-fi-ini">
+        <div class="d-fi-ini" data-r="up">
+          <h2 class="d-h3" id="d-fi-ini">Próximos inicios</h2>
+          {fechas.length ? (
+            <ul class="d-fi-fechas">
+              {fechas.map((f) => (
+                <li>
+                  <strong>{f.fecha ? f.fecha.replace(/^\w/, (x) => x.toUpperCase()) : 'Fecha a confirmar'}</strong>
+                  <span>{[f.dias, f.hora].filter(Boolean).join(' · ') || 'Días y horario a confirmar'}</span>
+                  {f.obs && <small>{f.obs}</small>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Todavía no hay una fecha publicada.</p>
+          )}
+          <p class="d-fi-nota">Fechas según la última publicación de Almas Lindas. Confirmá días, horario y lugar disponible por WhatsApp.</p>
+        </div>
+      </section>
+    </>
+  )}
+
+  <section class="d-fi-cierre d-oscuro" aria-labelledby="d-fi-cierre-t">
+    <div class="wrap d-fi-cierre-in" data-r="up">
+      <h2 class="d-h2" id="d-fi-cierre-t">¿Te sumás a <em>{nombre}</em>?</h2>
+      <p>Te respondemos por WhatsApp con la información completa y las próximas fechas.</p>
+      <a class="btn" href={consulta} target="_blank" rel="noopener"><Icon name="wa" /><span>Consultar por WhatsApp</span></a>
+    </div>
+  </section>
+
+  {relacionados.length > 0 && (
+    <section class="wrap d-fi-sec d-fi-rel" aria-labelledby="d-fi-rel-t">
+      <h2 class="d-h3" id="d-fi-rel-t">También te puede interesar</h2>
+      <ul>
+        {relacionados.map((x) => (
+          <li><a href={r.ficha(x.slug)}><span class={`d-fi-tipo d-fi-tipo--${x.tipo}`}>{x.tipo === 'curso' ? 'Curso' : 'Taller'}</span><strong>{x.nombreCorto ?? x.nombre}</strong><span>{datosCortos(x)}</span><Icon name="arrow" /></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</article>
+
+<script>
+  // «Abrir todos / Cerrar todos» del programa. Sin JS, cada módulo se abre por separado.
+  const btn = document.querySelector<HTMLButtonElement>('[data-todo]');
+  const mods = [...document.querySelectorAll<HTMLDetailsElement>('[data-mods] details')];
+  if (btn && mods.length) {
+    btn.hidden = false;
+    const sync = () => {
+      const todos = mods.every((d) => d.open);
+      btn.textContent = todos ? 'Cerrar todos' : 'Abrir todos';
+      btn.setAttribute('aria-pressed', String(todos));
+    };
+    btn.addEventListener('click', () => {
+      const abrir = !mods.every((d) => d.open);
+      mods.forEach((d) => (d.open = abrir));
+      sync();
+    });
+    mods.forEach((d) => d.addEventListener('toggle', sync));
+    sync();
+  }
+</script>
+
+<style>
+  .d-fi-hero { padding-block: var(--s-6) var(--s-7); background: linear-gradient(180deg, var(--paper) 0%, var(--d-crema) 100%); }
+  .d-fi-hero-in { display: grid; gap: var(--s-6); align-items: center; }
+  .d-migas { display: flex; flex-wrap: wrap; gap: .5em; font-size: var(--t-xs); color: var(--muted); margin-bottom: var(--s-5); }
+  .d-migas a { color: var(--muted); min-height: 24px; }
+  .d-migas a:hover { color: var(--magenta); }
+  .d-fi-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-4); font-size: var(--t-xs); color: var(--muted); }
+  .d-fi-tipo { font-size: var(--t-xs); font-weight: 700; letter-spacing: .02em; padding: .25em .8em; border-radius: 999px; }
+  .d-fi-tipo--curso { background: var(--ink); color: #fffdfd; }
+  .d-fi-tipo--taller { color: var(--magenta-deep); box-shadow: inset 0 0 0 1px rgba(168, 50, 112, .45); }
+  .d-fi-h1 { font-size: clamp(2.3rem, 1.5rem + 3.2vw, 4.4rem); }
+  .d-fi-txt .d-lead { margin-bottom: var(--s-6); }
+  .d-fi-foto { aspect-ratio: 4 / 3; border-radius: var(--d-radius-lg); }
+  .d-fi-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-3); margin: var(--s-7) 0 0; }
+  .d-fi-datos div { padding: var(--s-4) var(--s-5); border-radius: var(--d-radius); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+  .d-fi-datos dt { display: flex; align-items: center; gap: .45em; font-size: var(--t-xs); color: var(--muted); }
+  .d-fi-datos dt :global(svg) { width: 15px; height: 15px; color: var(--magenta); }
+  .d-fi-datos dd { margin: .3em 0 0; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  @media (min-width: 960px) {
+    .d-fi-hero-in { grid-template-columns: 1.05fr .95fr; gap: var(--s-8); }
+    .d-fi-foto { aspect-ratio: 4 / 4.2; }
+  }
+
+  .d-fi-sec { padding-top: var(--s-8); }
+  .d-fi-nota { font-size: var(--t-sm); color: var(--muted); max-width: 60ch; }
+
+  /* Otra modalidad */
+  .d-fi-alt-grid { display: grid; gap: var(--s-3); }
+  .d-fi-alt-grid > * { display: grid; gap: .2em; padding: var(--s-5); border-radius: var(--d-radius); background: var(--d-porcelana); text-decoration: none; color: var(--text); }
+  .d-fi-alt-grid strong { color: var(--ink); font-size: var(--t-lg); }
+  .d-fi-alt-actual { box-shadow: inset 0 0 0 1.5px var(--magenta); }
+  .d-fi-alt-tag { display: inline-flex; align-items: center; gap: .4em; font-size: var(--t-xs); font-weight: 600; color: var(--magenta); }
+  .d-fi-alt-tag :global(svg) { width: 14px; height: 14px; }
+  .d-fi-alt-grid a { transition: background-color .2s var(--ease); }
+  .d-fi-alt-grid a:hover { background: var(--d-petalo); }
+  @media (min-width: 720px) { .d-fi-alt-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* Qué vas a aprender (criterio de C) */
+  .d-fi-aprender { display: grid; gap: var(--s-6); padding: clamp(1.5rem, .8rem + 3vw, 3.5rem); border-radius: var(--d-radius-lg); background: var(--d-crema); box-shadow: inset 0 0 0 1px rgba(201, 154, 172, .3); }
+  .d-fi-aprender-head .d-lead { margin: 0; max-width: 52ch; }
+  .d-fi-logros { list-style: none; display: grid; gap: var(--s-3); counter-reset: none; }
+  .d-fi-logros li { display: grid; grid-template-columns: 2.4em 1fr; gap: var(--s-3); align-items: baseline; padding: var(--s-4) var(--s-5); border-radius: var(--d-radius); background: var(--white); }
+  .d-fi-logros .d-num { font-size: 1.2rem; }
+  .d-fi-logros p { margin: 0; color: var(--ink); line-height: 1.5; }
+  @media (min-width: 760px) { .d-fi-logros { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) {
+    .d-fi-aprender { grid-template-columns: 5fr 7fr; gap: var(--s-8); align-items: start; }
+    .d-fi-aprender-head { position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  }
+
+  /* Para quién + requisitos */
+  .d-fi-duo { display: grid; gap: var(--s-5); }
+  .d-fi-caja { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--d-radius-lg); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .d-fi-caja .d-h3 { margin-bottom: var(--s-4); }
+  .d-fi-caja p { margin: 0; }
+  .d-fi-sub { margin: var(--s-6) 0 var(--s-3); font-family: var(--f-sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--magenta); }
+  .d-fi-chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .d-fi-chips li { padding: .45em 1em; border-radius: 999px; background: var(--d-petalo); color: var(--ink); font-size: var(--t-sm); font-weight: 500; }
+  @media (min-width: 860px) { .d-fi-duo { grid-template-columns: 1fr 1fr; } }
+
+  /* Programa por módulos */
+  .d-fi-prog { scroll-margin-top: var(--header-h); }
+  .d-fi-prog-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
+  .d-fi-prog-head .d-h2 { margin-bottom: var(--s-1); }
+  .d-fi-prog-head p:not(.d-eyebrow) { margin: 0; color: var(--muted); font-size: var(--t-sm); }
+  .d-fi-mods { display: grid; gap: var(--s-2); }
+  .d-fi-mod { border-radius: var(--d-radius); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
+  .d-fi-mod[open] { background: var(--d-porcelana); box-shadow: none; }
+  .d-fi-mod summary { display: grid; grid-template-columns: 2.6em 1fr 30px; align-items: center; gap: var(--s-3); min-height: 64px; padding: var(--s-3) var(--s-5); cursor: pointer; list-style: none; border-radius: inherit; }
+  .d-fi-mod summary::-webkit-details-marker { display: none; }
+  .d-fi-mod .d-num { font-size: 1.25rem; }
+  .d-fi-mod-t { display: grid; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .d-fi-mod-t small { font-weight: 500; font-size: var(--t-xs); color: var(--muted); }
+  .d-fi-mod summary:hover .d-fi-mod-t { color: var(--magenta-deep); }
+  .d-fi-mod :global(.d-fi-mas) { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--d-petalo); color: var(--magenta); transition: transform .3s var(--ease), background-color .3s var(--ease); }
+  .d-fi-mod[open] :global(.d-fi-mas) { transform: rotate(45deg); background: var(--white); }
+  .d-fi-mod > ul { padding: 0 var(--s-5) var(--s-5) calc(var(--s-5) + 2.6em + var(--s-3)); }
+  .d-fi-mod > ul li { max-width: 64ch; }
+  @supports selector(::details-content) {
+    .d-fi-mod::details-content { block-size: 0; overflow: clip; transition: block-size .38s var(--ease), content-visibility .38s allow-discrete; }
+    .d-fi-mod[open]::details-content { block-size: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .d-fi-mod::details-content { transition: none; } }
+  @media (max-width: 519px) {
+    .d-fi-mod summary { grid-template-columns: 2em 1fr 30px; padding-inline: var(--s-4); }
+    .d-fi-mod > ul { padding-left: var(--s-4); }
+  }
+
+  /* Fotos reales de clase */
+  .d-fi-extra { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-5); }
+  .d-fi-extra li { aspect-ratio: 4 / 3; }
+  .d-fi-extra li:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; max-width: 760px; }
+  @media (min-width: 900px) { .d-fi-extra { grid-template-columns: repeat(3, 1fr); } .d-fi-extra li:only-child { grid-column: 1 / span 2; } }
+
+  /* Certificación */
+  .d-fi-cert { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: start; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--d-radius-lg); background: var(--d-porcelana); }
+  .d-fi-cert-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--white); color: var(--magenta); }
+  .d-fi-cert-ic :global(svg) { width: 26px; height: 26px; }
+  .d-fi-cert p { margin: 0 0 var(--s-2); }
+
+  /* Próximos inicios (información, no agenda) */
+  .d-fi-fechas { list-style: none; display: grid; gap: var(--s-3); margin: var(--s-4) 0; }
+  .d-fi-fechas li { display: grid; gap: .15em; padding: var(--s-4) var(--s-5); border-radius: var(--d-radius); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); border-left: 3px solid var(--magenta); }
+  .d-fi-fechas strong { color: var(--ink); }
+  .d-fi-fechas span { font-size: var(--t-sm); }
+  .d-fi-fechas small { color: var(--muted); }
+  @media (min-width: 760px) { .d-fi-fechas { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } }
+
+  .d-fi-pend { padding: clamp(1.5rem, 1rem + 3vw, 3.5rem); border-radius: var(--d-radius-lg); background: var(--d-crema); max-width: 860px; }
+  .d-fi-pend p { max-width: 60ch; }
+
+  /* Cierre */
+  .d-fi-cierre { margin-top: var(--d-sec); padding-block: var(--s-9); text-align: center; }
+  .d-fi-cierre-in { display: grid; justify-items: center; gap: var(--s-3); }
+  .d-fi-cierre-in .d-h2 { margin: 0; max-width: 20ch; }
+  .d-fi-cierre-in p { margin: 0 0 var(--s-3); color: #d9c6cf; }
+  .d-fi-cierre .btn { --bg: var(--rosa); --fg: var(--ink); --bd: var(--rosa); }
+  .d-fi-cierre .btn:hover { --bg: #f6e8ee; }
+
+  /* Relacionados */
+  .d-fi-rel { padding-bottom: var(--d-sec); }
+  .d-fi-rel ul { list-style: none; display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+  .d-fi-rel a { display: grid; grid-template-columns: 1fr auto; gap: .35em var(--s-3); align-content: start; height: 100%; padding: var(--s-5); border-radius: var(--d-radius); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; color: var(--text); transition: box-shadow .25s var(--ease), background-color .25s var(--ease); }
+  .d-fi-rel a > * { grid-column: 1; justify-self: start; }
+  .d-fi-rel a :global(svg) { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 18px; height: 18px; color: var(--magenta); transition: transform .25s var(--ease); }
+  .d-fi-rel strong { color: var(--ink); font-family: var(--f-display); font-weight: 440; font-size: var(--t-xl); line-height: 1.2; }
+  .d-fi-rel a > span:last-of-type { font-size: var(--t-sm); color: var(--muted); }
+  .d-fi-rel a:hover { box-shadow: inset 0 0 0 1px var(--magenta); background: var(--d-porcelana); }
+  .d-fi-rel a:hover :global(svg) { transform: translateX(4px); }
+  @media (min-width: 760px) { .d-fi-rel ul { grid-template-columns: repeat(3, 1fr); } }
+</style>

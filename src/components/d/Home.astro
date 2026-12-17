@@ -1,0 +1,264 @@
+---
+/**
+ * Opción D · Inicio. Base editorial de A con una sola fotografía protagonista (la del hero de B),
+ * dos caminos claros, una selección breve de trabajos reales, Gaby y la visita.
+ */
+import Foto from '../Foto.astro';
+import Icon from '../Icon.astro';
+import Ampliable from './Ampliable.astro';
+import { negocio } from '../../data/negocio';
+import { resenasPublicas, resenasFuente } from '../../data/resenas';
+import { waLink, mensajes } from '../../lib/whatsapp';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('D');
+const estetica = [
+  { t: 'Facial', href: `${r.tratamientos}#facial` },
+  { t: 'Cejas', href: `${r.tratamientos}#cejas` },
+  { t: 'Capilar', href: `${r.tratamientos}#capilar` },
+  { t: 'Labios', href: `${r.tratamientos}#labios` },
+  { t: 'Corporal', href: `${r.tratamientos}#corporal` },
+];
+const formacion = [
+  { t: 'Cursos', href: `${r.formacion}?tipo=curso` },
+  { t: 'Talleres', href: `${r.formacion}?tipo=taller` },
+  { t: 'Peluquería', href: `${r.formacion}?area=peluqueria` },
+  { t: 'Barbería', href: `${r.formacion}?area=barberia` },
+  { t: 'Colorimetría', href: `${r.formacion}?area=color` },
+  { t: 'Estética', href: `${r.formacion}?area=estetica` },
+];
+const cita = resenasPublicas[0];
+---
+<section class="d-hero" aria-labelledby="d-hero-t">
+  <div class="d-hero-txt">
+    <p class="d-eyebrow">Estética &amp; Formación</p>
+    <h1 class="d-h1" id="d-hero-t">Estética y formación <em>profesional</em></h1>
+    <p class="d-lead">Tratamientos de estética, cursos y talleres presenciales con práctica en el salón, en Lomas de Zamora.</p>
+    <div class="btn-row">
+      <a class="btn" href={r.tratamientos}>Ver tratamientos</a>
+      <a class="btn btn--ghost" href={r.formacion}>Cursos y talleres</a>
+    </div>
+  </div>
+  <div class="d-hero-foto">
+    <Foto id="facial-gabinete" priority sizes="(min-width: 960px) 58vw, 100vw" widths={[480, 800, 1100, 1500, 2000]} position="50% 42%" />
+  </div>
+</section>
+
+<section class="d-sec d-caminos" aria-labelledby="d-caminos-t">
+  <div class="wrap">
+    <div class="d-head d-head--split" data-r="up">
+      <h2 class="d-h2" id="d-caminos-t">¿Qué estás <em>buscando</em>?</h2>
+      <p>Un tratamiento para vos o una formación para tu oficio. Elegí por dónde empezar.</p>
+    </div>
+    <div class="d-caminos-grid">
+      <article class="d-camino">
+        <a class="d-foto d-camino-foto" href={r.tratamientos} tabindex="-1" aria-hidden="true" data-r="wipe">
+          <Foto id="facial-brocha" sizes="(min-width: 900px) 44vw, 100vw" widths={[480, 800, 1100]} position="50% 35%" />
+        </a>
+        <div class="d-camino-txt" data-r="up">
+          <p class="d-eyebrow">Estética</p>
+          <h3 class="d-h3"><a href={r.tratamientos}>Un tratamiento</a></h3>
+          <p>Faciales, cejas, capilares, labios y corporales, en gabinete y con productos profesionales.</p>
+          <ul class="d-sub">
+            {estetica.map((x) => (<li><a href={x.href}>{x.t}<Icon name="arrow" /></a></li>))}
+          </ul>
+        </div>
+      </article>
+      <article class="d-camino d-camino--b">
+        <a class="d-foto d-camino-foto" href={r.formacion} tabindex="-1" aria-hidden="true" data-r="wipe">
+          <Foto id="colorimetria-aplicacion-alumna" sizes="(min-width: 900px) 44vw, 100vw" widths={[480, 800]} position="50% 30%" />
+        </a>
+        <div class="d-camino-txt" data-r="up">
+          <p class="d-eyebrow">Formación</p>
+          <h3 class="d-h3"><a href={r.formacion}>Formarme</a></h3>
+          <p>Cursos para aprender un oficio y talleres para sumar una técnica, con práctica real en el salón.</p>
+          <ul class="d-sub">
+            {formacion.map((x) => (<li><a href={x.href}>{x.t}<Icon name="arrow" /></a></li>))}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="d-sec d-oscuro d-tono d-tono--oscuro d-trabajos" id="trabajos" aria-labelledby="d-trab-t">
+  <div class="wrap">
+    <div class="d-head d-head--split" data-r="up">
+      <div>
+        <p class="d-eyebrow">Trabajos reales</p>
+        <h2 class="d-h2" id="d-trab-t">Hecho en <em>Almas Lindas</em></h2>
+      </div>
+      <p>Resultados de tratamientos y prácticas de clase, fotografiados en el salón.</p>
+    </div>
+    <div class="d-trab-grid">
+      <figure class="d-trab d-trab--cap" data-r="up">
+        <div class="d-foto"><Ampliable id="servicio-capilar-resultado" pie="Tratamiento capilar con terminación lacia" sizes="(min-width: 900px) 38vw, 100vw" widths={[480, 800]} position="50% 35%" /></div>
+        <figcaption><span>Resultado</span>Tratamiento capilar</figcaption>
+      </figure>
+      <figure class="d-trab d-trab--cej" data-r="up" style="--i:1">
+        <div class="d-foto"><Ampliable id="servicio-cejas-laminado" pie="Laminado de cejas" sizes="(min-width: 900px) 52vw, 100vw" widths={[480, 819]} /></div>
+        <figcaption><span>Resultado</span>Laminado de cejas</figcaption>
+      </figure>
+      <figure class="d-trab d-trab--bar" data-r="up" style="--i:2">
+        <div class="d-foto"><Ampliable id="barberia-fade-terminacion" pie="Degradado en la práctica de barbería" sizes="(min-width: 900px) 26vw, 50vw" widths={[400, 700]} position="50% 30%" /></div>
+        <figcaption><span>Práctica</span>Barbería</figcaption>
+      </figure>
+      <a class="d-trab-mas" href={`${r.gaby}#trabajos`} data-r="up" style="--i:3">
+        <span class="d-h3">Más trabajos y <em>prácticas</em></span>
+        <span class="d-trab-mas-pie">Ver la galería <Icon name="arrow" /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="d-sec d-gaby" aria-labelledby="d-gaby-t">
+  <div class="wrap d-gaby-in">
+    <figure class="d-gaby-foto" data-r="wipe">
+      <div class="d-foto"><Foto id="practica-guiada-docente-color" sizes="(min-width: 900px) 46vw, 100vw" widths={[480, 800, 1100, 1600]} position="40% 50%" /></div>
+      <figcaption class="d-pie">Práctica guiada de color en el salón</figcaption>
+    </figure>
+    <div class="d-gaby-txt" data-r="up">
+      <p class="d-eyebrow">Quién está detrás</p>
+      <h2 class="d-h2" id="d-gaby-t">Almas Lindas es el espacio de <em>Gaby Coronel</em></h2>
+      <p class="d-lead">Gaby es directora y docente de Almas Lindas. Conocé cómo trabaja, el salón y la comunidad que se formó en sus clases.</p>
+      {cita && (
+        <blockquote class="d-cita">
+          <p>«{cita.texto}»</p>
+          <footer>{cita.autor} · <a href={resenasFuente} target="_blank" rel="noopener">opinión publicada en Google</a></footer>
+        </blockquote>
+      )}
+      <a class="btn btn--linea" href={r.gaby}>Conocer a Gaby</a>
+    </div>
+  </div>
+</section>
+
+<section class="d-visita" id="visita" aria-labelledby="d-visita-t">
+  <div class="wrap d-visita-in" data-r="up">
+    <div>
+      <p class="d-eyebrow">Visitanos</p>
+      <h2 class="d-h2" id="d-visita-t">{negocio.direccion.calle}</h2>
+      <p class="d-visita-dir">{negocio.direccion.entreCalles}, {negocio.direccion.localidad}.<br />A dos cuadras de la estación.</p>
+    </div>
+    <ul class="d-contacto">
+      <li><a href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span><strong>WhatsApp</strong>{negocio.whatsapp.visible}</span><Icon name="arrow" class="d-c-fl" /></a></li>
+      <li><a href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span><strong>Cómo llegar</strong>Abrir en Google Maps</span><Icon name="arrow" class="d-c-fl" /></a></li>
+      <li><a href={negocio.instagram.url} target="_blank" rel="noopener"><Icon name="ig" /><span><strong>Instagram</strong>@{negocio.instagram.usuario}</span><Icon name="arrow" class="d-c-fl" /></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ---------- Hero: una foto dominante y un texto breve ---------- */
+  .d-hero { display: grid; background: linear-gradient(180deg, var(--paper) 0%, var(--d-porcelana) 100%); overflow-x: clip; }
+  .d-hero-txt { padding: var(--s-6) var(--gutter) var(--s-7); }
+  .d-hero-txt .d-lead { max-width: 34ch; margin-bottom: var(--s-6); }
+  .d-hero-foto { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 72svh; background: var(--d-porcelana); }
+  .d-hero-foto :global(picture), .d-hero-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 600px) and (max-width: 959px) {
+    .d-hero-foto { aspect-ratio: 16 / 11; }
+  }
+  @media (min-width: 960px) {
+    .d-hero {
+      grid-template-columns: max(var(--gutter), (100% - var(--wrap)) / 2) minmax(0, 5fr) minmax(0, 7fr);
+      min-height: clamp(560px, calc(100svh - var(--header-h)), 860px);
+    }
+    .d-hero-txt { grid-column: 2; align-self: center; padding: var(--s-8) var(--s-8) var(--s-8) 0; }
+    .d-hero .d-h1 { font-size: clamp(3.4rem, 1.2rem + 4.2vw, 5.8rem); }
+    .d-hero-foto { grid-column: 3; aspect-ratio: auto; max-height: none; height: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .d-hero-foto { animation: d-descubrir 1.3s var(--ease) .1s both; }
+    .d-hero-foto :global(img) { animation: d-encuadre 2.2s var(--ease) both; }
+    .d-hero-txt > * { animation: d-sube .7s var(--ease) both; }
+    .d-hero-txt > :nth-child(2) { animation-delay: .08s; }
+    .d-hero-txt > :nth-child(3) { animation-delay: .16s; }
+    .d-hero-txt > :nth-child(4) { animation-delay: .24s; }
+    :global(html.intro) .d-hero-foto, :global(html.intro) .d-hero-foto :global(img), :global(html.intro) .d-hero-txt > * { animation-play-state: paused; }
+    @keyframes d-descubrir { from { clip-path: inset(0 0 0 100%); } }
+    @keyframes d-encuadre { from { transform: scale(1.1); } }
+    @keyframes d-sube { from { opacity: .001; transform: translateY(14px); } }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 959px) {
+    @keyframes d-descubrir { from { clip-path: inset(100% 0 0 0); } }
+  }
+
+  /* ---------- Dos caminos ---------- */
+  .d-caminos-grid { display: grid; gap: var(--s-8); }
+  .d-camino { display: grid; gap: var(--s-5); align-content: start; }
+  .d-camino-foto { display: block; aspect-ratio: 5 / 4; }
+  .d-camino-txt > p:not(.d-eyebrow) { color: var(--text); max-width: 40ch; }
+  .d-camino .d-h3 { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem); }
+  .d-camino .d-h3 a { text-decoration: none; transition: color .2s var(--ease); }
+  .d-camino .d-h3 a:hover { color: var(--magenta); }
+  .d-sub { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); margin-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+  .d-sub a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 48px; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; color: var(--ink); transition: color .2s var(--ease); }
+  .d-sub a :global(svg) { width: 18px; height: 18px; color: var(--magenta); transition: transform .25s var(--ease); }
+  .d-sub a:hover { color: var(--magenta); }
+  .d-sub a:hover :global(svg) { transform: translateX(4px); }
+  @media (hover: hover) and (pointer: fine) {
+    .d-camino-foto :global(img) { transition: transform .9s var(--ease); }
+    .d-camino:hover .d-camino-foto :global(img) { transform: scale(1.03); }
+  }
+  @media (min-width: 700px) {
+    .d-caminos-grid { grid-template-columns: 1fr 1fr; gap: var(--s-6); }
+    .d-camino-foto { aspect-ratio: 6 / 5.4; }
+    .d-camino--b { margin-top: var(--s-8); }
+  }
+
+  /* ---------- Trabajos reales ---------- */
+  .d-trabajos .d-head p { color: #d9c6cf; }
+  .d-trab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); }
+  .d-trab { margin: 0; }
+  .d-trab .d-foto { background: rgba(255, 255, 255, .06); }
+  .d-trab--cap, .d-trab--cej { grid-column: 1 / -1; }
+  .d-trab--cap .d-foto { aspect-ratio: 4 / 5; }
+  .d-trab--cej .d-foto { aspect-ratio: 819 / 337; }
+  .d-trab--bar .d-foto { aspect-ratio: 4 / 5; }
+  .d-trab figcaption { display: grid; margin-top: var(--s-3); font-size: var(--t-sm); color: #fffdfd; }
+  .d-trab figcaption span { font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--d-acento-oscuro); }
+  .d-trab-mas { display: grid; align-content: space-between; gap: var(--s-5); padding: var(--s-5); border-radius: var(--d-radius); border: 1px solid rgba(243, 198, 217, .28); text-decoration: none; color: #fffdfd; aspect-ratio: 4 / 5; transition: background-color .3s var(--ease), border-color .3s var(--ease); }
+  .d-trab-mas .d-h3 { color: #fffdfd; font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem); }
+  .d-trab-mas-pie { display: inline-flex; align-items: center; gap: .5em; font-size: var(--t-sm); font-weight: 600; color: var(--d-acento-oscuro); }
+  .d-trab-mas-pie :global(svg) { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+  .d-trab-mas:hover { background: rgba(255, 255, 255, .05); border-color: var(--d-acento-oscuro); }
+  .d-trab-mas:hover :global(svg) { transform: translateX(4px); }
+  @media (min-width: 700px) {
+    .d-trab-grid { grid-template-columns: 5fr 3.5fr 3.5fr; grid-template-rows: auto auto; gap: var(--s-5) clamp(1rem, .2rem + 2vw, 2rem); align-items: start; }
+    .d-trab--cap { grid-column: 1; grid-row: 1 / span 2; }
+    .d-trab--cej { grid-column: 2 / span 2; grid-row: 1; }
+    .d-trab--bar { grid-column: 2; grid-row: 2; }
+    .d-trab-mas { grid-column: 3; grid-row: 2; }
+  }
+
+  /* ---------- Gaby ---------- */
+  .d-gaby { background: var(--d-crema); }
+  .d-gaby-in { display: grid; gap: var(--s-7); align-items: center; }
+  .d-gaby-foto { margin: 0; }
+  .d-gaby-foto .d-foto { aspect-ratio: 4 / 3; }
+  .d-gaby-txt .d-lead { margin-bottom: var(--s-6); }
+  .d-cita { margin: 0 0 var(--s-6); padding-left: var(--s-5); border-left: 2px solid var(--empolvado); }
+  .d-cita p { font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.4; color: var(--ink); margin-bottom: var(--s-2); }
+  .d-cita footer { font-size: var(--t-xs); color: var(--muted); }
+  .d-cita a { color: var(--muted); }
+  .d-cita a:hover { color: var(--magenta); }
+  @media (min-width: 760px) {
+    .d-gaby-in { grid-template-columns: 6fr 5fr; gap: clamp(2rem, -1rem + 6vw, 6.5rem); }
+    .d-gaby-foto .d-foto { aspect-ratio: 5 / 6; }
+  }
+
+  /* ---------- Visita ---------- */
+  .d-visita { background: var(--d-petalo); padding-block: var(--s-8); }
+  .d-visita-in { display: grid; gap: var(--s-6); align-items: end; }
+  .d-visita .d-h2 { margin-bottom: var(--s-3); }
+  .d-visita-dir { margin: 0; color: var(--text); font-size: var(--t-lg); }
+  .d-contacto { list-style: none; display: grid; border-top: 1px solid var(--line-strong); }
+  .d-contacto a { display: grid; grid-template-columns: 24px 1fr 20px; align-items: center; gap: var(--s-4); min-height: 64px; padding-block: var(--s-3); border-bottom: 1px solid var(--line-strong); text-decoration: none; color: var(--ink); }
+  .d-contacto a > :global(svg:first-child) { width: 22px; height: 22px; color: var(--magenta); }
+  .d-contacto span { display: grid; font-size: var(--t-sm); color: var(--muted); line-height: 1.35; }
+  .d-contacto strong { color: var(--ink); font-size: var(--t-base); }
+  .d-contacto :global(.d-c-fl) { width: 18px; height: 18px; color: var(--magenta); transition: transform .25s var(--ease); }
+  .d-contacto a:hover strong { color: var(--magenta); }
+  .d-contacto a:hover :global(.d-c-fl) { transform: translateX(4px); }
+  @media (min-width: 760px) {
+    .d-visita-in { grid-template-columns: 1fr minmax(300px, 420px); gap: clamp(2rem, -1rem + 6vw, 6.5rem); }
+  }
+</style>

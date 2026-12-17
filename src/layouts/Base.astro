@@ -25,7 +25,7 @@ const { op, title, description = 'Almas Lindas — Estética y formación profes
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Almas Lindas · Propuesta {op}</title>
+    <title>{title} · Almas Lindas · {op === 'D' ? 'Propuesta integral' : `Propuesta ${op}`}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="theme-color" content="#fcfaf9" />
@@ -68,7 +68,7 @@ const { op, title, description = 'Almas Lindas — Estética y formación profes
       <slot />
     </main>
     <Footer op={op} />
-    <a class="volver" href={u('/')}><Icon name="grid" /><span><b>Propuesta {op}</b><span class="lg"> · </span><span class="lg">Ver las tres</span></span><span class="sr-only"> (volver al selector de propuestas)</span></a>
+    <a class="volver" href={u('/')}><Icon name="grid" /><span><b>{op === 'D' ? 'Propuesta integral' : `Propuesta ${op}`}</b><span class="lg"> · </span><span class="lg">Ver todas</span></span><span class="sr-only"> (volver al selector de propuestas)</span></a>
     <a class="wa-float" href={waLink(waMensaje)} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp (se abre WhatsApp)"><Icon name="wa" /></a>
     <script>
       // Revelado una sola vez por bloque (umbral ~15 %). El contenido ya está visible sin JS.

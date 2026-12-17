@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Sistema from '../../../components/d/Sistema.astro';
+import Ficha from '../../../components/d/Ficha.astro';
+import { capacitaciones, type Capacitacion } from '../../../data/formacion';
+import { mensajes } from '../../../lib/whatsapp';
+export function getStaticPaths() {
+  return capacitaciones.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Capacitacion };
+---
+<Base op="D" title={c.nombre} description={c.resumen} waMensaje={c.programaCompleto ? mensajes.capacitacion(c.nombreCorto ?? c.nombre, c.tipo) : mensajes.novedades(c.nombre)}>
+  <Sistema />
+  <Ficha c={c} />
+</Base>

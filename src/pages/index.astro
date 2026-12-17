@@ -3,19 +3,20 @@
 import '../styles/global.css';
 import Firma from '../components/Firma.astro';
 import Icon from '../components/Icon.astro';
-import { u, opciones } from '../lib/rutas';
+import { u, opciones, recomendada } from '../lib/rutas';
 const detalle: Record<string, string[]> = {
   A: ['Fotografía grande y protagonista', 'Tipografía elegante, de revista', 'Recorrido pausado, con aire'],
   B: ['Todo ordenado en accesos claros', 'Filtros y pestañas para encontrar rápido', 'Tarjetas modernas y redondeadas'],
   C: ['Gaby y la comunidad en primer plano', 'Tonos cálidos y formas suaves', 'Fotos reales de clases y opiniones'],
 };
+const puntosD = ['Fotografía protagonista y tipografía elegante', 'Cursos y talleres fáciles de encontrar y comparar', 'Tratamientos ordenados por área, con la consulta en cada uno', 'Gaby y el salón presentados de forma cercana'];
 ---
 <!doctype html>
 <html lang="es-AR" class="sel">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tres propuestas para Almas Lindas</title>
+    <title>Propuestas para Almas Lindas</title>
     <meta name="description" content="Propuestas de diseño para el sitio de Almas Lindas, preparadas por NODO Digital." />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="theme-color" content="#fcfaf9" />
@@ -27,18 +28,39 @@ const detalle: Record<string, string[]> = {
     <main class="wrap s-main">
       <header class="s-head">
         <Firma alt="Almas Lindas" eager class="s-firma" />
-        <h1 class="s-h1">Tres propuestas para <em>Almas Lindas</em></h1>
+        <h1 class="s-h1">Propuestas para <em>Almas Lindas</em></h1>
         <p class="s-bajada">Elegí la dirección visual que mejor represente tu espacio.</p>
-        <p class="s-nota">Las tres comparten la misma información, tu firma y tus colores. Cambia la manera de mostrarlos. Podés recorrer cada una como si fuera el sitio terminado.</p>
+        <p class="s-nota">Todas comparten la misma información, tu firma y tus colores. Podés recorrer cada una como si fuera el sitio terminado.</p>
       </header>
 
-      <ol class="s-lista">
+      <section class="s-dest" aria-labelledby="s-dest-t">
+        <a class="s-dest-prev" href={u(`/opcion${recomendada.op}/`)} tabindex="-1" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 699px)" srcset={u(`/previews/opcion${recomendada.op}-movil.webp`)} />
+            <img src={u(`/previews/opcion${recomendada.op}.webp`)} alt="" width="1440" height="900" loading="eager" decoding="async" />
+          </picture>
+        </a>
+        <div class="s-dest-txt">
+          <p class="s-dest-tag"><span>{recomendada.nombre}</span><b>{recomendada.etiqueta}</b></p>
+          <h2 id="s-dest-t">{recomendada.titulo}</h2>
+          <p>{recomendada.bajada}</p>
+          <ul>{puntosD.map((d) => <li>{d}</li>)}</ul>
+          <a class="btn" href={u(`/opcion${recomendada.op}/`)}>Explorar la propuesta integral <Icon name="arrow" /></a>
+        </div>
+      </section>
+
+      <div class="s-ref-head">
+        <h2>Otras direcciones, como referencia</h2>
+        <p>Las tres primeras propuestas siguen disponibles para comparar.</p>
+      </div>
+
+      <ol class="s-lista s-lista--ref">
         {opciones.map((o, i) => (
           <li class="s-op" style={`--i:${i}`}>
             <a class="s-prev" href={u(`/opcion${o.op}/`)} tabindex="-1" aria-hidden="true">
               <picture>
                 <source media="(max-width: 699px)" srcset={u(`/previews/opcion${o.op}-movil.webp`)} />
-                <img src={u(`/previews/opcion${o.op}.webp`)} alt="" width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                <img src={u(`/previews/opcion${o.op}.webp`)} alt="" width="1440" height="900" loading="lazy" decoding="async" />
               </picture>
             </a>
             <div class="s-txt">
@@ -89,6 +111,40 @@ const detalle: Record<string, string[]> = {
       @media (prefers-reduced-motion: no-preference) {
         .s-op { animation: s-in .8s var(--ease) both; animation-delay: calc(var(--i) * 120ms + 150ms); }
         @keyframes s-in { from { opacity: 0; transform: translateY(16px); } }
+      }
+      /* Propuesta recomendada */
+      .s-dest { display: grid; gap: var(--s-6); align-items: center; padding: clamp(20px, 3vw, 40px); border-radius: 28px; background: linear-gradient(160deg, #fbf5f2 0%, var(--paper-2) 100%); box-shadow: inset 0 0 0 1px rgba(201, 154, 172, .35); margin-bottom: clamp(64px, 9vw, 120px); }
+      .s-dest-prev { display: block; border-radius: 18px; overflow: hidden; background: var(--paper-2); box-shadow: 0 1px 2px rgba(42, 26, 34, .06), 0 30px 60px -36px rgba(42, 26, 34, .5); transition: transform .35s var(--ease); }
+      .s-dest-prev img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+      .s-dest-prev:hover { transform: translateY(-4px); }
+      .s-dest-tag { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3); font-size: var(--t-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta); }
+      .s-dest-tag b { font-weight: 700; letter-spacing: .04em; text-transform: none; font-size: var(--t-xs); padding: .3em .85em; border-radius: 999px; background: var(--magenta); color: #fffdfd; }
+      .s-dest-txt h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem); line-height: 1.06; letter-spacing: -.025em; color: var(--ink); margin-bottom: var(--s-3); }
+      .s-dest-txt > p:not(.s-dest-tag) { max-width: 46ch; }
+      .s-dest-txt ul { list-style: none; display: grid; gap: var(--s-2); margin: var(--s-4) 0 var(--s-5); }
+      .s-dest-txt li { position: relative; padding-left: 1.6em; font-size: var(--t-sm); }
+      .s-dest-txt li::before { content: ''; position: absolute; left: 0; top: .25em; width: 1.05em; height: 1.05em; border-radius: 50%; background: #f3e3ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a83270' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 72% no-repeat; }
+      .s-dest-txt .btn :global(svg) { width: 1em; height: 1em; }
+      @media (min-width: 900px) { .s-dest { grid-template-columns: 1.5fr 1fr; gap: clamp(40px, 5vw, 64px); } }
+      @media (max-width: 699px) {
+        .s-dest-prev img { aspect-ratio: 390 / 600; }
+        .s-dest-prev { max-width: 320px; margin-inline: auto; width: 100%; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .s-dest { animation: s-in .8s var(--ease) .15s both; }
+      }
+
+      /* Propuestas de referencia: más compactas */
+      .s-ref-head { text-align: center; margin-bottom: clamp(32px, 5vw, 56px); display: grid; gap: var(--s-2); }
+      .s-ref-head h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); color: var(--ink); margin: 0; }
+      .s-ref-head p { margin: 0 auto; color: var(--muted); }
+      @media (min-width: 900px) {
+        .s-lista--ref { grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+        .s-lista--ref .s-op { grid-template-columns: 1fr; align-items: start; gap: var(--s-4); }
+        .s-lista--ref .s-op:nth-child(2) .s-prev { order: 0; }
+        .s-lista--ref .s-txt h2 { font-size: 1.75rem; }
+        .s-lista--ref .s-txt .btn { --bg: transparent; --fg: var(--ink); --bd: var(--line-strong); }
+        .s-lista--ref .s-txt .btn:hover { --bd: var(--ink); }
       }
       .s-pie { margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line); text-align: center; }
       .s-pie p { font-size: var(--t-sm); color: var(--muted); max-width: 60ch; margin-inline: auto; }

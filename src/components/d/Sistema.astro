@@ -1,0 +1,16 @@
+---
+/** Sistema de la opción D: estilos compartidos, visor de fotos y transición cromática de las bandas. */
+import '../../styles/opcion-d.css';
+import Visor from './Visor.astro';
+---
+<Visor />
+<script>
+  // Las bandas oscuras toman su color al acercarse a la pantalla (sólo con movimiento permitido).
+  if (document.documentElement.classList.contains('rv')) {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('d-tinto'); io.unobserve(e.target); } }),
+      { rootMargin: '0px 0px -25% 0px' },
+    );
+    document.querySelectorAll('.d-tono').forEach((el) => io.observe(el));
+  }
+</script>

@@ -1,0 +1,190 @@
+---
+/**
+ * Opción D · Cursos y talleres. Base de B: filtros por tipo y especialidad, tarjetas con foto.
+ * Cursos y talleres van en grupos separados; cada tarjeta muestra sólo nivel, duración y modalidad.
+ * El programa completo vive en la ficha.
+ */
+import Foto from '../Foto.astro';
+import Icon from '../Icon.astro';
+import { capacitaciones, areas, type Capacitacion } from '../../data/formacion';
+import { fotoDe } from '../../data/fotos';
+import { waLink, mensajes } from '../../lib/whatsapp';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('D');
+const grupos: { tipo: 'curso' | 'taller'; titulo: string; bajada: string; items: Capacitacion[] }[] = [
+  { tipo: 'curso', titulo: 'Cursos', bajada: 'Para aprender un oficio, de uno a nueve meses.', items: capacitaciones.filter((c) => c.tipo === 'curso') },
+  { tipo: 'taller', titulo: 'Talleres', bajada: 'Para sumar una técnica puntual, en pocos encuentros.', items: capacitaciones.filter((c) => c.tipo === 'taller') },
+];
+const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
+---
+<section class="wrap d-f-head">
+  <p class="d-eyebrow">Formación</p>
+  <h1 class="d-h1">Cursos y <em>talleres</em></h1>
+  <p class="d-lead">Presenciales, en grupos reducidos y con práctica en el salón. Elegí una especialidad y entrá a cada programa para ver el temario completo.</p>
+</section>
+
+<div class="wrap">
+  <div class="d-barra d-f-filtros" data-filtros hidden>
+    <div class="d-fila" role="group" aria-label="Tipo de formación">
+      <button type="button" class="d-chip" data-tipo="todo" aria-pressed="true">Todo</button>
+      <button type="button" class="d-chip" data-tipo="curso" aria-pressed="false">Cursos</button>
+      <button type="button" class="d-chip" data-tipo="taller" aria-pressed="false">Talleres</button>
+      <span class="d-f-sep" aria-hidden="true"></span>
+      <button type="button" class="d-chip d-chip--area" data-area="todas" aria-pressed="true">Todas las áreas</button>
+      {filtrosArea.map((f) => (<button type="button" class="d-chip d-chip--area" data-area={f.v} aria-pressed="false">{f.t}</button>))}
+    </div>
+  </div>
+  <p class="d-f-cuenta" aria-live="polite" data-cuenta></p>
+</div>
+
+<div class="wrap d-f-cuerpo">
+  {grupos.map((g) => (
+    <section class="d-f-grupo" id={g.tipo === 'curso' ? 'cursos' : 'talleres'} data-grupo={g.tipo} aria-labelledby={`d-f-${g.tipo}`}>
+      <div class="d-f-grupo-head">
+        <h2 class="d-h2" id={`d-f-${g.tipo}`}>{g.titulo}</h2>
+        <p>{g.bajada}</p>
+      </div>
+      <ul class="d-f-grid">
+        {g.items.map((c, i) => (
+          <li data-tipo={c.tipo} data-area={c.area} data-r="scale" style={`--i:${i % 3}`}>
+            <a class="d-f-card" href={r.ficha(c.slug)}>
+              <span class="d-f-img"><Foto id={fotoDe(c.slug)} sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" widths={[400, 700, 900]} /></span>
+              <span class="d-f-txt">
+                <span class="d-f-badges">
+                  <span class={`d-f-tipo d-f-tipo--${c.tipo}`}>{c.tipo === 'curso' ? 'Curso' : 'Taller'}</span>
+                  <span class="d-f-area">{areas[c.area]}</span>
+                </span>
+                <strong class="d-f-nombre">{c.nombreCorto ?? c.nombre}</strong>
+                <span class="d-f-res">{c.resumen}</span>
+                <span class="d-f-meta">
+                  {c.programaCompleto ? (
+                    <>
+                      {c.duracion && <span><Icon name="clock" />{c.duracion}</span>}
+                      <span><Icon name="pin" />Presencial</span>
+                      <span><Icon name="spark" />{c.nivel}</span>
+                    </>
+                  ) : (
+                    <span><Icon name="book" />Programa en preparación</span>
+                  )}
+                </span>
+                <span class="d-f-ver">{c.programaCompleto ? 'Ver programa' : 'Ver detalles'}<Icon name="arrow" /></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="d-f-vacio" data-vacio hidden>No hay programas con esa combinación. <button type="button" data-reset>Ver todo</button></p>
+</div>
+
+<section class="wrap d-f-orienta" aria-labelledby="d-f-or">
+  <div class="d-f-orienta-in" data-r="up">
+    <div>
+      <h2 class="d-h2" id="d-f-or">¿No sabés cuál <em>elegir</em>?</h2>
+      <p>Contanos qué te gustaría hacer y Gaby te recomienda por dónde empezar.</p>
+    </div>
+    <a class="btn" href={waLink(mensajes.orientacion())} target="_blank" rel="noopener"><Icon name="wa" /><span>Pedir orientación</span></a>
+  </div>
+</section>
+
+<script>
+  // Filtros por tipo y especialidad. Se comparten por URL (?tipo=curso&area=color). Sin JS se ve todo.
+  const caja = document.querySelector<HTMLElement>('[data-filtros]');
+  const grupos = [...document.querySelectorAll<HTMLElement>('[data-grupo]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.d-f-grid > li')];
+  const cuenta = document.querySelector<HTMLElement>('[data-cuenta]');
+  const vacio = document.querySelector<HTMLElement>('[data-vacio]');
+  if (caja) {
+    caja.hidden = false;
+    const q = new URLSearchParams(location.search);
+    let tipo = q.get('tipo') ?? 'todo';
+    let area = q.get('area') ?? 'todas';
+    if (location.hash === '#cursos') tipo = 'curso';
+    if (location.hash === '#talleres') tipo = 'taller';
+    const pintar = (animar: boolean) => {
+      const aplicar = () => {
+        let n = 0;
+        items.forEach((li) => {
+          const ok = (tipo === 'todo' || li.dataset.tipo === tipo) && (area === 'todas' || li.dataset.area === area);
+          li.hidden = !ok;
+          if (ok) { n++; li.classList.add('in'); }
+        });
+        grupos.forEach((g) => (g.hidden = !g.querySelector('li:not([hidden])')));
+        caja.querySelectorAll<HTMLButtonElement>('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo)));
+        caja.querySelectorAll<HTMLButtonElement>('[data-area]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
+        if (cuenta) cuenta.textContent = n === 1 ? '1 programa' : `${n} programas`;
+        if (vacio) vacio.hidden = n > 0;
+      };
+      const vt = (document as Document & { startViewTransition?: (cb: () => void) => void }).startViewTransition;
+      if (animar && vt && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, aplicar);
+      else aplicar();
+      const url = new URL(location.href);
+      tipo === 'todo' ? url.searchParams.delete('tipo') : url.searchParams.set('tipo', tipo);
+      area === 'todas' ? url.searchParams.delete('area') : url.searchParams.set('area', area);
+      url.hash = '';
+      history.replaceState(null, '', url);
+    };
+    caja.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!b) return;
+      if (b.dataset.tipo) tipo = b.dataset.tipo;
+      if (b.dataset.area) area = b.dataset.area;
+      pintar(true);
+    });
+    document.querySelector('[data-reset]')?.addEventListener('click', () => { tipo = 'todo'; area = 'todas'; pintar(true); });
+    items.forEach((li, i) => (li.style.viewTransitionName = `d-f-${i}`));
+    pintar(false);
+  }
+</script>
+
+<style>
+  .d-f-head { padding-block: var(--s-8) var(--s-6); }
+  .d-f-head .d-lead { max-width: 52ch; margin: 0; }
+  .d-f-filtros[hidden] { display: none; }
+  .d-f-sep { flex: none; width: 1px; margin-inline: var(--s-2); background: var(--line-strong); }
+  .d-chip--area[aria-pressed='true'] { background: var(--magenta); }
+  .d-f-cuenta { margin: var(--s-4) 0 0; font-size: var(--t-xs); color: var(--muted); min-height: 1.5em; }
+  .d-f-cuerpo { padding-bottom: var(--s-8); }
+  .d-f-grupo { padding-top: var(--s-7); }
+  .d-f-grupo[hidden] { display: none; }
+  .d-f-grupo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); margin-bottom: var(--s-6); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line-strong); }
+  .d-f-grupo-head .d-h2 { margin: 0; }
+  .d-f-grupo-head p { margin: 0; color: var(--muted); }
+  .d-f-grid { list-style: none; display: grid; gap: var(--s-5); }
+  .d-f-grid > li[hidden] { display: none; }
+  .d-f-card { display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: var(--d-radius-lg); overflow: hidden; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; color: var(--text); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .d-f-img { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--d-porcelana); }
+  .d-f-img :global(picture), .d-f-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .d-f-txt { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: var(--s-2); padding: var(--s-5); }
+  .d-f-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .d-f-tipo { font-size: var(--t-xs); font-weight: 700; letter-spacing: .02em; padding: .25em .8em; border-radius: 999px; }
+  .d-f-tipo--curso { background: var(--ink); color: #fffdfd; }
+  .d-f-tipo--taller { background: transparent; color: var(--magenta-deep); box-shadow: inset 0 0 0 1px rgba(168, 50, 112, .45); }
+  .d-f-area { font-size: var(--t-xs); color: var(--muted); }
+  .d-f-nombre { font-family: var(--f-display); font-size: clamp(1.35rem, 1.2rem + .5vw, 1.6rem); font-weight: 440; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); transition: color .2s var(--ease); }
+  .d-f-res { font-size: var(--t-sm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .d-f-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); padding-top: var(--s-3); margin-top: var(--s-2); border-top: 1px solid var(--line); font-size: var(--t-xs); font-weight: 600; color: var(--ink); }
+  .d-f-meta span { display: inline-flex; align-items: center; gap: .4em; }
+  .d-f-meta :global(svg) { width: 15px; height: 15px; color: var(--magenta); flex: none; }
+  .d-f-ver { display: inline-flex; align-items: center; gap: .45em; margin-top: var(--s-2); font-size: var(--t-sm); font-weight: 600; color: var(--magenta); }
+  .d-f-ver :global(svg) { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  @media (hover: hover) and (pointer: fine) {
+    .d-f-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line), 0 22px 40px -26px rgba(41, 30, 38, .45); }
+    .d-f-img :global(img) { transition: transform .8s var(--ease); }
+    .d-f-card:hover .d-f-img :global(img) { transform: scale(1.04); }
+    .d-f-card:hover .d-f-nombre { color: var(--magenta-deep); }
+    .d-f-card:hover .d-f-ver :global(svg) { transform: translateX(4px); }
+  }
+  .d-f-card:active { transform: scale(.99); }
+  .d-f-vacio { margin-top: var(--s-6); }
+  .d-f-vacio button { font: inherit; font-weight: 600; color: var(--magenta); background: none; border: 0; text-decoration: underline; cursor: pointer; min-height: 44px; }
+  @media (min-width: 640px) { .d-f-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .d-f-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s-6); } }
+
+  .d-f-orienta { padding-bottom: var(--d-sec); }
+  .d-f-orienta-in { display: grid; gap: var(--s-5); align-items: center; padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); border-radius: var(--d-radius-lg); background: var(--d-crema); box-shadow: inset 0 0 0 1px rgba(201, 154, 172, .35); }
+  .d-f-orienta-in p { margin: 0; color: var(--text); }
+  .d-f-orienta-in .d-h2 { margin-bottom: var(--s-2); }
+  @media (min-width: 900px) { .d-f-orienta-in { grid-template-columns: 1fr auto; } }
+</style>

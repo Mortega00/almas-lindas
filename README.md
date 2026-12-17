@@ -1,15 +1,18 @@
-# Almas Lindas · Tres propuestas visuales
+# Almas Lindas · Propuestas visuales
 
 Propuestas de dirección visual para el sitio de Almas Lindas (Estética & Formación), preparadas por NODO Digital para que Gaby elija una.
 
 - Selector: `/almas-lindas/`
+- Propuesta integral (D), recomendada: `/almas-lindas/opcionD/`
 - Propuesta A, Editorial: `/almas-lindas/opcionA/`
 - Propuesta B, Contemporánea: `/almas-lindas/opcionB/`
 - Propuesta C, Cálida: `/almas-lindas/opcionC/`
 
-Las tres comparten datos (tratamientos, cursos, talleres, fechas, opiniones), la firma manuscrita, la entrada animada de marca, el header con menú y el favicon. Cambian la composición, la navegación interna y la manera de mostrar el trabajo.
+Las cuatro comparten datos (tratamientos, cursos, talleres, fechas, opiniones), la firma manuscrita, la entrada animada de marca, el header con menú y el favicon. Cambian la composición, la navegación interna y la manera de mostrar el trabajo.
 
-Cada propuesta incluye inicio, tratamientos, cursos y talleres, las diez fichas de capacitación y "Conocer a Gaby". Trabajos y contacto son secciones del inicio.
+La propuesta integral (D) parte de la dirección de A, toma el catálogo de cursos y talleres y las fotos de B, y el temario y la calidez institucional de C. Sus componentes están en `src/components/d/` y su sistema visual en `src/styles/opcion-d.css`. A, B y C quedan como referencia.
+
+Cada propuesta incluye inicio, tratamientos, cursos y talleres, las diez fichas de capacitación y "Conocer a Gaby" (en D, `/nosotros/`). Trabajos y contacto son secciones del inicio.
 
 ## Desarrollo
 

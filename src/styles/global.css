@@ -330,6 +330,13 @@ strong {
   html.rv [data-r='clip'] img { transition: transform 1.2s var(--ease); }
   html.rv [data-r='clip']:not(.in) img { transform: scale(1.06); }
   html.rv [data-r='scale']:not(.in) { opacity: 0; transform: translateY(12px) scale(.985); }
+  /* Opción D: la foto se descubre de abajo hacia arriba con un leve reencuadre.
+     El recorte va en la imagen y no en el contenedor observado: con un recorte total, el contenedor
+     tendría área visible cero y el IntersectionObserver nunca lo marcaría como visible. */
+  html.rv [data-r='wipe'] img { transition: clip-path 1.1s var(--ease), transform 1.6s var(--ease); }
+  html.rv [data-r='wipe']:not(.in) img { clip-path: inset(100% 0 0 0); transform: scale(1.08); }
+  html.rv [data-r='wipe']:not(.in) .rotulo-ilus { opacity: 0; }
+  html.rv [data-r='wipe'] .rotulo-ilus { transition: opacity .4s var(--ease) .7s; }
 }
 @media (hover: hover) and (pointer: fine) {
   .zoom img { transition: transform .7s var(--ease); }

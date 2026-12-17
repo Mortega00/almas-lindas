@@ -1,0 +1,159 @@
+---
+/**
+ * Opción D · Tratamientos. Catálogo completo (18 servicios) por categorías.
+ * Cada tarjeta se abre con un toque o un clic: muestra qué incluye y, recién ahí, la consulta por WhatsApp.
+ * Así la página no se llena de botones y la acción queda dentro de la jerarquía de cada tarjeta.
+ */
+import Foto from '../Foto.astro';
+import Icon from '../Icon.astro';
+import { categoriasServicios } from '../../data/servicios';
+import { fotoCategoria } from '../../data/fotos';
+import { waLink, mensajes } from '../../lib/whatsapp';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('D');
+const corto: Record<string, string> = { facial: 'Facial', cejas: 'Cejas', capilar: 'Capilar', labios: 'Labios', corporal: 'Corporal' };
+const total = categoriasServicios.reduce((n, c) => n + c.servicios.length, 0);
+const ancha = (id: string) => id === 'cejas';
+---
+<section class="wrap d-t-head">
+  <p class="d-eyebrow">Estética</p>
+  <h1 class="d-h1">Tratamientos de <em>estética</em></h1>
+  <p class="d-lead">{total} tratamientos en cinco áreas. Abrí cada uno para ver qué incluye y consultá por WhatsApp.</p>
+</section>
+
+<div class="wrap">
+  <nav class="d-barra" aria-label="Áreas de tratamiento">
+    <ul class="d-fila" data-indice>
+      {categoriasServicios.map((c) => (
+        <li><a class="d-chip" href={`#${c.id}`} data-ir={c.id}>{corto[c.id] ?? c.titulo}<small>{c.servicios.length}</small></a></li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<div class="wrap d-t-cuerpo">
+  {categoriasServicios.map((c, i) => (
+    <section class="d-t-cat" id={c.id} aria-labelledby={`d-t-${c.id}`} data-cat>
+      <div class="d-t-lado">
+        <div class={`d-foto d-t-foto ${ancha(c.id) ? 'd-t-foto--ancha' : ''}`} data-r="wipe">
+          <Foto id={fotoCategoria[c.id]} sizes="(min-width: 960px) 32vw, 100vw" widths={[480, 800, 1100]} position={c.id === 'labios' ? '50% 60%' : '50% 40%'} priority={i === 0} />
+        </div>
+        <div class="d-t-lado-txt">
+          <span class="d-num">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="d-h2" id={`d-t-${c.id}`}>{c.titulo}</h2>
+          <p>{c.bajada}</p>
+        </div>
+      </div>
+      <ul class="d-t-lista">
+        {c.servicios.map((s, j) => (
+          <li data-r="up" style={`--i:${j % 4}`}>
+            <details class="d-t-card" name={`d-t-${c.id}`}>
+              <summary>
+                <span class="d-t-nombre">{s.nombre}</span>
+                <span class="d-t-res">{s.incluye}</span>
+                <span class="d-t-ctl"><span class="d-t-ver">Ver detalle</span><span class="d-t-cerrar">Cerrar</span><Icon name="plus" class="d-t-mas" /></span>
+              </summary>
+              <div class="d-t-det">
+                <p class="d-t-label">Qué incluye</p>
+                <p>{s.incluye}</p>
+                {s.beneficios.length > 0 && (<ul class="d-t-ben">{s.beneficios.map((b) => <li>{b}</li>)}</ul>)}
+                {s.nota && <p class="d-t-nota">{s.nota}</p>}
+                <a class="btn d-t-btn" href={waLink(mensajes.servicio(s.nombreMensaje))} target="_blank" rel="noopener"><Icon name="wa" /><span>Consultar tratamiento<span class="sr-only">: {s.nombre} (se abre WhatsApp)</span></span></a>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <aside class="d-t-pie">
+    <p>Los tratamientos estéticos no reemplazan la consulta médica o dermatológica.</p>
+    <p>¿Querés aprender estas técnicas? <a href={r.formacion}>Mirá los cursos y talleres</a>.</p>
+  </aside>
+</div>
+
+<script>
+  // Índice fijo: marca el área visible. Los enlaces son anclas comunes (funcionan sin JS).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-ir]')];
+  const fila = document.querySelector<HTMLElement>('[data-indice]');
+  const marcar = (id: string) => links.forEach((a) => {
+    const on = a.dataset.ir === id;
+    a.setAttribute('aria-current', on ? 'true' : 'false');
+    if (on && fila) fila.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+  });
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && marcar((e.target as HTMLElement).id)),
+    { rootMargin: '-35% 0px -60% 0px' },
+  );
+  document.querySelectorAll('[data-cat]').forEach((s) => io.observe(s));
+  // Desplazamiento suave hacia el área elegida (respeta movimiento reducido)
+  links.forEach((a) => a.addEventListener('click', (e) => {
+    const destino = document.getElementById(a.dataset.ir!);
+    if (!destino) return;
+    e.preventDefault();
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    destino.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
+    history.replaceState(null, '', `#${a.dataset.ir}`);
+    marcar(a.dataset.ir!);
+  }));
+</script>
+
+<style>
+  .d-t-head { padding-block: var(--s-8) var(--s-6); }
+  .d-t-head .d-lead { max-width: 48ch; margin: 0; }
+  .d-barra { margin-bottom: 0; }
+  .d-t-cuerpo { padding-bottom: var(--d-sec); }
+  .d-t-cat { display: grid; gap: var(--s-6); padding-top: var(--s-8); scroll-margin-top: calc(var(--header-h) + 72px); }
+  .d-t-cat + .d-t-cat { margin-top: var(--s-6); border-top: 1px solid var(--line); }
+  .d-t-lado { display: grid; gap: var(--s-5); align-content: start; }
+  .d-t-foto { aspect-ratio: 16 / 10; }
+  .d-t-foto--ancha { aspect-ratio: 819 / 337; }
+  .d-t-lado-txt .d-num { display: block; font-size: 1.25rem; margin-bottom: var(--s-1); }
+  .d-t-lado-txt .d-h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem); margin-bottom: var(--s-2); }
+  .d-t-lado-txt p { margin: 0; color: var(--text); max-width: 40ch; }
+
+  .d-t-lista { list-style: none; display: grid; gap: var(--s-3); align-content: start; }
+  .d-t-card { border-radius: var(--d-radius); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
+  .d-t-card:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .d-t-card[open] { background: var(--d-porcelana); box-shadow: inset 0 0 0 1px transparent; }
+  .d-t-card summary { display: grid; grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-4); padding: var(--s-5); cursor: pointer; list-style: none; border-radius: inherit; }
+  .d-t-card summary::-webkit-details-marker { display: none; }
+  .d-t-nombre { grid-column: 1; font-family: var(--f-display); font-size: var(--t-xl); font-weight: 440; line-height: 1.2; color: var(--ink); letter-spacing: -.01em; }
+  .d-t-res { grid-column: 1; font-size: var(--t-sm); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .d-t-card[open] .d-t-res { display: none; }
+  .d-t-ctl { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: inline-flex; align-items: center; gap: .5em; font-size: var(--t-xs); font-weight: 600; color: var(--magenta); white-space: nowrap; }
+  .d-t-cerrar, .d-t-card[open] .d-t-ver { display: none; }
+  .d-t-card[open] .d-t-cerrar { display: inline; }
+  .d-t-ctl :global(.d-t-mas) { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--d-petalo); transition: transform .3s var(--ease), background-color .3s var(--ease); }
+  .d-t-card[open] .d-t-ctl :global(.d-t-mas) { transform: rotate(45deg); background: var(--white); }
+  .d-t-card summary:hover .d-t-nombre { color: var(--magenta-deep); }
+  .d-t-det { padding: 0 var(--s-5) var(--s-5); display: grid; gap: var(--s-3); justify-items: start; }
+  .d-t-det p { margin: 0; max-width: 60ch; }
+  .d-t-label { font-size: var(--t-xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--magenta); }
+  .d-t-ben { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .d-t-ben li { font-size: var(--t-xs); font-weight: 500; padding: .35em .85em; border-radius: 999px; background: var(--white); color: var(--ink); }
+  .d-t-nota { font-size: var(--t-xs); color: var(--muted); }
+  .d-t-btn { margin-top: var(--s-2); }
+  @supports selector(::details-content) {
+    .d-t-card::details-content { block-size: 0; overflow: clip; transition: block-size .38s var(--ease), content-visibility .38s allow-discrete; }
+    .d-t-card[open]::details-content { block-size: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .d-t-card::details-content { transition: none; }
+  }
+  @media (max-width: 479px) {
+    .d-t-ver, .d-t-cerrar, .d-t-card[open] .d-t-cerrar { display: none; }
+  }
+
+  .d-t-pie { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); font-size: var(--t-sm); color: var(--muted); }
+  .d-t-pie p { margin: 0; }
+  .d-t-pie a { color: var(--magenta); font-weight: 600; }
+
+  @media (min-width: 760px) {
+    .d-t-cat { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, -1rem + 5vw, 4.5rem); padding-top: var(--s-9); }
+    .d-t-lado { position: sticky; top: calc(var(--header-h) + 88px); align-self: start; }
+    .d-t-foto { aspect-ratio: 4 / 4.4; }
+    .d-t-foto--ancha { aspect-ratio: 819 / 337; }
+  }
+</style>

@@ -1,0 +1,78 @@
+/* =========================================================
+   Opción D · Propuesta integral
+   Un solo sistema: la dirección editorial de A (Newsreader + Albert Sans, aire, fotografía grande),
+   tarjetas y filtros de B con las mismas medidas, y la calidez de C en tonos y textos.
+   Todo lo de D usa el prefijo d- para no alterar las propuestas A, B y C.
+   ========================================================= */
+:root {
+  --d-radius: 14px; /* tarjetas y fotos de contenido */
+  --d-radius-lg: 22px; /* bloques destacados */
+  --d-porcelana: #f8f0f3;
+  --d-petalo: #f3e3ea;
+  --d-crema: #fbf5f2; /* calidez de C, sin melocotón */
+  --d-ciruela: #3b2533;
+  --d-ciruela-2: #2e1d28;
+  --d-sobre-oscuro: #ecdde4;
+  --d-acento-oscuro: #f3c6d9;
+  --d-sec: clamp(4rem, 2.8rem + 5vw, 7.5rem); /* ritmo entre secciones */
+}
+
+/* Tipografía */
+.d-h1 { font-family: var(--f-display); font-weight: 360; font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5.6rem); line-height: .98; letter-spacing: -.035em; color: var(--ink); margin: 0 0 var(--s-5); }
+.d-h2 { font-family: var(--f-display); font-weight: 380; font-size: clamp(2rem, 1.45rem + 2.1vw, 3.2rem); line-height: 1.05; letter-spacing: -.028em; color: var(--ink); margin: 0 0 var(--s-4); }
+.d-h3 { font-family: var(--f-display); font-weight: 420; font-size: clamp(1.35rem, 1.2rem + .6vw, 1.75rem); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); margin: 0 0 var(--s-2); }
+.d-h1 em, .d-h2 em, .d-h3 em { font-style: italic; font-weight: 340; color: var(--magenta); }
+.d-lead { font-size: var(--t-lg); line-height: 1.6; color: var(--text); max-width: 44ch; }
+.d-eyebrow { display: inline-flex; align-items: center; gap: .7em; margin: 0 0 var(--s-4); font-size: var(--t-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta); }
+.d-eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+.d-num { font-family: var(--f-display); font-style: italic; color: var(--magenta); }
+
+/* Ritmo */
+.d-sec { padding-block: var(--d-sec); }
+.d-head { display: grid; gap: var(--s-3); margin-bottom: clamp(2rem, 1.4rem + 2vw, 3.5rem); }
+.d-head p { margin: 0; color: var(--muted); max-width: 52ch; }
+@media (min-width: 900px) {
+  .d-head--split { grid-template-columns: 1fr auto; align-items: end; column-gap: var(--s-8); }
+}
+
+/* Fondos con transición cromática al entrar en pantalla */
+.d-tono { transition: background-color .9s var(--ease), color .9s var(--ease); }
+@media (prefers-reduced-motion: no-preference) {
+  html.rv .d-tono--oscuro:not(.d-tinto) { background-color: var(--d-porcelana) !important; }
+}
+
+/* Botones de D: mismo componente global, variantes suaves */
+.btn--suave { --bg: var(--d-petalo); --fg: var(--ink); --bd: transparent; }
+.btn--suave:hover { --bg: #ecd3df; }
+.btn--linea { --bg: transparent; --fg: var(--magenta-deep); --bd: rgba(168, 50, 112, .35); }
+.btn--linea:hover { --bg: rgba(168, 50, 112, .06); --bd: var(--magenta); }
+
+/* Chips de filtro (de B, con las medidas de D) */
+.d-chip { flex: none; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 1.15em; border-radius: 999px; border: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+.d-chip:hover { box-shadow: inset 0 0 0 1px var(--magenta); }
+.d-chip[aria-pressed='true'], .d-chip[aria-current='true'] { background: var(--ink); color: #fffdfd; box-shadow: none; }
+.d-chip:active { transform: scale(.97); }
+.d-chip small { font-size: var(--t-xs); font-weight: 600; opacity: .6; }
+
+/* Barra fija bajo el header (índices y filtros) */
+.d-barra { position: sticky; top: var(--header-h); z-index: 6; margin-inline: calc(-1 * var(--gutter)); padding: var(--s-3) var(--gutter); background: rgba(252, 250, 249, .95); border-bottom: 1px solid var(--line); }
+.d-barra::before { content: ''; position: absolute; inset: 0; z-index: -1; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.d-fila { list-style: none; display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--gutter); }
+.d-fila::-webkit-scrollbar { display: none; }
+
+/* Fotos de contenido */
+.d-foto { position: relative; overflow: hidden; border-radius: var(--d-radius); background: var(--d-porcelana); }
+.d-foto picture, .d-foto img { width: 100%; height: 100%; object-fit: cover; }
+.d-pie { margin-top: var(--s-3); font-size: var(--t-xs); letter-spacing: .02em; color: var(--muted); }
+
+/* Lista de verificación (Qué vas a aprender, Para quién) */
+.d-check { list-style: none; display: grid; gap: var(--s-3); }
+.d-check li { position: relative; padding-left: 2em; line-height: 1.5; }
+.d-check li::before { content: ''; position: absolute; left: 0; top: .2em; width: 1.25em; height: 1.25em; border-radius: 50%; background: var(--d-petalo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a83270' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 72% no-repeat; }
+
+/* Bandas oscuras */
+.d-oscuro { background: var(--d-ciruela); color: var(--d-sobre-oscuro); }
+.d-oscuro .d-h2, .d-oscuro .d-h3 { color: #fffdfd; }
+.d-oscuro .d-h2 em, .d-oscuro .d-h3 em { color: var(--d-acento-oscuro); }
+.d-oscuro .d-eyebrow { color: var(--d-acento-oscuro); }
+.d-oscuro :focus-visible { outline-color: var(--rosa); }
