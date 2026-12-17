@@ -1,4 +1,5 @@
 ---
+import { publicarFechas } from '../../data/convocatorias';
 /** Propuesta B — Contemporánea y profesional. Especialidades ordenadas, accesos diferenciados, tarjetas e interacción fluida. */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
@@ -80,7 +81,7 @@ const areas: { t: string; d: string; f: FotoId; href: string }[] = [
       <div class="b-panel-pie b-panel-pie--for">
         <a class="b-acceso" href={`${r.formacion}?tipo=curso`}><strong>Cursos</strong><span>Para aprender un oficio</span><Icon name="arrow" /></a>
         <a class="b-acceso" href={`${r.formacion}?tipo=taller`}><strong>Talleres</strong><span>Para sumar una técnica</span><Icon name="arrow" /></a>
-        <a class="link-arrow" href={`${r.formacion}#fechas`}>Ver próximas fechas <Icon name="arrow" /></a>
+        {publicarFechas && <a class="link-arrow" href={`${r.formacion}#fechas`}>Ver próximas fechas <Icon name="arrow" /></a>}
       </div>
     </div>
   </div>
@@ -122,7 +123,7 @@ const areas: { t: string; d: string; f: FotoId; href: string }[] = [
     <span class="b-visita-ico"><Icon name="pin" /></span>
     <div>
       <p class="b-dir">{negocio.direccion.calle}, {negocio.direccion.localidad}</p>
-      <p class="b-ref">A dos cuadras de la estación · {negocio.direccion.entreCalles}</p>
+      <p class="b-ref">{negocio.direccion.entreCalles}</p>
     </div>
     <div class="btn-row">
       <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>

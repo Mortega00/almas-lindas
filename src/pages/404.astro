@@ -1,0 +1,35 @@
+---
+/** Página de error de GitHub Pages (se publica como /almas-lindas/404.html). Usa el sistema de la propuesta integral. */
+import Base from '../layouts/Base.astro';
+import Sistema from '../components/d/Sistema.astro';
+import Firma from '../components/Firma.astro';
+import Icon from '../components/Icon.astro';
+import { rutasOp } from '../lib/rutas';
+const r = rutasOp('D');
+---
+<Base op="D" title="Página no encontrada" description="La página que buscás no existe o cambió de dirección.">
+  <Sistema />
+  <section class="d-404">
+    <div class="wrap d-404-in">
+      <Firma alt="Almas Lindas" eager />
+      <p class="d-eyebrow">Error 404</p>
+      <h1 class="d-h1">No encontramos <em>esta página</em></h1>
+      <p class="d-lead">Puede que el enlace haya cambiado. Desde acá podés seguir recorriendo Almas Lindas.</p>
+      <div class="btn-row">
+        <a class="btn" href={r.inicio}>Volver al inicio</a>
+        <a class="btn btn--ghost" href={r.tratamientos}>Tratamientos</a>
+        <a class="btn btn--ghost" href={r.formacion}>Cursos y talleres</a>
+      </div>
+      <a class="d-404-wa link-arrow" href={r.contacto}>Cómo llegar y contacto <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .d-404 { min-height: calc(100svh - var(--header-h) - 40px); display: grid; align-items: center; background: linear-gradient(180deg, var(--paper) 0%, var(--d-crema) 70%, var(--d-petalo) 100%); padding-block: var(--s-9); }
+  .d-404-in { display: grid; justify-items: center; text-align: center; gap: var(--s-2); }
+  .d-404-in :global(.firma) { --firma-h: clamp(70px, 10vw, 110px); margin-bottom: var(--s-5); }
+  .d-404-in .d-eyebrow { justify-content: center; }
+  .d-404-in .d-lead { max-width: 42ch; margin: 0 0 var(--s-5); }
+  .d-404-in .btn-row { justify-content: center; }
+  .d-404-wa { margin-top: var(--s-5); }
+</style>

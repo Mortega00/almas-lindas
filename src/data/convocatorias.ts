@@ -1,4 +1,18 @@
-/** Próximos inicios publicados por Almas Lindas. Se muestran como información dentro de cada capacitación. */
+/**
+ * Convocatorias (inicios, días y horarios) de cada capacitación.
+ *
+ * Por ahora NO se publican: las fechas conocidas salen de posteos históricos de Instagram y no están
+ * confirmadas como próximas convocatorias. Las fechas y horarios se consultan por WhatsApp.
+ *
+ * Para publicar una convocatoria cuando la clienta lo pida:
+ *   1. Cargar o editar la entrada en `convocatorias` (inicio en formato AAAA-MM-DD, días, horario).
+ *   2. Marcarla con `publicar: true`.
+ *   3. Cambiar `publicarFechas` a `true`.
+ * Las convocatorias vencidas quedan fuera del build automáticamente. Si no hay ninguna publicable,
+ * la sección no aparece (no se muestran campos vacíos).
+ */
+export const publicarFechas = false;
+
 export type EstadoConvocatoria = 'abierta' | 'ultimos-lugares' | 'completa' | 'a-confirmar';
 
 export interface Convocatoria {
@@ -22,7 +36,7 @@ export const convocatorias: Convocatoria[] = [
     dias: ['lunes', 'miércoles'],
     horario: '18:00',
     estado: 'a-confirmar',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'capilares-2027-01',
@@ -31,7 +45,7 @@ export const convocatorias: Convocatoria[] = [
     dias: ['viernes'],
     horario: '17:00',
     estado: 'abierta',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'peluqueria-intensivo-2027-01',
@@ -40,7 +54,7 @@ export const convocatorias: Convocatoria[] = [
     dias: ['martes', 'jueves'],
     horario: '13:00',
     estado: 'abierta',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'cosmetologia-2027-01-mie',
@@ -50,7 +64,7 @@ export const convocatorias: Convocatoria[] = [
     horario: '14:00',
     estado: 'abierta',
     observaciones: 'Hay otra comisión los viernes a las 10 h.',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'colorimetria-2027-01',
@@ -59,7 +73,7 @@ export const convocatorias: Convocatoria[] = [
     dias: ['jueves'],
     horario: '17:00',
     estado: 'abierta',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'cosmetologia-2027-01-vie',
@@ -69,7 +83,7 @@ export const convocatorias: Convocatoria[] = [
     horario: '10:00',
     estado: 'abierta',
     observaciones: 'Hay otra comisión los miércoles a las 14 h.',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'master-2027-01',
@@ -78,7 +92,7 @@ export const convocatorias: Convocatoria[] = [
     dias: ['sábado'],
     horario: '13:00',
     estado: 'abierta',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'peluqueria-2027-01',
@@ -87,7 +101,7 @@ export const convocatorias: Convocatoria[] = [
     dias: ['sábado'],
     horario: '17:00',
     estado: 'abierta',
-    publicar: true,
+    publicar: false,
   },
   // Anunciados para enero de 2027 sin fecha ni horario publicados:
   {
@@ -96,7 +110,7 @@ export const convocatorias: Convocatoria[] = [
     inicio: null,
     dias: [],
     estado: 'a-confirmar',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'alisado-2027',
@@ -104,7 +118,7 @@ export const convocatorias: Convocatoria[] = [
     inicio: null,
     dias: [],
     estado: 'a-confirmar',
-    publicar: true,
+    publicar: false,
   },
   {
     id: 'manicuria-2027',
@@ -112,7 +126,7 @@ export const convocatorias: Convocatoria[] = [
     inicio: null,
     dias: [],
     estado: 'a-confirmar',
-    publicar: true,
+    publicar: false,
   },
 ];
 
@@ -150,6 +164,7 @@ export function diasTexto(d: string[]): string {
 
 /** Convocatorias publicables, ordenadas; las fechadas que ya pasaron quedan fuera del build. */
 export function proximas(hoy = new Date()): Convocatoria[] {
+  if (!publicarFechas) return [];
   const limite = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 1);
   return convocatorias
     .filter((c) => c.publicar && (!c.inicio || parseFecha(c.inicio) >= limite))

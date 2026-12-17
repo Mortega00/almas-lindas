@@ -2,8 +2,11 @@
 import Base from '../../../layouts/Base.astro';
 import Sistema from '../../../components/d/Sistema.astro';
 import Tratamientos from '../../../components/d/Tratamientos.astro';
+import { migas } from '../../../lib/schema';
+import { rutasOp } from '../../../lib/rutas';
+const r = rutasOp('D');
 ---
-<Base op="D" title="Tratamientos de estética" description="Tratamientos faciales, de cejas, capilares, de labios y corporales en Almas Lindas, Lomas de Zamora.">
+<Base op="D" title="Tratamientos de estética" tituloSeo="Tratamientos de estética en Lomas de Zamora · Almas Lindas" description="Tratamientos faciales, de cejas, capilares, de labios y corporales en Almas Lindas, Lomas de Zamora. Consultá cada tratamiento por WhatsApp." jsonLd={migas([{ nombre: 'Inicio', ruta: r.inicio }, { nombre: 'Tratamientos de estética', ruta: r.tratamientos }])}>
   <Sistema />
   <Tratamientos />
 </Base>

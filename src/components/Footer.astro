@@ -4,9 +4,11 @@ import Firma from './Firma.astro';
 import { negocio } from '../data/negocio';
 import { cursos, talleres } from '../data/formacion';
 import { waLink, mensajes } from '../lib/whatsapp';
-import { rutasOp, type Op } from '../lib/rutas';
+import { rutasOp, u, type Op } from '../lib/rutas';
 const { op } = Astro.props as { op: Op };
 const r = rutasOp(op);
+/** En la opción D los grupos de enlaces se pliegan en celular (sin JS quedan abiertos). */
+const plegable = op === 'D';
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -16,27 +18,53 @@ const r = rutasOp(op);
       <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Escribinos por WhatsApp</span></a>
     </div>
     <div class="f-grid">
-      <nav aria-label="Cursos">
-        <p class="f-h">Cursos</p>
-        <ul>{cursos.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
-      </nav>
-      <nav aria-label="Talleres y tratamientos">
-        <p class="f-h">Talleres</p>
-        <ul>{talleres.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
-        <p class="f-h f-h2">Estética</p>
-        <ul><li><a href={r.tratamientos}>Tratamientos</a></li></ul>
-      </nav>
-      <nav aria-label="Almas Lindas">
-        <p class="f-h">Almas Lindas</p>
-        <ul>
-          <li><a href={r.gaby}>Nosotros</a></li>
-          <li><a href={r.trabajos}>Trabajos</a></li>
-          <li><a href={r.contacto}>Contacto</a></li>
-        </ul>
-      </nav>
+      {plegable ? (
+        <>
+          <details class="f-acc" open data-f-acc>
+            <summary class="f-h">Cursos<span class="f-acc-i" aria-hidden="true"></span></summary>
+            <nav aria-label="Cursos"><ul>{cursos.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul></nav>
+          </details>
+          <details class="f-acc" open data-f-acc>
+            <summary class="f-h">Talleres y tratamientos<span class="f-acc-i" aria-hidden="true"></span></summary>
+            <nav aria-label="Talleres y tratamientos"><ul>
+              {talleres.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}
+              <li><a href={r.tratamientos}>Tratamientos de estética</a></li>
+            </ul></nav>
+          </details>
+          <details class="f-acc" open data-f-acc>
+            <summary class="f-h">Almas Lindas<span class="f-acc-i" aria-hidden="true"></span></summary>
+            <nav aria-label="Almas Lindas"><ul>
+              <li><a href={r.gaby}>Nosotros</a></li>
+              <li><a href={r.trabajos}>Trabajos</a></li>
+              <li><a href={r.contacto}>Contacto</a></li>
+            </ul></nav>
+          </details>
+        </>
+      ) : (
+        <>
+        <nav aria-label="Cursos">
+          <p class="f-h">Cursos</p>
+          <ul>{cursos.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Talleres y tratamientos">
+          <p class="f-h">Talleres</p>
+          <ul>{talleres.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
+          <p class="f-h f-h2">Estética</p>
+          <ul><li><a href={r.tratamientos}>Tratamientos</a></li></ul>
+        </nav>
+        <nav aria-label="Almas Lindas">
+          <p class="f-h">Almas Lindas</p>
+          <ul>
+            <li><a href={r.gaby}>Nosotros</a></li>
+            <li><a href={r.trabajos}>Trabajos</a></li>
+            <li><a href={r.contacto}>Contacto</a></li>
+          </ul>
+        </nav>
+        </>
+      )}
       <div>
         <p class="f-h">Visitanos</p>
-        <address>{negocio.direccion.calle}, {negocio.direccion.entreCalles}<br />{negocio.direccion.localidad}</address>
+        <address>{negocio.direccion.calle}, {negocio.direccion.entreCalles}<br />{negocio.direccion.localidad}, {negocio.direccion.provincia}</address>
         <ul>
           <li><a href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Cómo llegar</a></li>
           <li><a href={negocio.instagram.url} target="_blank" rel="noopener"><Icon name="ig" /> @{negocio.instagram.usuario}</a></li>
@@ -47,9 +75,21 @@ const r = rutasOp(op);
     <div class="f-legal">
       <p>© 2026 Almas Lindas — Estética &amp; Formación</p>
       <p>Certificaciones avaladas por la {negocio.certificadora}, según cada programa.</p>
+      {plegable && <p class="f-prop"><a href={u('/')}><Icon name="grid" />Propuesta integral · Ver todas las propuestas</a></p>}
     </div>
   </div>
 </footer>
+<script>
+  // Grupos del footer: abiertos en pantallas anchas, plegados en celular.
+  const acc = [...document.querySelectorAll<HTMLDetailsElement>('[data-f-acc]')];
+  if (acc.length) {
+    const mq = matchMedia('(max-width: 599px)');
+    const fijar = () => acc.forEach((d) => (d.open = !mq.matches));
+    fijar();
+    mq.addEventListener('change', fijar);
+    acc.forEach((d) => d.querySelector('summary')?.addEventListener('click', (e) => { if (!mq.matches) e.preventDefault(); }));
+  }
+</script>
 <style>
   .site-footer { background: var(--negro); color: #e9dbe2; padding-top: var(--s-9); font-size: var(--t-sm); }
   .f-top { display: grid; gap: var(--s-5); align-items: center; padding-bottom: var(--s-7); border-bottom: 1px solid var(--line-dark); }
@@ -68,6 +108,22 @@ const r = rutasOp(op);
   .f-legal { border-top: 1px solid var(--line-dark); padding-top: var(--s-5); display: grid; gap: var(--s-1); font-size: var(--t-xs); color: #d9c6cf; }
   .f-legal p { margin: 0; max-width: none; }
   .site-footer :global(:focus-visible) { outline-color: var(--rosa); }
+  .f-acc summary { list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  .f-acc summary::-webkit-details-marker { display: none; }
+  .f-prop a { color: #d9c6cf; font-size: var(--t-xs); min-height: 40px; }
+  @media (min-width: 600px) { .f-acc summary { cursor: default; } .f-acc-i { display: none; } }
+  @media (max-width: 599px) {
+    .f-grid:has(.f-acc) { grid-template-columns: 1fr; gap: 0; padding-top: var(--s-4); }
+    .f-acc { border-bottom: 1px solid var(--line-dark); }
+    .f-acc summary { min-height: 52px; margin: 0; cursor: pointer; }
+    .f-acc[open] summary { margin-bottom: var(--s-1); }
+    .f-acc nav { padding-bottom: var(--s-4); }
+    .f-acc-i { position: relative; width: 14px; height: 14px; }
+    .f-acc-i::before, .f-acc-i::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 1.5px; background: currentColor; transition: transform .25s var(--ease); }
+    .f-acc-i::after { transform: rotate(90deg); }
+    .f-acc[open] .f-acc-i::after { transform: rotate(0); }
+    .f-grid:has(.f-acc) > div { padding-top: var(--s-6); }
+  }
   @media (min-width: 960px) {
     .f-top { grid-template-columns: auto 1fr auto; gap: var(--s-7); }
     .f-grid { grid-template-columns: repeat(4, 1fr); }

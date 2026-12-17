@@ -1,8 +1,9 @@
 ---
 /**
  * Opción D · Tratamientos. Catálogo completo (18 servicios) por categorías.
- * Cada tarjeta se abre con un toque o un clic: muestra qué incluye y, recién ahí, la consulta por WhatsApp.
- * Así la página no se llena de botones y la acción queda dentro de la jerarquía de cada tarjeta.
+ * Con JS, la barra funciona como pestañas: se ve una sola categoría (su foto, descripción y tratamientos).
+ * Sin JS, se ven las cinco categorías una debajo de otra y la barra es un índice de anclas.
+ * Cada tarjeta se abre con un toque: muestra qué incluye y, recién ahí, la consulta por WhatsApp.
  */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
@@ -18,12 +19,12 @@ const ancha = (id: string) => id === 'cejas';
 <section class="wrap d-t-head">
   <p class="d-eyebrow">Estética</p>
   <h1 class="d-h1">Tratamientos de <em>estética</em></h1>
-  <p class="d-lead">{total} tratamientos en cinco áreas. Abrí cada uno para ver qué incluye y consultá por WhatsApp.</p>
+  <p class="d-lead">{total} tratamientos en cinco áreas. Elegí un área, abrí cada tratamiento para ver qué incluye y consultanos por WhatsApp.</p>
 </section>
 
 <div class="wrap">
-  <nav class="d-barra" aria-label="Áreas de tratamiento">
-    <ul class="d-fila" data-indice>
+  <nav class="d-barra d-t-barra" aria-label="Áreas de tratamiento">
+    <ul class="d-fila d-t-fila">
       {categoriasServicios.map((c) => (
         <li><a class="d-chip" href={`#${c.id}`} data-ir={c.id}>{corto[c.id] ?? c.titulo}<small>{c.servicios.length}</small></a></li>
       ))}
@@ -74,35 +75,61 @@ const ancha = (id: string) => id === 'cejas';
 </div>
 
 <script>
-  // Índice fijo: marca el área visible. Los enlaces son anclas comunes (funcionan sin JS).
+  // Pestañas por categoría (mejora progresiva). La URL conserva la categoría (#cejas) para enlaces directos.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-ir]')];
-  const fila = document.querySelector<HTMLElement>('[data-indice]');
-  const marcar = (id: string) => links.forEach((a) => {
-    const on = a.dataset.ir === id;
-    a.setAttribute('aria-current', on ? 'true' : 'false');
-    if (on && fila) fila.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
-  });
-  const io = new IntersectionObserver(
-    (es) => es.forEach((e) => e.isIntersecting && marcar((e.target as HTMLElement).id)),
-    { rootMargin: '-35% 0px -60% 0px' },
-  );
-  document.querySelectorAll('[data-cat]').forEach((s) => io.observe(s));
-  // Desplazamiento suave hacia el área elegida (respeta movimiento reducido)
-  links.forEach((a) => a.addEventListener('click', (e) => {
-    const destino = document.getElementById(a.dataset.ir!);
-    if (!destino) return;
-    e.preventDefault();
-    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    destino.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
-    history.replaceState(null, '', `#${a.dataset.ir}`);
-    marcar(a.dataset.ir!);
-  }));
+  const cats = [...document.querySelectorAll<HTMLElement>('[data-cat]')];
+  const cuerpo = document.querySelector<HTMLElement>('.d-t-cuerpo');
+  const barra = document.querySelector<HTMLElement>('.d-t-barra');
+  if (cuerpo && cats.length) {
+    cuerpo.classList.add('d-t-pestanas');
+    const animar = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ids = cats.map((c) => c.id);
+    const mostrar = (id: string, cambio: boolean) => {
+      cats.forEach((c) => {
+        const on = c.id === id;
+        c.hidden = !on;
+        if (on && cambio) {
+          // Al cambiar de área el contenido aparece ya, sin esperar los revelados decorativos
+          c.classList.add('d-t-ya');
+          c.querySelectorAll('[data-r]').forEach((el) => el.classList.add('in'));
+          if (animar) { c.classList.remove('d-t-entra'); void c.offsetWidth; c.classList.add('d-t-entra'); }
+        }
+      });
+      links.forEach((a) => a.setAttribute('aria-current', a.dataset.ir === id ? 'true' : 'false'));
+    };
+    const inicial = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];
+    mostrar(inicial, false);
+    if (location.hash && inicial === location.hash.slice(1)) requestAnimationFrame(() => barra?.scrollIntoView({ block: 'start' }));
+    links.forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = a.dataset.ir!;
+      mostrar(id, true);
+      history.replaceState(history.state, '', `#${id}`);
+      // Si el comienzo de la categoría quedó arriba de la pantalla, llevarlo justo debajo de la barra
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
+      const fija = barra && getComputedStyle(barra).position === 'sticky' ? barra.offsetHeight : 0;
+      const tope = cuerpo.getBoundingClientRect().top;
+      if (tope < header + fija) scrollTo({ top: scrollY + tope - header - fija, behavior: 'instant' as ScrollBehavior });
+    }));
+    addEventListener('hashchange', () => { const id = location.hash.slice(1); if (ids.includes(id)) mostrar(id, true); });
+  }
 </script>
 
 <style>
   .d-t-head { padding-block: var(--s-8) var(--s-6); }
   .d-t-head .d-lead { max-width: 48ch; margin: 0; }
   .d-barra { margin-bottom: 0; }
+  .d-t-barra { scroll-margin-top: var(--header-h); }
+  /* En celular la barra ocupa dos líneas: no queda fija para no robar pantalla a las tarjetas */
+  @media (max-width: 599px) { .d-t-barra { position: static; } }
+  /* Las cinco áreas entran completas: se acomodan en dos líneas si hace falta, sin desplazamiento lateral */
+  .d-t-fila { flex-wrap: wrap; overflow: visible; }
+  .d-t-fila .d-chip { min-height: 42px; padding: 0 1em; }
+  .d-t-pestanas .d-t-cat { padding-top: var(--s-6); margin-top: 0; border-top: 0; }
+  .d-t-cat[hidden] { display: none; }
+  .d-t-ya [data-r], .d-t-ya [data-r] :global(img), .d-t-ya :global(.rotulo-ilus) { transition: none !important; }
+  @keyframes d-t-entra { from { opacity: 0; transform: translateY(8px); } }
+  .d-t-entra { animation: d-t-entra .24s var(--ease) both; }
   .d-t-cuerpo { padding-bottom: var(--d-sec); }
   .d-t-cat { display: grid; gap: var(--s-6); padding-top: var(--s-8); scroll-margin-top: calc(var(--header-h) + 72px); }
   .d-t-cat + .d-t-cat { margin-top: var(--s-6); border-top: 1px solid var(--line); }
@@ -152,6 +179,7 @@ const ancha = (id: string) => id === 'cejas';
 
   @media (min-width: 760px) {
     .d-t-cat { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, -1rem + 5vw, 4.5rem); padding-top: var(--s-9); }
+    .d-t-pestanas .d-t-cat { padding-top: var(--s-7); }
     .d-t-lado { position: sticky; top: calc(var(--header-h) + 88px); align-self: start; }
     .d-t-foto { aspect-ratio: 4 / 4.4; }
     .d-t-foto--ancha { aspect-ratio: 819 / 337; }

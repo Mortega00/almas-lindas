@@ -3,7 +3,7 @@
  * Opción D · Ficha de capacitación. Toda la información del programa original, con el criterio de C
  * para «Qué vas a aprender» y el temario: aprendizajes en una lista clara y el programa en módulos desplegables.
  * Orden: datos → qué vas a aprender → para quién y requisitos → cursada y materiales → programa →
- * certificación → próximos inicios → consulta → relacionados. Si falta un dato, no se muestra.
+ * certificación → (próximos inicios, sólo si se publican) → consulta → relacionados. Si falta un dato, no se muestra.
  */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
@@ -20,7 +20,7 @@ const { c } = Astro.props;
 const r = rutasOp('D');
 const nombre = c.nombreCorto ?? c.nombre;
 const fechas = inicios(c.slug);
-const consulta = c.programaCompleto ? waLink(mensajes.capacitacion(nombre, c.tipo)) : waLink(mensajes.novedades(c.nombre));
+const consulta = c.programaCompleto ? waLink(mensajes.capacitacion(c)) : waLink(mensajes.novedades(c.nombre));
 const datos = [
   { k: 'Duración', v: c.duracion, i: 'clock' },
   { k: 'Frecuencia', v: c.frecuencia, i: 'book' },
@@ -39,7 +39,7 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
   <header class="d-fi-hero">
     <div class="wrap d-fi-hero-in">
       <div class="d-fi-txt">
-        <nav class="d-migas" aria-label="Ubicación"><a href={r.formacion}>Cursos y talleres</a><span aria-hidden="true">/</span><span>{areas[c.area]}</span></nav>
+        <nav class="d-migas" aria-label="Ubicación"><a href={`${r.formacion}?tipo=${c.tipo}`} data-volver={c.tipo}>{c.tipo === 'curso' ? 'Cursos' : 'Talleres'}</a><span aria-hidden="true">/</span><a href={`${r.formacion}?tipo=${c.tipo}&area=${c.area}`}>{areas[c.area]}</a></nav>
         <p class="d-fi-badges"><span class={`d-fi-tipo d-fi-tipo--${c.tipo}`}>{tipoTxt}</span><span>{c.nivel}</span></p>
         <h1 class="d-h1 d-fi-h1">{c.nombre}</h1>
         <p class="d-lead">{c.resumen}</p>
@@ -126,7 +126,7 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
         </div>
         <div class="d-fi-mods" data-mods>
           {c.programa.map((m, i) => (
-            <details class="d-fi-mod" open={i === 0}>
+            <details class="d-fi-mod">
               <summary>
                 <span class="d-num">{String(i + 1).padStart(2, '0')}</span>
                 <span class="d-fi-mod-t">{m.titulo}<small>{m.items.length} {m.items.length === 1 ? 'tema' : 'temas'}</small></span>
@@ -160,7 +160,8 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
         </section>
       )}
 
-      <section class="wrap d-fi-sec" id="inicios" aria-labelledby="d-fi-ini">
+      {fechas.length > 0 && (
+<section class="wrap d-fi-sec" id="inicios" aria-labelledby="d-fi-ini">
         <div class="d-fi-ini" data-r="up">
           <h2 class="d-h3" id="d-fi-ini">Próximos inicios</h2>
           {fechas.length ? (
@@ -174,18 +175,19 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
               ))}
             </ul>
           ) : (
-            <p>Todavía no hay una fecha publicada.</p>
+            <p>Consultá días y horarios por WhatsApp.</p>
           )}
           <p class="d-fi-nota">Fechas según la última publicación de Almas Lindas. Confirmá días, horario y lugar disponible por WhatsApp.</p>
         </div>
       </section>
+)}
     </>
   )}
 
   <section class="d-fi-cierre d-oscuro" aria-labelledby="d-fi-cierre-t">
     <div class="wrap d-fi-cierre-in" data-r="up">
       <h2 class="d-h2" id="d-fi-cierre-t">¿Te sumás a <em>{nombre}</em>?</h2>
-      <p>Te respondemos por WhatsApp con la información completa y las próximas fechas.</p>
+      <p>Consultanos por WhatsApp: te pasamos días, horarios y toda la información.</p>
       <a class="btn" href={consulta} target="_blank" rel="noopener"><Icon name="wa" /><span>Consultar por WhatsApp</span></a>
     </div>
   </section>
@@ -203,6 +205,12 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
 </article>
 
 <script>
+  // Volver al catálogo con el filtro que se estaba usando (si era del mismo tipo de formación).
+  const volver = document.querySelector<HTMLAnchorElement>('[data-volver]');
+  try {
+    const q = sessionStorage.getItem('d-formacion');
+    if (volver && q && new URLSearchParams(q).get('tipo') === volver.dataset.volver) volver.search = q;
+  } catch {}
   // «Abrir todos / Cerrar todos» del programa. Sin JS, cada módulo se abre por separado.
   const btn = document.querySelector<HTMLButtonElement>('[data-todo]');
   const mods = [...document.querySelectorAll<HTMLDetailsElement>('[data-mods] details')];

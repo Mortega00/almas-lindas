@@ -20,7 +20,7 @@ const grupos = [
   <h1 class="af-h1">Cursos y <em>talleres</em></h1>
   <p class="af-intro">Todos presenciales, en grupos reducidos y con práctica en el salón. Elegí por especialidad o escribinos y te orientamos.</p>
   <nav class="af-saltos" aria-label="En esta página">
-    <a href="#cursos">Cursos</a><a href="#talleres">Talleres</a><a href="#fechas">Próximas fechas</a>
+    <a href="#cursos">Cursos</a><a href="#talleres">Talleres</a>{fechas.length > 0 && <a href="#fechas">Próximas fechas</a>}
   </nav>
 </section>
 
@@ -46,6 +46,7 @@ const grupos = [
   </section>
 ))}
 
+{fechas.length > 0 && (
 <section class="af-fechas" id="fechas">
   <div class="wrap af-fechas-in">
     <div data-r="up">
@@ -64,6 +65,7 @@ const grupos = [
     </div>
   </div>
 </section>
+)}
 
 <section class="wrap af-orienta" data-r="up">
   <h2 class="af-h2">¿No sabés por dónde <em>empezar</em>?</h2>

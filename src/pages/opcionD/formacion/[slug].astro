@@ -4,12 +4,15 @@ import Sistema from '../../../components/d/Sistema.astro';
 import Ficha from '../../../components/d/Ficha.astro';
 import { capacitaciones, type Capacitacion } from '../../../data/formacion';
 import { mensajes } from '../../../lib/whatsapp';
+import { curso, migas } from '../../../lib/schema';
+import { rutasOp } from '../../../lib/rutas';
+const r = rutasOp('D');
 export function getStaticPaths() {
   return capacitaciones.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props as { c: Capacitacion };
 ---
-<Base op="D" title={c.nombre} description={c.resumen} waMensaje={c.programaCompleto ? mensajes.capacitacion(c.nombreCorto ?? c.nombre, c.tipo) : mensajes.novedades(c.nombre)}>
+<Base op="D" title={c.nombre} tituloSeo={`${c.seo.titulo} · Almas Lindas`} description={c.seo.descripcion} jsonLd={[curso(c, r.ficha(c.slug)), migas([{ nombre: 'Inicio', ruta: r.inicio }, { nombre: 'Cursos y talleres', ruta: r.formacion }, { nombre: c.nombre, ruta: r.ficha(c.slug) }])]} waMensaje={c.programaCompleto ? mensajes.capacitacion(c) : mensajes.novedades(c.nombre)}>
   <Sistema />
   <Ficha c={c} />
 </Base>

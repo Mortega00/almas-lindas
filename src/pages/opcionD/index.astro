@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Sistema from '../../components/d/Sistema.astro';
 import Home from '../../components/d/Home.astro';
+import { negocioLocal } from '../../lib/schema';
 ---
-<Base op="D" title="Estética y formación profesional" intro>
+<Base op="D" title="Estética y formación profesional" tituloSeo="Almas Lindas · Estética y formación profesional en Lomas de Zamora" description="Centro de estética y formación profesional en Lomas de Zamora: tratamientos de estética y cursos y talleres presenciales con práctica en el salón." jsonLd={negocioLocal()} intro>
   <Sistema />
   <Home />
 </Base>

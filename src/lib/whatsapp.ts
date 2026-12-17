@@ -3,14 +3,21 @@ import { negocio } from '../data/negocio';
 export const waLink = (mensaje: string) =>
   `https://wa.me/${negocio.whatsapp.numeroInternacional}?text=${encodeURIComponent(mensaje)}`;
 
+/** «el curso de Colorimetría Inicial» / «el taller de Cejas». */
+const queCapacitacion = (c: { nombre: string; tipo: 'curso' | 'taller' }) =>
+  c.tipo === 'taller'
+    ? `el ${/^taller/i.test(c.nombre) ? c.nombre.replace(/^Taller/, 'taller') : `taller de ${c.nombre}`}`
+    : `el curso de ${c.nombre}`;
+
+/** Mensajes predefinidos, en voz institucional (no personal). */
 export const mensajes = {
-  general: () => 'Hola, Gaby! Estuve viendo la página de Almas Lindas y quería hacerte una consulta.',
-  capacitacion: (nombre: string, tipo: 'curso' | 'taller') =>
-    `Hola, Gaby! Estuve viendo la página de Almas Lindas y me interesa ${tipo === 'taller' ? 'el ' : 'el curso de '}${nombre}. ¿Me pasás la información y las próximas fechas?`,
+  general: () => 'Hola! Estuve viendo la página de Almas Lindas y me gustaría hacer una consulta.',
+  capacitacion: (c: { nombre: string; tipo: 'curso' | 'taller' }) =>
+    `Hola! Estuve viendo la página de Almas Lindas y me gustaría consultar por ${queCapacitacion(c)}.`,
   servicio: (nombre: string) =>
     `Hola! Estuve viendo la página de Almas Lindas y me gustaría consultar por ${nombre}.`,
   orientacion: () =>
-    'Hola, Gaby! Estuve viendo la página de Almas Lindas y quiero empezar a formarme, pero no sé qué me conviene. ¿Me orientás?',
+    'Hola! Estuve viendo la página de Almas Lindas y me gustaría empezar a formarme. ¿Me recomiendan por dónde empezar?',
   novedades: (nombre: string) =>
-    `Hola, Gaby! Vi en la página de Almas Lindas que ${nombre} está en preparación. ¿Me avisás cuando esté disponible?`,
+    `Hola! Vi en la página de Almas Lindas que ${nombre} está en preparación. ¿Me avisan cuando esté disponible?`,
 };

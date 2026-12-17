@@ -29,6 +29,13 @@ GitHub Actions (`.github/workflows/deploy.yml`) compila y publica en GitHub Page
 
 `astro.config.mjs` usa `base: '/almas-lindas'`. Para el hosting final en Cloudflare Pages con dominio propio, cambiar `site` y quitar `base`. Todas las rutas internas pasan por `u()` en `src/lib/rutas.ts`.
 
+## Datos y publicación (propuesta D)
+
+- Dirección, teléfono, Instagram y Maps: sólo en `src/data/negocio.ts`.
+- Mensajes de WhatsApp: `src/lib/whatsapp.ts` (voz institucional).
+- Convocatorias: `src/data/convocatorias.ts`. Hoy `publicarFechas = false`: no se muestran fechas en ninguna propuesta.
+- SEO: `src/data/sitio.ts` (indexación, URL base), `src/lib/schema.ts` (datos estructurados), `/sitemap.xml`, `/robots.txt` y `404.html`. Auditoría y checklist en `docs/`.
+
 ## Reglas del contenido
 
 - Sin precios, aranceles, cuotas ni valores de inscripción en ningún archivo.

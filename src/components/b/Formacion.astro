@@ -51,6 +51,7 @@ const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
   <p class="bf-vacio" data-vacio hidden>No hay programas con esa combinación. <button type="button" data-reset>Ver todo</button></p>
 </section>
 
+{fechas.length > 0 && (
 <section class="bf-fechas" id="fechas">
   <div class="wrap">
     <div class="bf-f-head" data-r="up">
@@ -69,6 +70,7 @@ const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
     </ul>
   </div>
 </section>
+)}
 
 <section class="wrap bf-orienta" data-r="up">
   <div>

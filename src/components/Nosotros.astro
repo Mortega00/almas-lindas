@@ -61,7 +61,7 @@ const trabajos: { id: FotoId; t: string; grupo: 'Resultado' | 'Práctica' }[] = 
   <section class="wrap nos-salon">
     <div class="nos-salon-txt" data-r="up">
       <h2 class="nos-h2">El <em>salón</em></h2>
-      <p>Un mismo espacio para los tratamientos y las clases: puestos de trabajo, espejos y luz natural, {negocio.direccion.referencia}.</p>
+      <p>Un mismo espacio para los tratamientos y las clases: puestos de trabajo, espejos y luz natural.</p>
     </div>
     <figure class="media nos-s1" data-r="clip"><Foto id="instalaciones-salon-ventanal" sizes="(min-width: 960px) 60vw, 100vw" /></figure>
     <figure class="media nos-s2" data-r="clip"><Foto id="instalaciones-salon-vista-general" sizes="(min-width: 960px) 40vw, 100vw" /></figure>
@@ -99,7 +99,7 @@ const trabajos: { id: FotoId; t: string; grupo: 'Resultado' | 'Práctica' }[] = 
   <section class="nos-cta" id="visita">
     <div class="wrap nos-cta-in" data-r="up">
       <h2 class="nos-h2">Te esperamos en <em>{negocio.direccion.calle}</em></h2>
-      <p>{negocio.direccion.entreCalles}, {negocio.direccion.localidad} · {negocio.direccion.referencia}.</p>
+      <p>{negocio.direccion.entreCalles}, {negocio.direccion.localidad}, {negocio.direccion.provincia}.</p>
       <div class="btn-row">
         <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Consultar por WhatsApp</span></a>
         <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span>Cómo llegar</span></a>

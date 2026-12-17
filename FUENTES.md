@@ -39,7 +39,7 @@ Descargadas de Unsplash. Se rigen por la [Licencia Unsplash](https://unsplash.co
 | labios | Tony Litvyak | https://unsplash.com/photos/V1HlnmgS1fM |
 | corporal | Mat Kilkeary | https://unsplash.com/photos/yBLLzNcA6GU |
 
-En la propuesta integral (D), `facial-gabinete` es la foto principal del inicio y `facial-brocha` acompaña el acceso a tratamientos; ambas llevan el rótulo "Imagen ilustrativa". Las fotos de trabajos, prácticas y del salón de D son todas reales de Almas Lindas.
+En la propuesta integral (D), `facial-gabinete` es la foto principal del inicio y `facial-brocha` acompaña el acceso a tratamientos; ambas llevan el rótulo "Imagen ilustrativa". Las fotos de trabajos, prácticas y del salón de D son todas reales de Almas Lindas. En Nosotros, mientras falte el retrato de Gaby, el encabezado usa dos fotos reales del salón (`practica-grupal-colorimetria-salon` e `instalaciones-salon-ventanal`), sin atribuírselas a ella. La imagen para compartir (`public/og/almas-lindas.jpg`) se arma con `practica-grupal-colorimetria-salon` y la firma (script `qa/propuestas/og.cjs`); su publicación queda sujeta a la misma autorización que las demás fotos con personas.
 
 Pinterest se usó solo como inspiración: no hay ninguna imagen de Pinterest ni de cuentas de terceros en el sitio.
 

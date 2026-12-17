@@ -1,4 +1,5 @@
 ---
+import { publicarFechas } from '../../data/convocatorias';
 /** Propuesta C — Cálida y experiencial. Vínculo humano primero: tonos melocotón, formas suaves, comunidad y Gaby. */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
@@ -53,7 +54,7 @@ const comunidad: { id: FotoId; t: string }[] = [
       <span class="c-cam-links">
         <a href={`${r.formacion}#cursos`}>Cursos <Icon name="arrow" /></a>
         <a href={`${r.formacion}#talleres`}>Talleres <Icon name="arrow" /></a>
-        <a class="c-sec" href={`${r.formacion}#fechas`}>Próximas fechas</a>
+        {publicarFechas && <a class="c-sec" href={`${r.formacion}#fechas`}>Próximas fechas</a>}
       </span>
     </span>
   </div>
@@ -105,7 +106,7 @@ const comunidad: { id: FotoId; t: string }[] = [
     <div>
       <p class="c-cam-k">Te esperamos</p>
       <p class="c-dir">{negocio.direccion.calle}, {negocio.direccion.localidad}</p>
-      <p class="c-ref">A dos cuadras de la estación · {negocio.direccion.entreCalles}</p>
+      <p class="c-ref">{negocio.direccion.entreCalles}</p>
     </div>
     <div class="btn-row">
       <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span>Cómo llegar</span></a>

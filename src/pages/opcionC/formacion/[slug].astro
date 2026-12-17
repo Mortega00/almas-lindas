@@ -8,6 +8,6 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props as { c: Capacitacion };
 ---
-<Base op="C" title={c.nombre} description={c.resumen} waMensaje={mensajes.capacitacion(c.nombreCorto ?? c.nombre, c.tipo)}>
+<Base op="C" title={c.nombre} description={c.resumen} waMensaje={mensajes.capacitacion(c)}>
   <Ficha op="C" c={c} />
 </Base>

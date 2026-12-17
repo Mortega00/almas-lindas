@@ -1,8 +1,8 @@
 ---
 /**
- * Opción D · Cursos y talleres. Base de B: filtros por tipo y especialidad, tarjetas con foto.
- * Cursos y talleres van en grupos separados; cada tarjeta muestra sólo nivel, duración y modalidad.
- * El programa completo vive en la ficha.
+ * Opción D · Cursos y talleres. Filtro en dos niveles: primero Cursos o Talleres, después sólo las
+ * especialidades que existen para ese tipo (se generan desde los datos). Sin JS se ven los dos grupos completos.
+ * Cada tarjeta muestra sólo nivel, duración y modalidad; el programa completo vive en la ficha.
  */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
@@ -15,7 +15,10 @@ const grupos: { tipo: 'curso' | 'taller'; titulo: string; bajada: string; items:
   { tipo: 'curso', titulo: 'Cursos', bajada: 'Para aprender un oficio, de uno a nueve meses.', items: capacitaciones.filter((c) => c.tipo === 'curso') },
   { tipo: 'taller', titulo: 'Talleres', bajada: 'Para sumar una técnica puntual, en pocos encuentros.', items: capacitaciones.filter((c) => c.tipo === 'taller') },
 ];
-const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
+/** Especialidades disponibles por tipo, en el orden de `areas`. */
+const areasDe = (tipo: 'curso' | 'taller') =>
+  (Object.keys(areas) as (keyof typeof areas)[]).filter((a) => capacitaciones.some((c) => c.tipo === tipo && c.area === a)).map((v) => ({ v, t: areas[v] }));
+const niveles = grupos.map((g) => ({ tipo: g.tipo, titulo: g.titulo, n: g.items.length, areas: areasDe(g.tipo) }));
 ---
 <section class="wrap d-f-head">
   <p class="d-eyebrow">Formación</p>
@@ -24,15 +27,18 @@ const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
 </section>
 
 <div class="wrap">
-  <div class="d-barra d-f-filtros" data-filtros hidden>
-    <div class="d-fila" role="group" aria-label="Tipo de formación">
-      <button type="button" class="d-chip" data-tipo="todo" aria-pressed="true">Todo</button>
-      <button type="button" class="d-chip" data-tipo="curso" aria-pressed="false">Cursos</button>
-      <button type="button" class="d-chip" data-tipo="taller" aria-pressed="false">Talleres</button>
-      <span class="d-f-sep" aria-hidden="true"></span>
-      <button type="button" class="d-chip d-chip--area" data-area="todas" aria-pressed="true">Todas las áreas</button>
-      {filtrosArea.map((f) => (<button type="button" class="d-chip d-chip--area" data-area={f.v} aria-pressed="false">{f.t}</button>))}
+  <div class="d-f-filtros" data-filtros hidden>
+    <div class="d-f-tipos" role="group" aria-label="Tipo de formación">
+      {niveles.map((n) => (
+        <button type="button" class="d-f-tipo-btn" data-tipo={n.tipo} aria-pressed="false">{n.titulo}<small>{n.n}</small></button>
+      ))}
     </div>
+    {niveles.map((n) => (
+      <div class="d-f-areas" role="group" aria-label={`Especialidad de los ${n.titulo.toLowerCase()}`} data-areas-de={n.tipo} hidden>
+        <button type="button" class="d-chip" data-area="todas" aria-pressed="true">Todos</button>
+        {n.areas.map((f) => (<button type="button" class="d-chip" data-area={f.v} aria-pressed="false">{f.t}</button>))}
+      </div>
+    ))}
   </div>
   <p class="d-f-cuenta" aria-live="polite" data-cuenta></p>
 </div>
@@ -45,8 +51,8 @@ const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
         <p>{g.bajada}</p>
       </div>
       <ul class="d-f-grid">
-        {g.items.map((c, i) => (
-          <li data-tipo={c.tipo} data-area={c.area} data-r="scale" style={`--i:${i % 3}`}>
+        {g.items.map((c) => (
+          <li data-tipo={c.tipo} data-area={c.area}>
             <a class="d-f-card" href={r.ficha(c.slug)}>
               <span class="d-f-img"><Foto id={fotoDe(c.slug)} sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" widths={[400, 700, 900]} /></span>
               <span class="d-f-txt">
@@ -75,80 +81,115 @@ const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
       </ul>
     </section>
   ))}
-  <p class="d-f-vacio" data-vacio hidden>No hay programas con esa combinación. <button type="button" data-reset>Ver todo</button></p>
 </div>
 
 <section class="wrap d-f-orienta" aria-labelledby="d-f-or">
   <div class="d-f-orienta-in" data-r="up">
     <div>
       <h2 class="d-h2" id="d-f-or">¿No sabés cuál <em>elegir</em>?</h2>
-      <p>Contanos qué te gustaría hacer y Gaby te recomienda por dónde empezar.</p>
+      <p>Contanos qué te gustaría hacer y te recomendamos la mejor opción para empezar.</p>
     </div>
     <a class="btn" href={waLink(mensajes.orientacion())} target="_blank" rel="noopener"><Icon name="wa" /><span>Pedir orientación</span></a>
   </div>
 </section>
 
 <script>
-  // Filtros por tipo y especialidad. Se comparten por URL (?tipo=curso&area=color). Sin JS se ve todo.
+  // Filtro en dos niveles. Estado en la URL (?tipo=taller&area=estetica) para enlaces directos y para volver
+  // desde una ficha con el mismo filtro. Respuesta inmediata: sin transiciones que superpongan tarjetas.
   const caja = document.querySelector<HTMLElement>('[data-filtros]');
   const grupos = [...document.querySelectorAll<HTMLElement>('[data-grupo]')];
   const items = [...document.querySelectorAll<HTMLElement>('.d-f-grid > li')];
   const cuenta = document.querySelector<HTMLElement>('[data-cuenta]');
-  const vacio = document.querySelector<HTMLElement>('[data-vacio]');
   if (caja) {
     caja.hidden = false;
-    const q = new URLSearchParams(location.search);
-    let tipo = q.get('tipo') ?? 'todo';
-    let area = q.get('area') ?? 'todas';
-    if (location.hash === '#cursos') tipo = 'curso';
-    if (location.hash === '#talleres') tipo = 'taller';
-    const pintar = (animar: boolean) => {
-      const aplicar = () => {
-        let n = 0;
-        items.forEach((li) => {
-          const ok = (tipo === 'todo' || li.dataset.tipo === tipo) && (area === 'todas' || li.dataset.area === area);
-          li.hidden = !ok;
-          if (ok) { n++; li.classList.add('in'); }
-        });
-        grupos.forEach((g) => (g.hidden = !g.querySelector('li:not([hidden])')));
-        caja.querySelectorAll<HTMLButtonElement>('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo)));
-        caja.querySelectorAll<HTMLButtonElement>('[data-area]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
-        if (cuenta) cuenta.textContent = n === 1 ? '1 programa' : `${n} programas`;
-        if (vacio) vacio.hidden = n > 0;
-      };
-      const vt = (document as Document & { startViewTransition?: (cb: () => void) => void }).startViewTransition;
-      if (animar && vt && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, aplicar);
-      else aplicar();
+    document.querySelector('.d-f-cuerpo')?.classList.add('d-f-con-filtros');
+    const tipos = ['curso', 'taller'];
+    const areasDe = (t: string) => [...caja.querySelectorAll<HTMLButtonElement>(`[data-areas-de="${t}"] [data-area]`)].map((b) => b.dataset.area!);
+    const nombreArea = (t: string, a: string) => caja.querySelector<HTMLElement>(`[data-areas-de="${t}"] [data-area="${a}"]`)?.textContent ?? '';
+    const desdeUrl = () => {
+      const q = new URLSearchParams(location.search);
+      let t = q.get('tipo') ?? '';
+      let a = q.get('area') ?? 'todas';
+      if (location.hash === '#talleres') t = 'taller';
+      if (location.hash === '#cursos') t = 'curso';
+      // Sin tipo: el primero que tenga esa especialidad (por defecto, cursos)
+      if (!tipos.includes(t)) t = tipos.find((x) => areasDe(x).includes(a)) ?? 'curso';
+      if (!areasDe(t).includes(a)) a = 'todas';
+      return { t, a };
+    };
+    let { t: tipo, a: area } = desdeUrl();
+    const animar = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pintar = (cambio: boolean) => {
+      let n = 0;
+      items.forEach((li) => {
+        const ok = li.dataset.tipo === tipo && (area === 'todas' || li.dataset.area === area);
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      grupos.forEach((g) => (g.hidden = g.dataset.grupo !== tipo));
+      caja.querySelectorAll<HTMLButtonElement>('[data-tipo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo)));
+      caja.querySelectorAll<HTMLElement>('[data-areas-de]').forEach((fila) => {
+        fila.hidden = fila.dataset.areasDe !== tipo;
+        fila.querySelectorAll<HTMLButtonElement>('[data-area]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
+      });
+      const palabra = tipo === 'curso' ? (n === 1 ? 'curso' : 'cursos') : (n === 1 ? 'taller' : 'talleres');
+      const bajada = document.querySelector(`[data-grupo="${tipo}"] .d-f-grupo-head p`)?.textContent ?? '';
+      if (cuenta) cuenta.textContent = `${n} ${palabra}${area === 'todas' ? '' : ` de ${nombreArea(tipo, area)}`} · ${bajada}`;
+      if (cambio && animar) {
+        const grid = document.querySelector<HTMLElement>(`[data-grupo="${tipo}"] .d-f-grid`);
+        grid?.classList.remove('d-f-entra'); void grid?.offsetWidth; grid?.classList.add('d-f-entra');
+      }
       const url = new URL(location.href);
-      tipo === 'todo' ? url.searchParams.delete('tipo') : url.searchParams.set('tipo', tipo);
+      url.searchParams.set('tipo', tipo);
       area === 'todas' ? url.searchParams.delete('area') : url.searchParams.set('area', area);
       url.hash = '';
-      history.replaceState(null, '', url);
+      history.replaceState(history.state, '', url);
+      try { sessionStorage.setItem('d-formacion', url.search); } catch {}
     };
     caja.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
       if (!b) return;
-      if (b.dataset.tipo) tipo = b.dataset.tipo;
-      if (b.dataset.area) area = b.dataset.area;
+      if (b.dataset.tipo) {
+        if (b.dataset.tipo === tipo && area === 'todas') return;
+        tipo = b.dataset.tipo; area = 'todas';
+      } else if (b.dataset.area) {
+        if (b.dataset.area === area) return;
+        area = b.dataset.area;
+      }
       pintar(true);
     });
-    document.querySelector('[data-reset]')?.addEventListener('click', () => { tipo = 'todo'; area = 'todas'; pintar(true); });
-    items.forEach((li, i) => (li.style.viewTransitionName = `d-f-${i}`));
+    // Volver con Atrás a una página guardada en caché: releer la URL
+    addEventListener('pageshow', (e) => { if (e.persisted) { ({ t: tipo, a: area } = desdeUrl()); pintar(false); } });
     pintar(false);
   }
 </script>
 
 <style>
-  .d-f-head { padding-block: var(--s-8) var(--s-6); }
+  .d-f-head { padding-block: clamp(2rem, 1rem + 4vw, 4rem) var(--s-5); }
   .d-f-head .d-lead { max-width: 52ch; margin: 0; }
-  .d-f-filtros[hidden] { display: none; }
-  .d-f-sep { flex: none; width: 1px; margin-inline: var(--s-2); background: var(--line-strong); }
-  .d-chip--area[aria-pressed='true'] { background: var(--magenta); }
-  .d-f-cuenta { margin: var(--s-4) 0 0; font-size: var(--t-xs); color: var(--muted); min-height: 1.5em; }
+  .d-f-filtros { display: grid; gap: var(--s-3); }
+  .d-f-filtros[hidden], .d-f-areas[hidden] { display: none; }
+  /* Nivel 1: Cursos | Talleres, siempre uno al lado del otro */
+  .d-f-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: var(--d-porcelana); box-shadow: inset 0 0 0 1px var(--line); max-width: 420px; }
+  .d-f-tipo-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 46px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: var(--t-base); font-weight: 600; color: var(--ink); cursor: pointer; transition: background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease); }
+  .d-f-tipo-btn small { font-size: var(--t-xs); font-weight: 600; opacity: .55; }
+  .d-f-tipo-btn:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .d-f-tipo-btn[aria-pressed='true'] { background: var(--ink); color: #fffdfd; box-shadow: 0 6px 16px -10px rgba(41, 30, 38, .6); }
+  .d-f-tipo-btn:active { transform: scale(.98); }
+  /* Nivel 2: especialidades del tipo elegido; se acomodan en varias líneas, sin desplazamiento lateral */
+  .d-f-areas { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .d-f-areas .d-chip { min-height: 40px; padding: 0 1em; }
+  .d-f-areas .d-chip[aria-pressed='true'] { background: var(--magenta); }
+  .d-f-cuenta { margin: var(--s-3) 0 0; font-size: var(--t-sm); color: var(--muted); min-height: 1.5em; }
   .d-f-cuerpo { padding-bottom: var(--s-8); }
-  .d-f-grupo { padding-top: var(--s-7); }
+  .d-f-grupo { padding-top: var(--s-5); }
+  /* Con filtros, el tipo ya está elegido arriba: el título del grupo sobra (queda para lectores de pantalla) */
+  .d-f-con-filtros .d-f-grupo { padding-top: var(--s-4); }
+  .d-f-con-filtros .d-f-grupo-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; border: 0; }
+  @keyframes d-f-entra { from { opacity: 0; transform: translateY(6px); } }
+  .d-f-entra > li:not([hidden]) { animation: d-f-entra .22s var(--ease) both; }
   .d-f-grupo[hidden] { display: none; }
-  .d-f-grupo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); margin-bottom: var(--s-6); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line-strong); }
+  .d-f-grupo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-5); margin-bottom: var(--s-5); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line-strong); }
   .d-f-grupo-head .d-h2 { margin: 0; }
   .d-f-grupo-head p { margin: 0; color: var(--muted); }
   .d-f-grid { list-style: none; display: grid; gap: var(--s-5); }
@@ -177,8 +218,7 @@ const filtrosArea = Object.entries(areas).map(([v, t]) => ({ v, t }));
     .d-f-card:hover .d-f-ver :global(svg) { transform: translateX(4px); }
   }
   .d-f-card:active { transform: scale(.99); }
-  .d-f-vacio { margin-top: var(--s-6); }
-  .d-f-vacio button { font: inherit; font-weight: 600; color: var(--magenta); background: none; border: 0; text-decoration: underline; cursor: pointer; min-height: 44px; }
+  @media (max-width: 639px) { .d-f-img { aspect-ratio: 16 / 9; } .d-f-txt { padding: var(--s-4); } .d-f-grid { gap: var(--s-4); } }
   @media (min-width: 640px) { .d-f-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .d-f-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s-6); } }
 

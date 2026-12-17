@@ -1,7 +1,7 @@
 ---
 /**
  * Opción D · Inicio. Base editorial de A con una sola fotografía protagonista (la del hero de B),
- * dos caminos claros, una selección breve de trabajos reales, Gaby y la visita.
+ * dos caminos claros, una selección breve de trabajos reales, el centro y la visita.
  */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
@@ -117,16 +117,16 @@ const cita = resenasPublicas[0];
       <figcaption class="d-pie">Práctica guiada de color en el salón</figcaption>
     </figure>
     <div class="d-gaby-txt" data-r="up">
-      <p class="d-eyebrow">Quién está detrás</p>
-      <h2 class="d-h2" id="d-gaby-t">Almas Lindas es el espacio de <em>Gaby Coronel</em></h2>
-      <p class="d-lead">Gaby es directora y docente de Almas Lindas. Conocé cómo trabaja, el salón y la comunidad que se formó en sus clases.</p>
+      <p class="d-eyebrow">El centro</p>
+      <h2 class="d-h2" id="d-gaby-t">Estética y formación en un <em>mismo espacio</em></h2>
+      <p class="d-lead">En Almas Lindas los tratamientos y las clases comparten el salón, las herramientas y la forma de trabajar. El centro está dirigido por {negocio.gaby.nombre}, directora y docente.</p>
       {cita && (
         <blockquote class="d-cita">
           <p>«{cita.texto}»</p>
           <footer>{cita.autor} · <a href={resenasFuente} target="_blank" rel="noopener">opinión publicada en Google</a></footer>
         </blockquote>
       )}
-      <a class="btn btn--linea" href={r.gaby}>Conocer a Gaby</a>
+      <a class="btn btn--linea" href={r.gaby}>Conocer el centro</a>
     </div>
   </div>
 </section>
@@ -136,7 +136,7 @@ const cita = resenasPublicas[0];
     <div>
       <p class="d-eyebrow">Visitanos</p>
       <h2 class="d-h2" id="d-visita-t">{negocio.direccion.calle}</h2>
-      <p class="d-visita-dir">{negocio.direccion.entreCalles}, {negocio.direccion.localidad}.<br />A dos cuadras de la estación.</p>
+      <p class="d-visita-dir">{negocio.direccion.entreCalles}.<br />{negocio.direccion.localidad}, {negocio.direccion.provincia}.</p>
     </div>
     <ul class="d-contacto">
       <li><a href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span><strong>WhatsApp</strong>{negocio.whatsapp.visible}</span><Icon name="arrow" class="d-c-fl" /></a></li>

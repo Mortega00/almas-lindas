@@ -1,4 +1,5 @@
 ---
+import { publicarFechas } from '../../data/convocatorias';
 /** Propuesta A — Editorial y premium. Fotografía protagonista, serifa amplia, cortes rectos y ritmo de revista. */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
@@ -54,7 +55,7 @@ const r = rutasOp('A');
           <li><a href={`${r.formacion}#cursos`}><span>Cursos</span><small>Formaciones de uno a nueve meses</small><Icon name="arrow" /></a></li>
           <li><a href={`${r.formacion}#talleres`}><span>Talleres</span><small>Una técnica puntual, en pocas clases</small><Icon name="arrow" /></a></li>
         </ul>
-        <a class="a-fechas" href={`${r.formacion}#fechas`}>Ver próximas fechas</a>
+        {publicarFechas && <a class="a-fechas" href={`${r.formacion}#fechas`}>Ver próximas fechas</a>}
       </div>
       <figure class="a-rama-img media" data-r="clip">
         <Foto id="colorimetria-aplicacion-alumna" sizes="(min-width: 960px) 40vw, 100vw" />
@@ -102,7 +103,7 @@ const r = rutasOp('A');
     <div>
       <p class="kicker">Visitanos</p>
       <p class="a-dir">{negocio.direccion.calle}, {negocio.direccion.localidad}</p>
-      <p class="a-ref">A dos cuadras de la estación · {negocio.direccion.entreCalles}</p>
+      <p class="a-ref">{negocio.direccion.entreCalles}</p>
     </div>
     <div class="btn-row">
       <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span>Cómo llegar</span></a>

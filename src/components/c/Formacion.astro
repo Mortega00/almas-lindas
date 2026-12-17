@@ -17,7 +17,7 @@ const cursosPorArea = ordenAreas.map((a) => ({ a, titulo: areas[a], items: curso
   <h1 class="cf-h1">Aprendé un oficio, <em>a tu ritmo</em></h1>
   <p class="cf-intro">Cursos completos y talleres puntuales, presenciales y con práctica en el salón. Si no sabés por dónde empezar, escribinos y te orientamos.</p>
   <nav class="cf-saltos" aria-label="En esta página">
-    <a href="#cursos">Cursos</a><a href="#talleres">Talleres</a><a href="#fechas">Próximas fechas</a>
+    <a href="#cursos">Cursos</a><a href="#talleres">Talleres</a>{fechas.length > 0 && <a href="#fechas">Próximas fechas</a>}
   </nav>
 </section>
 
@@ -70,6 +70,7 @@ const cursosPorArea = ordenAreas.map((a) => ({ a, titulo: areas[a], items: curso
   </div>
 </section>
 
+{fechas.length > 0 && (
 <section class="wrap cf-fechas" id="fechas" aria-labelledby="cf-fechas-t">
   <div class="cf-fechas-card">
     <header>
@@ -88,6 +89,7 @@ const cursosPorArea = ordenAreas.map((a) => ({ a, titulo: areas[a], items: curso
     </ul>
   </div>
 </section>
+)}
 
 <section class="wrap cf-orienta">
   <div class="cf-orienta-in" data-r="soft">

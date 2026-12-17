@@ -355,6 +355,8 @@ strong {
 .wa-float:hover { transform: translateY(-2px); }
 @media (min-width: 960px) { .wa-float { display: none; } }
 html.menu-open .wa-float, html.menu-open .volver { display: none; }
+.op-d .wa-float { transition: transform .2s var(--ease), opacity .2s var(--ease), visibility .2s; }
+.op-d .wa-float.wa-oculto { opacity: 0; visibility: hidden; transform: translateY(8px); }
 .site-footer { padding-bottom: 96px; }
 @media (min-width: 960px) { .site-footer { padding-bottom: var(--s-7); } }
 ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }

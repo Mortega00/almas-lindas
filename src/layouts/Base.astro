@@ -9,6 +9,7 @@ import Intro from '../components/Intro.astro';
 import Icon from '../components/Icon.astro';
 import { waLink, mensajes } from '../lib/whatsapp';
 import { u, type Op } from '../lib/rutas';
+import { sitio } from '../data/sitio';
 
 interface Props {
   op: Op;
@@ -17,17 +18,43 @@ interface Props {
   /** Inicio de la propuesta: muestra la entrada animada de marca */
   intro?: boolean;
   waMensaje?: string;
+  /** Título completo para <title> (si falta: «title · Almas Lindas»). Sólo afecta a la pestaña y a buscadores. */
+  tituloSeo?: string;
+  /** Datos estructurados de la página (JSON-LD). */
+  jsonLd?: object | object[];
 }
-const { op, title, description = 'Almas Lindas — Estética y formación profesional en Lomas de Zamora.', intro = false, waMensaje = mensajes.general() } = Astro.props;
+const { op, title, description = 'Almas Lindas — Estética y formación profesional en Lomas de Zamora.', intro = false, waMensaje = mensajes.general(), tituloSeo, jsonLd } = Astro.props;
+const esD = op === 'D';
+const tituloPagina = esD ? (tituloSeo ?? `${title} · Almas Lindas`) : `${title} · Almas Lindas · Propuesta ${op}`;
+const canonica = `${sitio.urlBase}${Astro.url.pathname.replace(/^\/almas-lindas/, '')}`;
+const imagenSocial = `${sitio.urlBase}${sitio.imagenSocial}`;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
 <html lang="es-AR" class={`op-${op.toLowerCase()}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Almas Lindas · {op === 'D' ? 'Propuesta integral' : `Propuesta ${op}`}</title>
+    <title>{tituloPagina}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="robots" content={esD && sitio.indexar ? 'index, follow' : 'noindex, nofollow, noarchive'} />
+    {esD && (
+      <>
+        <link rel="canonical" href={canonica} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_AR" />
+        <meta property="og:site_name" content="Almas Lindas" />
+        <meta property="og:title" content={tituloPagina} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonica} />
+        <meta property="og:image" content={imagenSocial} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Almas Lindas — Estética y formación profesional" />
+        <meta name="twitter:card" content="summary_large_image" />
+        {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+      </>
+    )}
     <meta name="theme-color" content="#fcfaf9" />
     <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
@@ -68,7 +95,7 @@ const { op, title, description = 'Almas Lindas — Estética y formación profes
       <slot />
     </main>
     <Footer op={op} />
-    <a class="volver" href={u('/')}><Icon name="grid" /><span><b>{op === 'D' ? 'Propuesta integral' : `Propuesta ${op}`}</b><span class="lg"> · </span><span class="lg">Ver todas</span></span><span class="sr-only"> (volver al selector de propuestas)</span></a>
+    {op !== 'D' && <a class="volver" href={u('/')}><Icon name="grid" /><span><b>{op === 'D' ? 'Propuesta integral' : `Propuesta ${op}`}</b><span class="lg"> · </span><span class="lg">Ver todas</span></span><span class="sr-only"> (volver al selector de propuestas)</span></a>}
     <a class="wa-float" href={waLink(waMensaje)} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp (se abre WhatsApp)"><Icon name="wa" /></a>
     <script>
       // Revelado una sola vez por bloque (umbral ~15 %). El contenido ya está visible sin JS.
@@ -79,6 +106,10 @@ const { op, title, description = 'Almas Lindas — Estética y formación profes
         );
         document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
       }
+      // Opción D: el WhatsApp flotante se oculta cuando el footer (que ya tiene su botón) está a la vista
+      const wa = document.querySelector<HTMLElement>('.op-d .wa-float');
+      const pie = document.querySelector('.site-footer');
+      if (wa && pie) new IntersectionObserver(([e]) => wa.classList.toggle('wa-oculto', e.isIntersecting)).observe(pie);
     </script>
   </body>
 </html>
