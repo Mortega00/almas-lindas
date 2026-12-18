@@ -5,26 +5,28 @@
  * Cada comparación es de la misma persona y el mismo trabajo. Si una foto no está disponible en el build
  * (comparaciones pendientes de verificar), el ítem no aparece.
  * `inicio`: aparece en la selección breve de la página de inicio (sin repetir fotos del hero).
+ * `alto`: en la grilla completa de tres columnas ocupa dos filas. El orden de Resultados está pensado para que
+ * la grilla cierre pareja: dos comparaciones apaisadas junto a una foto vertical larga, etc.
  */
 import { hay, type FotoId } from './fotos';
 
 export type ItemTrabajo =
-  | { tipo: 'foto'; id: FotoId; t: string; position?: string; inicio?: boolean }
-  | { tipo: 'comparacion'; antes: FotoId; despues: FotoId; t: string; modo: 'deslizador' | 'par'; inicio?: boolean };
+  | { tipo: 'foto'; id: FotoId; t: string; position?: string; inicio?: boolean; alto?: boolean }
+  | { tipo: 'comparacion'; antes: FotoId; despues: FotoId; t: string; modo: 'deslizador' | 'par'; inicio?: boolean; alto?: boolean };
 
 const resultadosTodos: ItemTrabajo[] = [
-  { tipo: 'comparacion', antes: 'capilar-alisado-antes', despues: 'capilar-alisado-despues', t: 'De ondas con frizz a un lacio con brillo', modo: 'deslizador', inicio: true },
   { tipo: 'comparacion', antes: 'cejas-1-antes', despues: 'cejas-1-despues', t: 'Cejas peinadas y con más presencia', modo: 'deslizador' },
-  { tipo: 'foto', id: 'barberia-fade-terminacion', t: 'Degradado con terminación prolija', position: '50% 30%', inicio: true },
+  { tipo: 'foto', id: 'capilar-resultado-lacio-oscuro', t: 'Lacio profundo, con brillo de punta a punta', position: '50% 30%', alto: true },
   { tipo: 'comparacion', antes: 'labios-antes', despues: 'labios-despues', t: 'Labios más hidratados', modo: 'deslizador' },
-  { tipo: 'foto', id: 'capilar-resultado-lacio-oscuro', t: 'Lacio profundo, con brillo de punta a punta', position: '50% 30%' },
-  { tipo: 'foto', id: 'colorimetria-barberia-platinado', t: 'Platinado en un corte masculino', position: '50% 35%', inicio: true },
   { tipo: 'comparacion', antes: 'cejas-2-antes', despues: 'cejas-2-despues', t: 'Cejas definidas y peinadas hacia arriba', modo: 'par' },
   { tipo: 'foto', id: 'capilar-resultado-castano-brillo', t: 'Castaño largo, lacio y luminoso', position: '50% 30%' },
-  { tipo: 'foto', id: 'servicio-capilar-resultado', t: 'Largo y lacio, con reflejos cobrizos', position: '50% 35%' },
-  { tipo: 'comparacion', antes: 'cejas-3-antes', despues: 'cejas-3-despues', t: 'Cejas con forma y prolijas', modo: 'par' },
+  { tipo: 'comparacion', antes: 'cejas-3-antes', despues: 'cejas-3-despues', t: 'Cejas con forma y prolijas', modo: 'deslizador', alto: true },
   { tipo: 'foto', id: 'servicio-cejas-laminado', t: 'Laminado de cejas' },
   { tipo: 'foto', id: 'servicio-cejas-perfilado', t: 'Diseño y perfilado de cejas' },
+  { tipo: 'comparacion', antes: 'capilar-alisado-antes', despues: 'capilar-alisado-despues', t: 'De ondas con frizz a un lacio con brillo', modo: 'deslizador', inicio: true },
+  { tipo: 'foto', id: 'barberia-fade-terminacion', t: 'Degradado con terminación prolija', position: '50% 30%', inicio: true },
+  { tipo: 'foto', id: 'colorimetria-barberia-platinado', t: 'Platinado en un corte masculino', position: '50% 35%', inicio: true },
+  { tipo: 'foto', id: 'servicio-capilar-resultado', t: 'Largo y lacio, con reflejos cobrizos', position: '50% 35%' },
 ];
 
 const momentosTodos: ItemTrabajo[] = [
@@ -47,7 +49,7 @@ const porCategoria: Record<string, ItemTrabajo[]> = {
   cejas: [
     { tipo: 'comparacion', antes: 'cejas-1-antes', despues: 'cejas-1-despues', t: 'Cejas peinadas y con más presencia', modo: 'deslizador' },
     { tipo: 'comparacion', antes: 'cejas-2-antes', despues: 'cejas-2-despues', t: 'Cejas definidas y peinadas hacia arriba', modo: 'par' },
-    { tipo: 'comparacion', antes: 'cejas-3-antes', despues: 'cejas-3-despues', t: 'Cejas con forma y prolijas', modo: 'par' },
+    { tipo: 'comparacion', antes: 'cejas-3-antes', despues: 'cejas-3-despues', t: 'Cejas con forma y prolijas', modo: 'deslizador' },
   ],
   capilar: [
     { tipo: 'comparacion', antes: 'capilar-alisado-antes', despues: 'capilar-alisado-despues', t: 'De ondas con frizz a un lacio con brillo', modo: 'deslizador' },

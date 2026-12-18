@@ -37,6 +37,8 @@ const ancha = (id: string) => id === 'cejas';
 <div class="wrap d-t-cuerpo">
   {categoriasServicios.map((c, i) => (
     <section class="d-t-cat" id={c.id} aria-labelledby={`d-t-${c.id}`} data-cat>
+      {/* La foto lateral queda fija sólo mientras se recorre la lista de tratamientos: no acompaña a los resultados */}
+      <div class="d-t-grid">
       <div class="d-t-lado">
         {comparacionCategoria(c.id) ? (
           <AntesDespues antes={comparacionCategoria(c.id)!.antes} despues={comparacionCategoria(c.id)!.despues} pie={comparacionCategoria(c.id)!.t} modo="deslizador" sizes="(min-width: 960px) 32vw, 100vw" />
@@ -74,12 +76,13 @@ const ancha = (id: string) => id === 'cejas';
           </li>
         ))}
       </ul>
+      </div>
       {resultadosCategoria(c.id).length > 0 && (
         <div class="d-t-resul">
           <h3 class="d-h3">Resultados en <em>nuestro salón</em></h3>
           <ul class={`d-t-resul-grid d-t-resul-grid--${c.id}`} data-visor-grupo>
             {resultadosCategoria(c.id).map((x, j) => (
-              <li data-r="up" style={`--i:${j % 3}`}>
+              <li class:list={[{ 'd-t-resul-alto': x.tipo === 'comparacion' && x.modo === 'par' }]} data-r="up" style={`--i:${j % 3}`}>
                 {x.tipo === 'comparacion' ? (
                   <AntesDespues antes={x.antes} despues={x.despues} pie={x.t} modo={x.modo} sizes="(min-width: 960px) 30vw, 92vw" />
                 ) : (
@@ -127,19 +130,28 @@ const ancha = (id: string) => id === 'cejas';
     };
     const inicial = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];
     mostrar(inicial, false);
-    if (location.hash && inicial === location.hash.slice(1)) requestAnimationFrame(() => barra?.scrollIntoView({ block: 'start' }));
+    // La barra no queda fija (su contenedor la limita), así que se alinea su posición real justo debajo del encabezado.
+    const header = () => document.querySelector<HTMLElement>('.site-header')?.getBoundingClientRect().bottom ?? 64;
+    const alinear = (siHaceFalta: boolean) => {
+      if (!barra) return;
+      const b = barra.getBoundingClientRect();
+      if (siHaceFalta && b.top >= header() - 1) return; // la barra ya está a la vista
+      scrollTo({ top: Math.max(0, b.top + scrollY - header()), behavior: 'instant' as ScrollBehavior });
+    };
+    // Entrada directa con ancla (#cejas): después de la carga, porque el salto nativo del navegador al ancla llega antes o después según el caso.
+    if (location.hash && inicial === location.hash.slice(1)) {
+      const ir = () => { requestAnimationFrame(() => alinear(false)); setTimeout(() => alinear(false), 80); };
+      if (document.readyState === 'complete') ir(); else addEventListener('load', ir, { once: true });
+    }
     links.forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
       const id = a.dataset.ir!;
       mostrar(id, true);
       history.replaceState(history.state, '', `#${id}`);
-      // Si el comienzo de la categoría quedó arriba de la pantalla, llevarlo justo debajo de la barra
-      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
-      const fija = barra && getComputedStyle(barra).position === 'sticky' ? barra.offsetHeight : 0;
-      const tope = cuerpo.getBoundingClientRect().top;
-      if (tope < header + fija) scrollTo({ top: scrollY + tope - header - fija, behavior: 'instant' as ScrollBehavior });
+      // Si la barra quedó arriba de la pantalla, se vuelve a ella: se ven las áreas y el comienzo de la categoría
+      alinear(true);
     }));
-    addEventListener('hashchange', () => { const id = location.hash.slice(1); if (ids.includes(id)) mostrar(id, true); });
+    addEventListener('hashchange', () => { const id = location.hash.slice(1); if (ids.includes(id)) { mostrar(id, true); requestAnimationFrame(() => alinear(false)); } });
   }
 </script>
 
@@ -159,7 +171,8 @@ const ancha = (id: string) => id === 'cejas';
   @keyframes d-t-entra { from { opacity: 0; transform: translateY(8px); } }
   .d-t-entra { animation: d-t-entra .24s var(--ease) both; }
   .d-t-cuerpo { padding-bottom: var(--d-sec); }
-  .d-t-cat { display: grid; gap: var(--s-6); padding-top: var(--s-8); scroll-margin-top: calc(var(--header-h) + 72px); }
+  .d-t-cat { display: grid; gap: var(--s-7); padding-top: var(--s-8); scroll-margin-top: calc(var(--header-h) + 72px); }
+  .d-t-grid { display: grid; gap: var(--s-6); }
   .d-t-cat + .d-t-cat { margin-top: var(--s-6); border-top: 1px solid var(--line); }
   .d-t-lado { display: grid; gap: var(--s-5); align-content: start; }
   .d-t-foto { aspect-ratio: 16 / 10; }
@@ -202,14 +215,19 @@ const ancha = (id: string) => id === 'cejas';
   }
 
   /* Resultados reales de cada área */
-  .d-t-resul { grid-column: 1 / -1; padding-top: var(--s-6); border-top: 1px solid var(--line); }
+  .d-t-resul { padding-top: var(--s-6); border-top: 1px solid var(--line); }
   .d-t-resul .d-h3 { margin: 0 0 var(--s-5); font-size: var(--t-xl); }
   .d-t-resul-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); align-items: start; }
   .d-t-resul-foto { margin: 0; }
   .d-t-resul-foto .d-foto { aspect-ratio: 3 / 4; }
   .d-t-resul-foto figcaption { margin-top: var(--s-2); font-size: var(--t-sm); color: var(--ink); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
-  @media (min-width: 600px) { .d-t-resul-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 960px) { .d-t-resul-grid--capilar { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 600px) {
+    .d-t-resul-grid { grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; }
+    /* Un par antes/después apilado ocupa dos filas: al lado entran dos deslizadores */
+    .d-t-resul-alto { grid-column: 2; grid-row: span 2; }
+  }
+  /* Capilar: la comparación es casi cuadrada y las fotos 3:4. Con columnas 4:3:3 las tres quedan de la misma altura sin recortar nada */
+  @media (min-width: 600px) { .d-t-resul-grid--capilar { grid-template-columns: 4fr 3fr 3fr; } }
   .d-t-sfoto { width: min(100%, 420px); aspect-ratio: 819 / 337; margin-bottom: var(--s-2); }
 
   .d-t-pie { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); font-size: var(--t-sm); color: var(--muted); }
@@ -217,7 +235,8 @@ const ancha = (id: string) => id === 'cejas';
   .d-t-pie a { color: var(--magenta); font-weight: 600; }
 
   @media (min-width: 760px) {
-    .d-t-cat { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, -1rem + 5vw, 4.5rem); padding-top: var(--s-9); }
+    .d-t-cat { padding-top: var(--s-9); }
+    .d-t-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, -1rem + 5vw, 4.5rem); }
     .d-t-pestanas .d-t-cat { padding-top: var(--s-7); }
     .d-t-lado { position: sticky; top: calc(var(--header-h) + 88px); align-self: start; }
     .d-t-foto { aspect-ratio: 4 / 4.4; }

@@ -44,43 +44,89 @@ const ancha = a.src.width / a.src.height > 1.4;
 )}
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-ad]').forEach((fig) => {
+  // Cada comparador se controla solo: arrastre (mouse o dedo), clic o toque para ubicar la línea y teclado (input range).
+  // La posición vive en --ad sobre la figura; ningún elemento interno la redefine.
+  const iniciar = (fig: HTMLElement) => {
+    const marco = fig.querySelector<HTMLElement>('.d-ad-marco');
     const r = fig.querySelector<HTMLInputElement>('[data-ad-rango]');
-    if (!r) return;
-    const poner = () => {
-      const v = Number(r.value);
+    if (!marco || !r || fig.dataset.adListo) return;
+    fig.dataset.adListo = '1';
+    const poner = (v: number) => {
+      v = Math.max(0, Math.min(100, Math.round(v * 10) / 10));
+      r.value = String(Math.round(v));
       fig.style.setProperty('--ad', `${v}%`);
-      r.setAttribute('aria-valuetext', v <= 5 ? 'Sólo después' : v >= 95 ? 'Sólo antes' : `${v}% antes, ${100 - v}% después`);
+      // Cada rótulo se oculta cuando su lado casi no se ve
+      fig.classList.toggle('sin-antes', v < 12);
+      fig.classList.toggle('sin-despues', v > 88);
+      r.setAttribute('aria-valuetext', v <= 5 ? 'Sólo después' : v >= 95 ? 'Sólo antes' : `${Math.round(v)}% antes, ${100 - Math.round(v)}% después`);
     };
-    r.addEventListener('input', poner);
-    poner();
+    const desdeX = (x: number) => { const b = marco.getBoundingClientRect(); return b.width ? ((x - b.left) / b.width) * 100 : 50; };
+    r.addEventListener('input', () => poner(Number(r.value)));
+    poner(Number(r.value) || 50);
+
+    // Puntero: con mouse arrastra desde el primer momento; con el dedo espera a ver si el gesto es horizontal,
+    // así el desplazamiento vertical de la página sigue funcionando (touch-action: pan-y).
+    let id: number | null = null, x0 = 0, y0 = 0, activo = false;
+    marco.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || (e.target as Element).closest('.d-ad-zoom')) return;
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY;
+      activo = e.pointerType === 'mouse';
+      if (activo) { e.preventDefault(); marco.setPointerCapture(id); fig.classList.add('is-arrastra'); poner(desdeX(e.clientX)); }
+    });
+    marco.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id) return;
+      if (!activo) {
+        const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+        if (dx < 6 || dx < dy) return;
+        activo = true; marco.setPointerCapture(id!); fig.classList.add('is-arrastra');
+      }
+      poner(desdeX(e.clientX));
+    });
+    const soltar = (e: PointerEvent, valido: boolean) => {
+      if (e.pointerId !== id) return;
+      // Un toque sin desplazamiento también ubica la línea
+      if (valido && !activo && Math.abs(e.clientX - x0) < 6 && Math.abs(e.clientY - y0) < 6) poner(desdeX(e.clientX));
+      if (marco.hasPointerCapture(e.pointerId)) marco.releasePointerCapture(e.pointerId);
+      id = null; activo = false; fig.classList.remove('is-arrastra');
+    };
+    marco.addEventListener('pointerup', (e) => soltar(e, true));
+    marco.addEventListener('pointercancel', (e) => soltar(e, false));
+    // lostpointercapture burbujea: con el dedo, el navegador captura primero en un hijo y al pasar la captura al marco
+    // ese hijo emite el evento. Sólo cuenta el del propio marco.
+    marco.addEventListener('lostpointercapture', (e) => { if (e.target !== marco) return; id = null; activo = false; fig.classList.remove('is-arrastra'); });
+    // Evita que el navegador arrastre la imagen como archivo
+    marco.addEventListener('dragstart', (e) => e.preventDefault());
+
     fig.classList.add('is-listo');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { fig.classList.add('is-visto'); io.disconnect(); } }, { threshold: 0.6 });
       io.observe(fig);
     }
-  });
+  };
+  document.querySelectorAll<HTMLElement>('[data-ad]').forEach(iniciar);
 </script>
 
 <style>
   .d-ad { margin: 0; }
   .d-ad figcaption { margin-top: var(--s-2); font-size: var(--t-sm); line-height: 1.4; color: var(--ink); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
   .d-ad-tag { position: absolute; top: .6rem; z-index: 2; padding: .2em .7em; border-radius: 999px; font-size: var(--t-xs); font-weight: 600; letter-spacing: .02em; pointer-events: none; }
+  .d-ad-tag { transition: opacity .2s var(--ease); }
+  .d-ad.sin-antes .d-ad-tag--a, .d-ad.sin-despues .d-ad-tag--d { opacity: 0; }
   .d-ad-tag--a { left: .6rem; background: rgba(46, 29, 40, .72); color: #fffdfd; }
   .d-ad-tag--d { right: .6rem; background: rgba(255, 253, 253, .92); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(197, 157, 82, .5); }
 
   /* Deslizador */
-  .d-ad-marco { --ad: 50%; position: relative; overflow: hidden; border-radius: var(--d-radius); background: var(--d-petalo); touch-action: pan-y; }
+  .d-ad-marco { position: relative; overflow: hidden; border-radius: var(--d-radius); background: var(--d-petalo); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .d-ad--desl { --ad: 50%; }
-  .d-ad-marco :global(picture), .d-ad-marco :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .d-ad-marco :global(picture), .d-ad-marco :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
   .d-ad-despues { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--ad)); }
   .d-ad-linea { position: absolute; top: 0; bottom: 0; left: var(--ad); width: 2px; margin-left: -1px; background: #fffdfd; box-shadow: 0 0 0 1px rgba(46, 29, 40, .15); pointer-events: none; z-index: 2; }
   .d-ad-tirador { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; background: #fffdfd; color: var(--d-ciruela); box-shadow: 0 6px 18px -6px rgba(46, 29, 40, .55), inset 0 0 0 1px rgba(197, 157, 82, .6); transition: transform .2s var(--ease); }
-  .d-ad-rango { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
-  .d-ad-rango::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 100vh; }
-  .d-ad-rango::-moz-range-thumb { width: 48px; height: 100vh; border: 0; }
+  /* El input sólo atiende teclado y lectores de pantalla; el puntero lo maneja el marco */
+  .d-ad-rango { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; -webkit-appearance: none; appearance: none; }
   .d-ad-marco:has(.d-ad-rango:focus-visible) .d-ad-tirador { outline: 2px solid var(--d-oro-hondo); outline-offset: 3px; }
-  .d-ad-marco:hover .d-ad-tirador, .d-ad-marco:active .d-ad-tirador { transform: scale(1.06); }
+  .d-ad-marco:hover .d-ad-tirador, .d-ad.is-arrastra .d-ad-tirador { transform: scale(1.08); }
+  .d-ad.is-arrastra .d-ad-tirador { animation: none !important; }
   .d-ad-zoom { position: absolute; right: .6rem; bottom: .6rem; z-index: 4; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 253, 253, .9); color: var(--ink); cursor: zoom-in; }
   .d-ad-zoom:focus-visible { outline: 2px solid var(--d-oro-hondo); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {

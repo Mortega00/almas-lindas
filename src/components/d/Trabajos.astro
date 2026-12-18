@@ -43,7 +43,7 @@ const sizes = breve ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 960px) 30vw
         </div>
         <ul class={`d-tj-grid d-tj-grid--${c.k}`} data-visor-grupo>
           {c.items.map((x, j) => (
-            <li class:list={[{ 'd-tj-ancha': !breve && ancha(x) }]} data-r="up" style={`--i:${j % 3}`}>
+            <li class:list={[{ 'd-tj-ancha': !breve && ancha(x), 'd-tj-alta': !breve && x.alto }]} data-r="up" style={`--i:${j % 3}`}>
               {x.tipo === 'comparacion' ? (
                 <AntesDespues antes={x.antes} despues={x.despues} pie={x.t} modo={x.modo} sizes={sizes} />
               ) : (
@@ -145,4 +145,5 @@ const sizes = breve ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 960px) 30vw
   @media (min-width: 960px) { .d-tj--completo .d-tj-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s-7) var(--s-6); } }
   /* Las comparaciones apaisadas (cejas, labios) ocupan dos columnas para que se aprecie el detalle */
   @media (min-width: 600px) { .d-tj-ancha { grid-column: span 2; } }
+  @media (min-width: 960px) { .d-tj-alta { grid-row: span 2; } }
 </style>
