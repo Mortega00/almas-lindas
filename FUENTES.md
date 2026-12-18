@@ -91,5 +91,5 @@ Albert Sans y Newsreader, vía Fontsource (SIL Open Font License 1.1).
 ## Material del 18/12/2026
 
 - Recortes de fotos y fotogramas de videos enviados por Almas Lindas. El detalle está en `docs/material-nuevo-inventario.md`.
-- Las comparaciones de cejas y labios quedan fuera del repositorio hasta confirmar que son originales.
+- Las comparaciones de cejas y labios se publicaron el 18/12, después de que NODO confirmara que son originales.
 - No se incorporaron imágenes de bancos ni generadas con IA.

@@ -119,14 +119,13 @@ Son 5 archivos webp de 1536 px, sin EXIF ni C2PA.
 
 | Archivo (hora) | Contenido | Uso |
 |---|---|---|
-| 02_49_44 | Cejas antes/después (collage) | `cejas-1-*`, **retenida** |
-| 02_49_50 | Cejas antes/después (collage) | `cejas-2-*`, **retenida** |
-| 02_50_02 | Cejas antes/después (collage) | `cejas-3-*`, **retenida** |
-| 02_49_56 | Labios antes/después | `labios-*`, **retenida** |
-| 02_49_32 | Cejas laminadas, de costado | `cejas-laminado-detalle` (rotada −90°), **retenida** |
+| 02_49_44 | Cejas antes/después (collage) | `cejas-1-*`, publicada el 18/12 |
+| 02_49_50 | Cejas antes/después (collage) | `cejas-2-*`, publicada el 18/12 |
+| 02_50_02 | Cejas antes/después (collage) | `cejas-3-*`, publicada el 18/12 |
+| 02_49_56 | Labios antes/después | `labios-*`, publicada el 18/12 |
+| 02_49_32 | Cejas laminadas, de costado | `cejas-laminado-detalle` (rotada −90°), publicada el 18/12 |
 
-- **Por qué están retenidas:** el nombre de los archivos sugiere que pasaron por ChatGPT.
-- **Dónde están:** `src/assets/resultados/`, carpeta excluida del repositorio. El sitio publicado no las muestra hasta confirmar que son originales (ver pendientes, punto 16).
+- **Estado:** se retuvieron porque el nombre de los archivos sugería que pasaron por ChatGPT. El 18/12 NODO confirmó que son originales y se publicaron desde `src/assets/resultados/`.
 - **Recorte:** se quitaron los márgenes, el texto «Almas Lindas» y los restos de rótulos.
 
 ### Videos
