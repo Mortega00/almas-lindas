@@ -9,7 +9,7 @@ import Egresados from './Egresados.astro';
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import { capacitaciones, areas, areasDe as areasCap, type Capacitacion } from '../../data/formacion';
-import { fotoDeD } from '../../data/fotos';
+import { fotoDeD, rotuloD } from '../../data/fotos';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 const r = rutasOp('D');
@@ -58,7 +58,7 @@ const niveles = grupos.map((g) => ({ tipo: g.tipo, titulo: g.titulo, n: g.items.
         {g.items.map((c) => (
           <li data-tipo={c.tipo} data-area={areasCap(c).join(' ')}>
             <a class="d-f-card" href={r.ficha(c.slug)}>
-              <span class:list={['d-f-img', { 'd-f-img--completa': completa.includes(c.slug) }]}><Foto id={fotoDeD(c.slug)} sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" widths={[400, 700, 900]} /></span>
+              <span class:list={['d-f-img', { 'd-f-img--completa': completa.includes(c.slug) }]}><Foto id={fotoDeD(c.slug)} rotulo={rotuloD(fotoDeD(c.slug))} sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" widths={[400, 700, 900]} /></span>
               <span class="d-f-txt">
                 <span class="d-f-badges">
                   <span class={`d-f-tipo d-f-tipo--${c.tipo}`}>{c.tipo === 'curso' ? 'Curso' : 'Taller'}</span>

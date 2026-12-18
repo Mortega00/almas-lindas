@@ -103,6 +103,8 @@ Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
 | `WhatsApp Image 2026-12-17 at 19.31.41.jpeg` | Corte masculino con platinado, de costado, con anteojos | Foto principal de Colorimetría para Barberos (`colorimetria-barberia-platinado`) |
 | `WhatsApp Image 2026-12-17 at 133.31.41.jpeg` | Platinado sobre un chico que podría ser menor | **No publicada** (autorización pendiente) |
 | `WhatsApp Image 2026-12-17 at 19.34.41.jpeg` | Platinado sobre un chico que podría ser menor | **No publicada** (autorización pendiente) |
+
+**Revisión del 18/12 (coloración masculina):** se volvieron a mirar las 73 fotos de la entrega. Las únicas de coloración masculina son `19.31.41` (anteojos, ya publicada en la ficha y en Resultados) y las dos de arriba, que muestran a chicos que podrían ser menores. No se agregó ninguna foto: hace falta la autorización de madre, padre o tutor, o fotos nuevas de clientes adultos.
 | `WhatsApp Image 2026-12-17 at 19.33.17.jpeg` | Cabello largo, lacio, castaño rojizo sobre capa roja | Foto principal del Taller de Tratamientos Capilares (`tratamientos-capilares-resultado-lacio`) |
 | `WhatsApp Video 2026-12-17 at 18.05.49.mp4` | 83 s, procedimiento de alisado con equipo dorado y luz azul | Fotograma de 50 s: `alisado-fotonico-equipo-salon` y hero de D en celular |
 | `WhatsApp Video 2026-12-17 at 1905.49.mp4` | 32 s, resultado de cabello largo y brillante | Sin uso por ahora (no se sabe si corresponde a un servicio o a una práctica) |
@@ -134,7 +136,7 @@ Son 5 archivos webp de 1536 px, sin EXIF ni C2PA.
 | `1000666222` | Marca de agua de TikTok de otra cuenta, «InShot» y un lugar que no parece el salón | **No se usa** |
 | `1000666233` | Misma persona, misma capa roja y mismo salón (espejos redondos) | Fotograma 0,5 s → `capilar-alisado-antes`; 7,2 s → `capilar-alisado-despues`. Sin el texto sobreimpreso |
 | `1000666236` | Resultado oscuro y lacio, sin textos | Fotograma 10,5 s → `capilar-resultado-lacio-oscuro` |
-| `1000666230` | Aparatología facial y luego el rostro completo de la clienta | Solo un recorte de la frente con el cabezal (3,5 s) → `facial-aparatologia-gabinete`. Sin rostro |
+| `1000666230` | Radiofrecuencia facial (confirmado por Gabriela el 18/12): 1–4,8 s cabezal sobre la frente; 5–6 s transición; 6–9,5 s resultado de cabello (otro tema); desde 10,5 s el rostro completo de la clienta | Recorte de la frente con el cabezal (3,5 s) → `facial-aparatologia-gabinete`. **18/12:** fotograma 1,7 s → `cosmetologia-radiofrecuencia` (tarjeta y ficha de Cosmetología Inicial) y tramo 1,05–4,75 s → `public/video/cosmetologia-radiofrecuencia.mp4` (ficha). Sin rostro completo ni el tramo de cabello |
 | `1905.49` (32 s) | Salón con luces de neón | Fotograma 2,5 s → `capilar-resultado-castano-brillo`, como resultado individual (no se dice si fue servicio o práctica) |
 | `1000666246` | — | No llegó |
 

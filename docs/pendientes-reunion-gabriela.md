@@ -26,20 +26,22 @@ Actualizado el 18/12/2026, después del refinamiento editorial, visual y funcion
 9. **Nombre institucional de Colorimetría Inicial.** Los certificados dicen «Colorimetría Capilar – Nivel Inicial» y el sitio, «Colorimetría Inicial».
 10. **Video de inauguración.** Sobre la puerta se lee «Distribuidor Saphirus». Confirmar que es la inauguración de Almas Lindas. **Mientras tanto se retiró del sitio** (queda preparado en `preparado/video/`; se activa con `publicar: true` en `src/data/videos.ts`).
 10b. **Fotos de platinado sobre chicos** (`133.31.41` y `19.34.41`): podrían ser menores. No se publican sin autorización expresa de madre, padre o tutor.
-11. **Autorizaciones de las fotos de clases**, incluida la del hero del inicio (docente y alumnas). Las 33 fotos de egresados ya están autorizadas.
+11. **Autorizaciones de las fotos de clases** (docente y alumnas). El hero del inicio ya no usa fotos de clases: es un video de stock (ver 22). Las 33 fotos de egresados ya están autorizadas.
 12. **Condiciones de certificación** de cada programa: asistencia o aprobación, y requisitos.
 13. **Dirección en Google Maps.** El perfil figura como «Antonio Sáenz 122», pero la dirección confirmada es Sáenz 114, entre Pellegrini y Alem. Además, el Perfil de Empresa no tiene teléfono, horario ni sitio web.
 14. **Fotos propias para reemplazar las ilustrativas:**
-    - estética facial, labios, corporal, cosmetología y manicuría;
+    - estética facial, labios y corporal (cosmetología ya tiene foto propia; la de manicuría es de Unsplash, aprobada por la clienta);
     - coloración en barbería, para el curso nuevo.
 15. **Dominio definitivo y aprobación para indexar.** Hoy el sitio sigue con `noindex` (ver `seo-checklist-publicacion.md`).
 16. **Comparaciones de cejas y labios (entrega del 18/12).** **Publicadas el 18/12/2026** con la aprobación de NODO, que confirmó que son las fotos originales y que no fueron procesadas con IA.
     - Todavía falta saber qué técnica muestra cada comparación (perfilado, laminado o laminado + henna). Hasta entonces los pies de foto describen el resultado sin nombrar la técnica.
 17. **Video `1000666222`.** Tiene la marca de agua de TikTok de otra cuenta (`@almita_flores29`) y el lugar no parece el salón. No se usa hasta confirmar de quién es y contar con autorización.
-18. **Video `1000666230` (facial).** Se usa solo un recorte de la frente con el cabezal, sin el rostro. Falta confirmar qué técnica es (el sitio dice solo «aparatología») y la autorización de la clienta para mostrar el rostro, si se quisiera.
+18. **Video `1000666230` (facial).** Gabriela confirmó que es radiofrecuencia (18/12). Se usa un fotograma y un tramo de 3,7 s de la frente con el cabezal, sin el rostro completo, en Cosmetología Inicial. Para mostrar el rostro haría falta la autorización de la clienta.
 19. **Video `1905.49`.** Se usa un fotograma como resultado capilar («Castaño largo, lacio y luminoso») sin decir si fue un servicio o una práctica. Confirmar.
 20. **Archivo `1000666246`** (captura de referencia mencionada en el pedido): no llegó en la carpeta.
 21. **Términos y condiciones y política de privacidad.** Estructura preparada, sin publicar. Faltan los datos listados en `legales-pendientes.md`.
+22. **Hero del inicio de D: video de stock.** El fondo es un video ambiental armado con clips de Pexels y Mixkit (licencias que permiten uso comercial; detalle en `FUENTES.md`). No es el salón ni sus alumnas y no se presenta como propio. Confirmar que Gabriela está conforme con el resultado; si más adelante hay videos propios de buena calidad (horizontales y verticales), se pueden reemplazar las escenas.
+23. **Más fotos de coloración masculina.** Para sumar trabajos a Colorimetría para Barberos y a Resultados hacen falta fotos de clientes adultos o la autorización del responsable de los chicos de `133.31.41` y `19.34.41` (ver 10b).
 
 ## Resuelto en esta etapa
 - **Galería de egresados:** el desenfoque total se reemplazó por máscaras localizadas (nombre, DNI, QR o código, firmas y credenciales). Se ven el diseño del certificado, la Cámara Argentina, el tipo y la capacitación.

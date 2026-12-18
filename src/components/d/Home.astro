@@ -13,16 +13,23 @@ import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 import { foto } from '../../data/fotos';
 const r = rutasOp('D');
-// Hero: fotos reales que se funden entre sí (src/data/hero.ts). Cada una con encuadre propio para escritorio y celular.
-import { fotosHero } from '../../data/hero';
+// Hero: fondo audiovisual ambiental (montaje de 20 s con material de bancos con licencia comercial; ver docs/FUENTES.md).
+// No muestra el salón, docentes, alumnos ni trabajos de Almas Lindas: es decorativo. La autenticidad está en el resto del sitio.
+// Mientras carga, sin JS, con movimiento reducido, con ahorro de datos o si el video falla, queda el primer fotograma fijo.
+import posterEsc from '../../assets/hero-video/poster-esc.jpg';
+import posterCel from '../../assets/hero-video/poster-cel.jpg';
 const srcset = async (src: ImageMetadata, ws: number[], format: 'avif' | 'webp' | 'jpg') =>
   (await Promise.all(ws.filter((w) => w <= src.width).concat(src.width < Math.min(...ws) ? [src.width] : []).map(async (w) => `${(await getImage({ src, width: w, format, quality: 72 })).src} ${w}w`))).join(', ');
-const slides = await Promise.all(fotosHero.map(async (f) => ({
-  ...f,
-  escAvif: await srcset(f.esc, [960, 1280, 1600], 'avif'), escWebp: await srcset(f.esc, [960, 1280, 1600], 'webp'),
-  celAvif: await srcset(f.cel, [480, 800], 'avif'), celWebp: await srcset(f.cel, [480, 800], 'webp'),
-  fallback: (await getImage({ src: f.esc, width: Math.min(1280, f.esc.width), format: 'jpg', quality: 72 })).src,
-})));
+const poster = {
+  escAvif: await srcset(posterEsc, [960, 1280], 'avif'), escWebp: await srcset(posterEsc, [960, 1280], 'webp'),
+  celAvif: await srcset(posterCel, [540], 'avif'), celWebp: await srcset(posterCel, [540], 'webp'),
+  fallback: (await getImage({ src: posterEsc, width: 1280, format: 'jpg', quality: 72 })).src,
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const videoHero = {
+  esc: { webm: `${base}/video/hero/hero-esc.webm`, mp4: `${base}/video/hero/hero-esc.mp4` },
+  cel: { webm: `${base}/video/hero/hero-cel.webm`, mp4: `${base}/video/hero/hero-cel.mp4` },
+};
 const alumnos = negocio.alumnosFormados;
 const estetica = [
   { t: 'Facial', href: `${r.tratamientos}#facial` },
@@ -38,17 +45,15 @@ const formacion = [
 ];
 ---
 <section class="d-hero" aria-labelledby="d-hero-t">
-  <div class="d-hero-fotos" data-hero-fotos>
-    {slides.map((f, i) => (
-      <picture class:list={['d-hero-media', { 'is-on': i === 0 }]} style={`--pe:${f.posEsc ?? '50% 50%'};--pc:${f.posCel ?? '50% 50%'}`}>
-        <source media="(max-width: 699px)" type="image/avif" srcset={f.celAvif} sizes="100vw" />
-        <source media="(max-width: 699px)" type="image/webp" srcset={f.celWebp} sizes="100vw" />
-        <source type="image/avif" srcset={f.escAvif} sizes="100vw" />
-        <source type="image/webp" srcset={f.escWebp} sizes="100vw" />
-        <img src={f.fallback} alt={i === 0 ? f.alt : ''} width={f.esc.width} height={f.esc.height}
-          fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} />
-      </picture>
-    ))}
+  <div class="d-hero-fotos" data-hero-fotos data-video-esc={JSON.stringify(videoHero.esc)} data-video-cel={JSON.stringify(videoHero.cel)}>
+    <picture class="d-hero-media is-on">
+      <source media="(max-width: 699px)" type="image/avif" srcset={poster.celAvif} sizes="100vw" />
+      <source media="(max-width: 699px)" type="image/webp" srcset={poster.celWebp} sizes="100vw" />
+      <source type="image/avif" srcset={poster.escAvif} sizes="100vw" />
+      <source type="image/webp" srcset={poster.escWebp} sizes="100vw" />
+      <img src={poster.fallback} alt="" width={posterEsc.width} height={posterEsc.height} fetchpriority="high" loading="eager" decoding="sync" />
+    </picture>
+    <video class="d-hero-video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="d-hero-velo" aria-hidden="true"></div>
   <div class="wrap d-hero-txt">
@@ -59,9 +64,9 @@ const formacion = [
       <a class="btn btn--velo" href={r.formacion}>Cursos y talleres</a>
     </div>
   </div>
-  <button type="button" class="d-hero-pausa" data-hero-pausa hidden aria-pressed="false" aria-label="Pausar el cambio de fotos">
+  <button type="button" class="d-hero-pausa" data-hero-pausa hidden data-pausado="false" aria-label="Pausar el video de fondo">
     <span class="d-hero-pausa-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path class="i-pausa" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-play" d="M5.5 3.5v9l7-4.5z" fill="currentColor"/></svg></span>
-    <span class="d-hero-pausa-t" data-hero-pausa-t>Pausar fotos</span>
+    <span class="d-hero-pausa-t" data-hero-pausa-t>Pausar video</span>
   </button>
 </section>
 
@@ -157,46 +162,56 @@ const formacion = [
 
 <script>
   /*
-   * Hero: fondo ambiental. Fundido cruzado entre las fotos (6,5 s cada una, 1,8 s de fundido) con un acercamiento muy leve.
-   * Sin indicadores, flechas ni controles a la vista. Accesibilidad (WCAG 2.2.2) sin controles invasivos:
-   * - no es un bucle eterno: después de tres vueltas descansa en la primera foto;
-   * - un botón de pausa que sólo aparece al llegar con el teclado (como un «saltar al contenido»);
-   * - con movimiento reducido o sin JS queda la primera foto fija;
-   * - se detiene fuera de pantalla y con la pestaña oculta.
+   * Hero: video ambiental de fondo (sin audio, en bucle, sin controles a la vista). La foto fija (primer fotograma)
+   * se pinta primero; el video se pide recién después de la carga de la página y aparece con un fundido al empezar.
+   * - movimiento reducido, ahorro de datos o conexión 2G: no se descarga y queda la foto fija;
+   * - si el video falla, queda la foto;
+   * - escritorio y celular tienen montajes propios (encuadres distintos); se elige al cargar y al cruzar el corte;
+   * - se pausa fuera de pantalla y con la pestaña oculta;
+   * - pausa accesible (WCAG 2.2.2): un botón que aparece al llegar con el teclado, sin alterar la composición.
    */
   const caja = document.querySelector<HTMLElement>('[data-hero-fotos]');
+  const video = caja?.querySelector<HTMLVideoElement>('video');
   const pausa = document.querySelector<HTMLButtonElement>('[data-hero-pausa]');
-  const fotos = caja ? [...caja.querySelectorAll<HTMLElement>('.d-hero-media')] : [];
-  if (caja && pausa && fotos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let i = 0, t = 0, enPantalla = true, pausado = false, pasos = 0;
-    const maxPasos = fotos.length * 3;
+  const con = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const lenta = Boolean(con?.saveData) || /(^|-)2g$/.test(con?.effectiveType ?? '');
+  if (caja && video && pausa && !matchMedia('(prefers-reduced-motion: reduce)').matches && !lenta) {
+    const cel = matchMedia('(max-width: 699px)');
+    const webm = video.canPlayType('video/webm; codecs="vp9"') !== '';
+    let enPantalla = true, pausado = false, actual = '';
     const txt = pausa.querySelector('[data-hero-pausa-t]')!;
-    const siguiente = () => {
-      const prox = fotos[(i + 1) % fotos.length];
-      const img = prox.querySelector('img')!;
-      if (!img.complete) { img.loading = 'eager'; t = window.setTimeout(siguiente, 900); return; }
-      fotos[i].classList.remove('is-on');
-      i = (i + 1) % fotos.length;
-      prox.classList.add('is-on');
-      pasos++;
-      if (pasos >= maxPasos) { caja.classList.add('is-quieto'); pausa.hidden = true; return; }
-      programar();
+    const fuente = () => {
+      const f = JSON.parse(caja.dataset[cel.matches ? 'videoCel' : 'videoEsc']!) as { webm: string; mp4: string };
+      return webm ? f.webm : f.mp4;
     };
-    const programar = () => { clearTimeout(t); if (!pausado && enPantalla && !document.hidden) t = window.setTimeout(siguiente, 6500); };
-    // Precarga del resto después de la primera foto, sin competir con ella
-    addEventListener('load', () => fotos.slice(1).forEach((f) => (f.querySelector('img')!.loading = 'eager')), { once: true });
-    pausa.hidden = false;
+    const decidir = () => {
+      if (!actual) return;
+      if (!pausado && enPantalla && !document.hidden) video.play().catch(() => {});
+      else video.pause();
+    };
+    const cargar = () => {
+      const src = fuente();
+      if (src === actual) return;
+      actual = src;
+      caja.classList.remove('is-video');
+      video.src = src;
+      video.load();
+      decidir();
+    };
+    video.addEventListener('playing', () => { caja.classList.add('is-video'); pausa.hidden = false; }, { once: false });
+    video.addEventListener('error', () => { caja.classList.remove('is-video'); pausa.hidden = true; });
     pausa.addEventListener('click', () => {
       pausado = !pausado;
-      pausa.setAttribute('aria-pressed', String(pausado));
-      txt.textContent = pausado ? 'Reanudar fotos' : 'Pausar fotos';
-      pausa.setAttribute('aria-label', pausado ? 'Reanudar el cambio de fotos' : 'Pausar el cambio de fotos');
-      caja.classList.toggle('is-quieto', pausado);
-      programar();
+      pausa.dataset.pausado = String(pausado);
+      txt.textContent = pausado ? 'Reanudar video' : 'Pausar video';
+      pausa.setAttribute('aria-label', pausado ? 'Reanudar el video de fondo' : 'Pausar el video de fondo');
+      decidir();
     });
-    new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; programar(); }).observe(caja);
-    document.addEventListener('visibilitychange', programar);
-    programar();
+    new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; decidir(); }).observe(caja);
+    document.addEventListener('visibilitychange', decidir);
+    cel.addEventListener('change', cargar);
+    if (document.readyState === 'complete') cargar();
+    else addEventListener('load', cargar, { once: true });
   }
 
   /*
@@ -234,13 +249,15 @@ const formacion = [
 </script>
 
 <style>
-  /* ---------- Hero: fotografías reales en fundido continuo, texto fijo encima ---------- */
+  /* ---------- Hero: video ambiental de fondo, texto fijo encima ---------- */
   .d-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(560px, 86svh, 720px); overflow: hidden; background: var(--d-ciruela-2); color: #fffdfd; }
-  .d-hero-fotos, .d-hero-media, .d-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .d-hero-fotos, .d-hero-media, .d-hero-media img, .d-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; }
   .d-hero-fotos { z-index: -2; }
-  .d-hero-media { opacity: 0; transition: opacity 1.8s cubic-bezier(.4, 0, .2, 1); }
-  .d-hero-media.is-on { opacity: 1; }
-  .d-hero-media img { object-fit: cover; object-position: var(--pc); filter: saturate(.94) contrast(1.03); }
+  .d-hero-media img, .d-hero-video { object-fit: cover; object-position: 50% 50%; filter: saturate(.94) contrast(1.03); }
+  /* El video queda debajo de la foto fija hasta que empieza a reproducirse; entonces la foto se desvanece */
+  .d-hero-video { z-index: -1; }
+  .d-hero-media { z-index: 0; transition: opacity .9s cubic-bezier(.4, 0, .2, 1); }
+  .is-video .d-hero-media { opacity: 0; }
   /* Velo localizado: oscurece sólo donde va el texto; igual para todas las fotos, así el texto se lee siempre */
   .d-hero-velo { position: absolute; inset: 0; z-index: -1; background:
       linear-gradient(180deg, rgba(46, 29, 40, .28) 0%, rgba(46, 29, 40, 0) 22%, rgba(46, 29, 40, .5) 46%, rgba(46, 29, 40, .9) 72%, var(--d-ciruela-2) 100%); }
@@ -262,8 +279,8 @@ const formacion = [
   .d-hero-pausa:hover { background: rgba(30, 18, 26, .7); color: #fff; }
   .d-hero-pausa:focus-visible { outline: 2px solid var(--d-oro-claro); outline-offset: 2px; }
   .d-hero-pausa-ic { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(232, 206, 150, .6); color: var(--d-oro-claro); }
-  .d-hero-pausa .i-play, .d-hero-pausa[aria-pressed='true'] .i-pausa { display: none; }
-  .d-hero-pausa[aria-pressed='true'] .i-play { display: inline; }
+  .d-hero-pausa .i-play, .d-hero-pausa[data-pausado='true'] .i-pausa { display: none; }
+  .d-hero-pausa[data-pausado='true'] .i-play { display: inline; }
   @media (max-width: 699px) {
     .d-hero-pausa { top: var(--s-4); bottom: auto; padding: 0; width: 40px; justify-content: center; }
     .d-hero-pausa-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -276,7 +293,6 @@ const formacion = [
   @media (max-width: 359px) { .d-hero .btn-row { grid-template-columns: 1fr; } }
   @media (min-width: 700px) {
     .d-hero { align-items: center; min-height: clamp(560px, calc(90svh - var(--header-h)), 780px); }
-    .d-hero-media img { object-position: var(--pe); }
     .d-hero-velo { background:
         linear-gradient(90deg, rgba(46, 29, 40, .92) 0%, rgba(46, 29, 40, .78) 30%, rgba(46, 29, 40, .32) 60%, rgba(46, 29, 40, .05) 82%),
         linear-gradient(180deg, rgba(46, 29, 40, 0) 72%, var(--d-ciruela-2) 100%); }
@@ -285,10 +301,6 @@ const formacion = [
     .d-hero .d-lead { max-width: 36ch; font-size: clamp(1.1rem, 1rem + .3vw, 1.3rem); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    /* Acercamiento casi imperceptible mientras cada foto está visible */
-    .d-hero-media.is-on img { animation: d-acerca 8.4s cubic-bezier(.3, 0, .6, 1) both; }
-    .d-hero-fotos.is-quieto img { animation-play-state: paused; }
-    @keyframes d-acerca { from { transform: scale(1.055); } to { transform: scale(1); } }
     .d-hero-txt > * { animation: d-sube .8s var(--ease) both; }
     .d-hero-txt > :nth-child(2) { animation-delay: .1s; }
     .d-hero-txt > :nth-child(3) { animation-delay: .2s; }

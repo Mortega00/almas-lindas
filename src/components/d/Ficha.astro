@@ -12,7 +12,7 @@ import Video from './Video.astro';
 import { porSlug, areas, type Capacitacion } from '../../data/formacion';
 import { negocio } from '../../data/negocio';
 import AntesDespues from './AntesDespues.astro';
-import { fotoDeD, foto, type FotoId } from '../../data/fotos';
+import { fotoDeD, foto, rotuloD, type FotoId } from '../../data/fotos';
 import { inicios, datosCortos } from '../../lib/capac';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
@@ -41,6 +41,11 @@ const extrasD: Record<string, FotoId[]> = {
   'peluqueria-integral-intensivo': ['practica-peluqueria-salon'],
   'tratamientos-capilares': ['capilar-resultado-lacio-oscuro', 'capilar-resultado-castano-brillo', 'servicio-capilar-resultado'],
 };
+// Opción D: videos propios que todavía no están en los datos compartidos
+const videosD: Record<string, Capacitacion['video']> = {
+  'cosmetologia-inicial': { src: '/video/cosmetologia-radiofrecuencia.mp4', poster: '/video/cosmetologia-radiofrecuencia.jpg', pie: 'Radiofrecuencia facial en nuestro gabinete', ancho: 540, alto: 960 },
+};
+const video = videosD[c.slug] ?? c.video;
 const extra = (extrasD[c.slug] ?? c.fotosExtra ?? []).filter((id) => id !== fotoDeD(c.slug));
 // Resultados capilares: el taller enseña estas técnicas; las fotos son resultados hechos en el salón
 const esResultados = c.slug === 'tratamientos-capilares';
@@ -62,7 +67,7 @@ const vertical = principal.height > principal.width;
         </div>
       </div>
       <div class:list={['d-foto d-fi-foto', { 'd-fi-foto--vertical': vertical }]} style={vertical ? `--fi-prop:${principal.width} / ${principal.height}` : undefined}>
-        <Foto id={fotoDeD(c.slug)} position={vertical ? '50% 0%' : undefined} priority sizes="(min-width: 960px) 44vw, 100vw" widths={[480, 800, 1100, 1400]} />
+        <Foto id={fotoDeD(c.slug)} rotulo={rotuloD(fotoDeD(c.slug))} position={vertical ? '50% 0%' : undefined} priority sizes="(min-width: 960px) 44vw, 100vw" widths={[480, 800, 1100, 1400]} />
       </div>
     </div>
     {datos.length > 0 && (
@@ -149,13 +154,13 @@ const vertical = principal.height > principal.width;
         </div>
       </section>
 
-      {(extra.length > 0 || c.video) && (
+      {(extra.length > 0 || video) && (
         <section class="wrap d-fi-sec" aria-labelledby="d-fi-clase">
-          <h2 class="d-h3" id="d-fi-clase" data-r="up">{esResultados ? <>Resultados en <em>nuestro salón</em></> : <>Así se trabaja <em>en clase</em></>}</h2>
+          <h2 class="d-h3" id="d-fi-clase" data-r="up">{esResultados ? <>Resultados en <em>nuestro salón</em></> : c.slug === 'cosmetologia-inicial' ? <>Así se trabaja <em>en el gabinete</em></> : <>Así se trabaja <em>en clase</em></>}</h2>
           {esResultados && <p class="d-fi-nota">Algunos trabajos capilares terminados en nuestro salón.</p>}
-          <ul class={`d-fi-extra${c.video ? ' d-fi-extra--video' : ''}${esResultados ? ' d-fi-extra--vert' : ''}${comparacion ? ' d-fi-extra--comp' : ''}`} data-visor-grupo>
+          <ul class={`d-fi-extra${video ? ' d-fi-extra--video' : ''}${esResultados ? ' d-fi-extra--vert' : ''}${comparacion ? ' d-fi-extra--comp' : ''}`} data-visor-grupo>
             {comparacion && (<li class="d-fi-comp" data-r="up"><AntesDespues antes={comparacion.antes} despues={comparacion.despues} pie={comparacion.t} modo="deslizador" sizes="(min-width: 760px) 32vw, 92vw" /></li>)}
-            {c.video && (<li class="d-fi-extra-video"><Video {...c.video} /></li>)}
+            {video && (<li class="d-fi-extra-video"><Video {...video} /></li>)}
             {extra.map((id, i) => (<li class="d-foto" data-r="up" style={`--i:${i}`}><Ampliable id={id} pie={foto(id).alt} sizes="(min-width: 900px) 30vw, 50vw" widths={[400, 700, 1000]} position={esResultados ? '50% 25%' : undefined} /></li>))}
           </ul>
         </section>

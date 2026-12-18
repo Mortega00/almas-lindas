@@ -45,6 +45,7 @@ export const defs = {
   'capilar-alisado-despues': { alt: 'Después: el mismo cabello, lacio y con brillo, en nuestro salón' },
   'capilar-resultado-lacio-oscuro': { alt: 'Cabello oscuro, lacio y con mucho brillo, terminado en nuestro salón' },
   'capilar-resultado-castano-brillo': { alt: 'Cabello largo castaño, lacio y brillante, terminado en nuestro salón' },
+  'cosmetologia-radiofrecuencia': { alt: 'Radiofrecuencia facial en nuestro gabinete: el cabezal sobre la frente, con guantes y gel conductor' },
   'facial-aparatologia-gabinete': { alt: 'Tratamiento facial con aparatología en nuestro gabinete: cabezal sobre la frente, con guantes' },
   'peluqueria-corte-modelos': { alt: 'Alumnos cortando el cabello a modelos bajo el cartel luminoso de Almas Lindas, con la docente al lado' },
   'peluqueria-practica-modelo': { alt: 'Alumna trabajando el cabello de una modelo durante una práctica de peluquería' },
@@ -117,7 +118,16 @@ export const fotoCategoria: Record<string, FotoId> = {
 const porCapacitacionD: Record<string, FotoId> = {
   'peluqueria-integral-profesional': 'peluqueria-practica-modelo',
   'peluqueria-integral-intensivo': 'peluqueria-lavado-tecnica',
+  // Fotograma del video propio de radiofrecuencia (1000666230, 1,7 s), confirmado por Gabriela el 18/12/2026
+  'cosmetologia-inicial': 'cosmetologia-radiofrecuencia',
 };
+/**
+ * Sólo opción D: fotos de banco que la clienta aprobó expresamente para una capacitación sin material propio.
+ * Se muestran sin el rótulo «Imagen ilustrativa»; el crédito y la licencia siguen en docs/FUENTES.md.
+ * No se presentan como trabajos ni prácticas de Almas Lindas (el texto alternativo describe la foto, no el salón).
+ */
+const aprobadasD = new Set<FotoId>(['manicuria']);
+export const rotuloD = (id: FotoId): boolean => !aprobadasD.has(id);
 export const fotoDeD = (slug: string): FotoId => porCapacitacionD[slug] ?? fotoDe(slug);
 export const fotoCategoriaD: Record<string, FotoId> = {
   ...fotoCategoria,

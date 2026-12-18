@@ -45,8 +45,8 @@ Todas las capacitaciones son presenciales, en el salón.
 | Colorimetría Inicial | 3 bloques | Cámara Argentina (**nombre institucional**) | colorimetria-clase-teorica-estrella (real, grupal) | — |
 | Máster en Colorimetría Avanzada | 11 módulos | Cámara Argentina, con la evaluación final (**docente actual**) | colorimetria-formula-balanza (fotograma real) | Fórmula con balanza |
 | **Colorimetría para Barberos** | 4 módulos completos | Cámara Argentina, con el examen final | colorimetria-barberia-platinado (real) | — |
-| Cosmetología Inicial | 4 bloques | Cámara Argentina | facial-gabinete (ilustrativa) | — |
-| Manicuría Inicial | 6 módulos | Sin mencionar la Cámara (**aval a confirmar**) | manicuria (ilustrativa) | — |
+| Cosmetología Inicial | 4 bloques | Cámara Argentina | cosmetologia-radiofrecuencia (real) | radiofrecuencia (3,7 s) |
+| Manicuría Inicial | 6 módulos | Sin mencionar la Cámara (**aval a confirmar**) | manicuria (Unsplash aprobada, sin rótulo) | — |
 | Taller de Tratamientos Capilares | 4 módulos | Cámara Argentina | tratamientos-capilares-resultado-lacio (real, completa) + resultados capilares y comparación antes/después | — |
 | Taller de Alisado Fotónico Láser | 2 bloques | Cámara Argentina, según el programa | alisado-fotonico-aplicacion (fotograma real) + alisado-fotonico-equipo-salon | Aplicación con luz |
 | Taller de Cejas | 2 bloques | Cámara Argentina | servicio-cejas-laminado (real, baja resolución) | — |
