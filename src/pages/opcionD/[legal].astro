@@ -1,0 +1,31 @@
+---
+/**
+ * Páginas legales de D (términos y privacidad). Sólo se generan las que tienen `publicar: true`
+ * en src/data/legales.ts: hoy ninguna, así que no existe ninguna URL pública.
+ */
+import Base from '../../layouts/Base.astro';
+import Sistema from '../../components/d/Sistema.astro';
+import { legalesPublicados, type DocumentoLegal } from '../../data/legales';
+export function getStaticPaths() {
+  return legalesPublicados.map((l) => ({ params: { legal: l.slug }, props: { doc: l } }));
+}
+const { doc } = Astro.props as { doc: DocumentoLegal };
+---
+<Base op="D" title={doc.titulo} description={`${doc.titulo} de Almas Lindas — Estética & Formación.`}>
+  <Sistema />
+  <article class="wrap d-legal">
+    <h1 class="d-h1">{doc.titulo}</h1>
+    {doc.actualizado && <p class="d-legal-fecha">Última actualización: {doc.actualizado}</p>}
+    {doc.secciones.filter((s) => s.texto?.length).map((s) => (
+      <section>
+        <h2 class="d-h3">{s.titulo}</h2>
+        {s.texto!.map((p) => <p>{p}</p>)}
+      </section>
+    ))}
+  </article>
+</Base>
+<style>
+  .d-legal { max-width: 760px; padding-block: var(--s-8) var(--s-9); }
+  .d-legal section { margin-top: var(--s-6); }
+  .d-legal-fecha { color: var(--muted); font-size: var(--t-sm); }
+</style>

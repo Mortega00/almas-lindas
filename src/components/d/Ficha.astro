@@ -11,7 +11,8 @@ import Ampliable from './Ampliable.astro';
 import Video from './Video.astro';
 import { porSlug, areas, type Capacitacion } from '../../data/formacion';
 import { negocio } from '../../data/negocio';
-import { fotoDe } from '../../data/fotos';
+import AntesDespues from './AntesDespues.astro';
+import { fotoDeD, foto, type FotoId } from '../../data/fotos';
 import { inicios, datosCortos } from '../../lib/capac';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
@@ -35,7 +36,17 @@ const relacionados = c.relacionados.map(porSlug).filter(Boolean);
 const tipoTxt = c.tipo === 'curso' ? 'Curso' : 'Taller';
 const hermana = c.slug === 'peluqueria-integral-profesional' ? porSlug('peluqueria-integral-intensivo') : c.slug === 'peluqueria-integral-intensivo' ? porSlug('peluqueria-integral-profesional') : null;
 const totalTemas = c.programa.reduce((n, m) => n + m.items.length, 0);
-const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
+// Opción D: fotos complementarias propias por capacitación (sin tocar los datos que usan las otras propuestas)
+const extrasD: Record<string, FotoId[]> = {
+  'peluqueria-integral-intensivo': ['practica-peluqueria-salon'],
+  'tratamientos-capilares': ['capilar-resultado-lacio-oscuro', 'capilar-resultado-castano-brillo', 'servicio-capilar-resultado'],
+};
+const extra = (extrasD[c.slug] ?? c.fotosExtra ?? []).filter((id) => id !== fotoDeD(c.slug));
+// Resultados capilares: el taller enseña estas técnicas; las fotos son resultados hechos en el salón
+const esResultados = c.slug === 'tratamientos-capilares';
+const comparacion = esResultados ? { antes: 'capilar-alisado-antes' as FotoId, despues: 'capilar-alisado-despues' as FotoId, t: 'De ondas con frizz a un lacio con brillo' } : null;
+const principal = foto(fotoDeD(c.slug)).src;
+const vertical = principal.height > principal.width;
 ---
 <article class="d-ficha">
   <header class="d-fi-hero">
@@ -50,8 +61,8 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
           {c.programaCompleto && <a class="btn btn--ghost" href="#programa">Ver el programa</a>}
         </div>
       </div>
-      <div class="d-foto d-fi-foto">
-        <Foto id={fotoDe(c.slug)} priority sizes="(min-width: 960px) 44vw, 100vw" widths={[480, 800, 1100, 1400]} />
+      <div class:list={['d-foto d-fi-foto', { 'd-fi-foto--vertical': vertical }]} style={vertical ? `--fi-prop:${principal.width} / ${principal.height}` : undefined}>
+        <Foto id={fotoDeD(c.slug)} position={vertical ? '50% 0%' : undefined} priority sizes="(min-width: 960px) 44vw, 100vw" widths={[480, 800, 1100, 1400]} />
       </div>
     </div>
     {datos.length > 0 && (
@@ -69,7 +80,7 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
         <p class="d-eyebrow">{c.notaPrograma ?? 'Programa en preparación'}</p>
         <h2 class="d-h2">Estamos preparando el <em>programa</em></h2>
         <p>{c.presentacion}</p>
-        <p class="d-fi-nota">Publicaremos el temario, la duración y la modalidad cuando Almas Lindas confirme la información.</p>
+        <p class="d-fi-nota">Vamos a publicar el temario, la duración y la modalidad apenas los tengamos confirmados.</p>
         <a class="btn" href={consulta} target="_blank" rel="noopener"><Icon name="wa" /><span>Quiero que me avisen</span></a>
       </div>
     </section>
@@ -140,10 +151,12 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
 
       {(extra.length > 0 || c.video) && (
         <section class="wrap d-fi-sec" aria-labelledby="d-fi-clase">
-          <h2 class="d-h3" id="d-fi-clase" data-r="up">Así se trabaja <em>en clase</em></h2>
-          <ul class={`d-fi-extra${c.video ? ' d-fi-extra--video' : ''}`}>
+          <h2 class="d-h3" id="d-fi-clase" data-r="up">{esResultados ? <>Resultados en <em>nuestro salón</em></> : <>Así se trabaja <em>en clase</em></>}</h2>
+          {esResultados && <p class="d-fi-nota">Algunos trabajos capilares terminados en nuestro salón.</p>}
+          {comparacion && (<div class="d-fi-comp" data-r="up"><AntesDespues antes={comparacion.antes} despues={comparacion.despues} pie={comparacion.t} modo="deslizador" sizes="(min-width: 900px) 34vw, 92vw" /></div>)}
+          <ul class={`d-fi-extra${c.video ? ' d-fi-extra--video' : ''}${esResultados ? ' d-fi-extra--vert' : ''}`} data-visor-grupo>
             {c.video && (<li class="d-fi-extra-video"><Video {...c.video} /></li>)}
-            {extra.map((id, i) => (<li class="d-foto" data-r="up" style={`--i:${i}`}><Ampliable id={id} pie="Práctica en el salón de Almas Lindas" sizes="(min-width: 900px) 30vw, 50vw" widths={[400, 700, 1000]} /></li>))}
+            {extra.map((id, i) => (<li class="d-foto" data-r="up" style={`--i:${i}`}><Ampliable id={id} pie={foto(id).alt} sizes="(min-width: 900px) 30vw, 50vw" widths={[400, 700, 1000]} position={esResultados ? '50% 25%' : undefined} /></li>))}
           </ul>
         </section>
       )}
@@ -177,7 +190,7 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
           ) : (
             <p>Consultá días y horarios por WhatsApp.</p>
           )}
-          <p class="d-fi-nota">Fechas según la última publicación de Almas Lindas. Confirmá días, horario y lugar disponible por WhatsApp.</p>
+          <p class="d-fi-nota">Fechas según nuestra última publicación. Confirmá días, horario y lugar disponible por WhatsApp.</p>
         </div>
       </section>
 )}
@@ -244,6 +257,10 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
   .d-fi-h1 { font-size: clamp(2.3rem, 1.5rem + 3.2vw, 4.4rem); }
   .d-fi-txt .d-lead { margin-bottom: var(--s-6); }
   .d-fi-foto { aspect-ratio: 4 / 3; border-radius: var(--d-radius-lg); }
+  /* Fotos verticales (p. ej., un resultado de cabello largo): se muestran completas, sin recortar el trabajo */
+  .d-fi-foto--vertical { aspect-ratio: var(--fi-prop) !important; max-height: 78svh; justify-self: center; width: min(100%, calc(78svh * .8)); }
+  .d-fi-comp { max-width: 560px; margin-top: var(--s-5); }
+  .d-fi-extra--vert li { aspect-ratio: 3 / 4 !important; }
   .d-fi-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-3); margin: var(--s-7) 0 0; }
   .d-fi-datos div { padding: var(--s-4) var(--s-5); border-radius: var(--d-radius); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
   .d-fi-datos dt { display: flex; align-items: center; gap: .45em; font-size: var(--t-xs); color: var(--muted); }

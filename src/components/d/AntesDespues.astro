@@ -1,0 +1,96 @@
+---
+/**
+ * Antes y después de un mismo trabajo, siempre sobre la misma persona y el mismo tratamiento.
+ * - modo "deslizador": las dos fotos superpuestas y un control deslizante (input range nativo: mouse, toque y teclado).
+ *   Sólo para pares con el mismo encuadre y la misma perspectiva.
+ * - modo "par": las dos fotos enfrentadas, cuando el encuadre o la perspectiva cambian entre una y otra.
+ * Las dos fotos se pueden ampliar y recorrer en el visor. Sin JS, el deslizador muestra la mitad de cada foto.
+ * Sin retoques: las fotos se muestran tal como fueron tomadas (sólo recortadas).
+ */
+import { getImage } from 'astro:assets';
+import Foto from '../Foto.astro';
+import Ampliable from './Ampliable.astro';
+import { foto, type FotoId } from '../../data/fotos';
+interface Props { antes: FotoId; despues: FotoId; pie: string; modo?: 'deslizador' | 'par'; sizes?: string; class?: string }
+const { antes, despues, pie, modo = 'par', sizes = '(min-width: 900px) 40vw, 92vw', class: cls = '' } = Astro.props;
+const a = foto(antes), d = foto(despues);
+const grande = async (id: FotoId) => (await getImage({ src: foto(id).src, width: Math.min(1600, foto(id).src.width), format: 'webp', quality: 80 })).src;
+const gA = await grande(antes), gD = await grande(despues);
+const prop = `${a.src.width} / ${a.src.height}`;
+const ancha = a.src.width / a.src.height > 1.4;
+---
+{modo === 'deslizador' ? (
+  <figure class={`d-ad d-ad--desl ${cls}`} data-visor-grupo data-ad>
+    <div class="d-ad-marco" style={`aspect-ratio:${prop}`}>
+      <Foto id={antes} sizes={sizes} widths={[480, 800, 1200]} rotulo={false} />
+      <div class="d-ad-despues" data-ad-despues><Foto id={despues} sizes={sizes} widths={[480, 800, 1200]} rotulo={false} /></div>
+      <span class="d-ad-linea" aria-hidden="true"><span class="d-ad-tirador"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+      <span class="d-ad-tag d-ad-tag--a" aria-hidden="true">Antes</span>
+      <span class="d-ad-tag d-ad-tag--d" aria-hidden="true">Después</span>
+      <input class="d-ad-rango" type="range" min="0" max="100" value="50" step="1" aria-label={`Comparar antes y después: ${pie}`} aria-valuetext="Mitad y mitad" data-ad-rango />
+      <button type="button" class="d-ad-zoom" data-visor={gA} data-visor-alt={a.alt} data-visor-pie={`Antes · ${pie}`} aria-label={`Ampliar las fotos: ${pie}`}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <span hidden data-visor={gD} data-visor-alt={d.alt} data-visor-pie={`Después · ${pie}`}></span>
+    </div>
+    <figcaption>{pie}</figcaption>
+  </figure>
+) : (
+  <figure class={`d-ad d-ad--par ${cls}`} data-visor-grupo>
+    <div class:list={['d-ad-par', { 'is-apilado': ancha }]}>
+      <div class="d-ad-lado d-foto" style={`aspect-ratio:${prop}`}><Ampliable id={antes} pie={`Antes · ${pie}`} sizes={sizes} widths={[400, 700, 1000]} /><span class="d-ad-tag d-ad-tag--a" aria-hidden="true">Antes</span></div>
+      <div class="d-ad-lado d-foto" style={`aspect-ratio:${prop}`}><Ampliable id={despues} pie={`Después · ${pie}`} sizes={sizes} widths={[400, 700, 1000]} /><span class="d-ad-tag d-ad-tag--d" aria-hidden="true">Después</span></div>
+    </div>
+    <figcaption>{pie}</figcaption>
+  </figure>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ad]').forEach((fig) => {
+    const r = fig.querySelector<HTMLInputElement>('[data-ad-rango]');
+    if (!r) return;
+    const poner = () => {
+      const v = Number(r.value);
+      fig.style.setProperty('--ad', `${v}%`);
+      r.setAttribute('aria-valuetext', v <= 5 ? 'Sólo después' : v >= 95 ? 'Sólo antes' : `${v}% antes, ${100 - v}% después`);
+    };
+    r.addEventListener('input', poner);
+    poner();
+    fig.classList.add('is-listo');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { fig.classList.add('is-visto'); io.disconnect(); } }, { threshold: 0.6 });
+      io.observe(fig);
+    }
+  });
+</script>
+
+<style>
+  .d-ad { margin: 0; }
+  .d-ad figcaption { margin-top: var(--s-2); font-size: var(--t-sm); line-height: 1.4; color: var(--ink); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
+  .d-ad-tag { position: absolute; top: .6rem; z-index: 2; padding: .2em .7em; border-radius: 999px; font-size: var(--t-xs); font-weight: 600; letter-spacing: .02em; pointer-events: none; }
+  .d-ad-tag--a { left: .6rem; background: rgba(46, 29, 40, .72); color: #fffdfd; }
+  .d-ad-tag--d { right: .6rem; background: rgba(255, 253, 253, .92); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(197, 157, 82, .5); }
+
+  /* Deslizador */
+  .d-ad-marco { --ad: 50%; position: relative; overflow: hidden; border-radius: var(--d-radius); background: var(--d-petalo); touch-action: pan-y; }
+  .d-ad--desl { --ad: 50%; }
+  .d-ad-marco :global(picture), .d-ad-marco :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .d-ad-despues { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--ad)); }
+  .d-ad-linea { position: absolute; top: 0; bottom: 0; left: var(--ad); width: 2px; margin-left: -1px; background: #fffdfd; box-shadow: 0 0 0 1px rgba(46, 29, 40, .15); pointer-events: none; z-index: 2; }
+  .d-ad-tirador { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; background: #fffdfd; color: var(--d-ciruela); box-shadow: 0 6px 18px -6px rgba(46, 29, 40, .55), inset 0 0 0 1px rgba(197, 157, 82, .6); transition: transform .2s var(--ease); }
+  .d-ad-rango { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+  .d-ad-rango::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 100vh; }
+  .d-ad-rango::-moz-range-thumb { width: 48px; height: 100vh; border: 0; }
+  .d-ad-marco:has(.d-ad-rango:focus-visible) .d-ad-tirador { outline: 2px solid var(--d-oro-hondo); outline-offset: 3px; }
+  .d-ad-marco:hover .d-ad-tirador, .d-ad-marco:active .d-ad-tirador { transform: scale(1.06); }
+  .d-ad-zoom { position: absolute; right: .6rem; bottom: .6rem; z-index: 4; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 253, 253, .9); color: var(--ink); cursor: zoom-in; }
+  .d-ad-zoom:focus-visible { outline: 2px solid var(--d-oro-hondo); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Una sola insinuación del gesto al entrar en pantalla */
+    .d-ad.is-listo.is-visto .d-ad-tirador { animation: d-ad-pista 1.4s var(--ease) .3s 1 both; }
+    @keyframes d-ad-pista { 30% { transform: translateX(-6px); } 60% { transform: translateX(6px); } }
+  }
+
+  /* Par enfrentado */
+  .d-ad-par { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: var(--d-radius); overflow: hidden; }
+  .d-ad-lado { position: relative; border-radius: 0; }
+  .d-ad-par.is-apilado { grid-template-columns: 1fr; }
+</style>

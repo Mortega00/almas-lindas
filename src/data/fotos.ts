@@ -7,9 +7,14 @@ import type { ImageMetadata } from 'astro';
 
 const reales = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
 const editoriales = import.meta.glob<{ default: ImageMetadata }>('../assets/editorial/*.jpg', { eager: true });
+/**
+ * Comparaciones de cejas y labios (src/assets/resultados/). La carpeta NO se versiona hasta confirmar que los archivos
+ * recibidos son las fotos originales, sin procesar con IA: sin la carpeta, estas fotos simplemente no aparecen.
+ */
+const resultados = import.meta.glob<{ default: ImageMetadata }>('../assets/resultados/*.jpg', { eager: true });
 
 export interface Credito { autor: string; url: string }
-interface Def { alt: string; ilustrativa?: Credito }
+interface Def { alt: string; ilustrativa?: Credito; verificar?: true }
 
 const unsplash = (autor: string, id: string): Credito => ({ autor, url: `https://unsplash.com/photos/${id}` });
 
@@ -36,6 +41,24 @@ export const defs = {
   'colorimetria-barberia-platinado': { alt: 'Corte masculino corto con reflejos platinados realizado en Almas Lindas, visto de costado' },
   'tratamientos-capilares-resultado-lacio': { alt: 'Cabello largo, lacio y brillante en tono castaño rojizo, resultado del taller de tratamientos capilares' },
   'alisado-fotonico-equipo-salon': { alt: 'Equipo de alisado fotónico con luz azul sobre el cabello, sostenido con guantes, en nuestro salón' },
+  'capilar-alisado-antes': { alt: 'Antes: cabello largo, ondulado y con frizz, sobre la capa del salón' },
+  'capilar-alisado-despues': { alt: 'Después: el mismo cabello, lacio y con brillo, en nuestro salón' },
+  'capilar-resultado-lacio-oscuro': { alt: 'Cabello oscuro, lacio y con mucho brillo, terminado en nuestro salón' },
+  'capilar-resultado-castano-brillo': { alt: 'Cabello largo castaño, lacio y brillante, terminado en nuestro salón' },
+  'facial-aparatologia-gabinete': { alt: 'Tratamiento facial con aparatología en nuestro gabinete: cabezal sobre la frente, con guantes' },
+  'peluqueria-corte-modelos': { alt: 'Alumnos cortando el cabello a modelos bajo el cartel luminoso de Almas Lindas, con la docente al lado' },
+  'peluqueria-practica-modelo': { alt: 'Alumna trabajando el cabello de una modelo durante una práctica de peluquería' },
+  'peluqueria-lavado-tecnica': { alt: 'Enjuague en el lavacabezas durante una técnica de color, con guantes' },
+  // Comparaciones (se muestran sólo si existe src/assets/resultados/)
+  'cejas-1-antes': { alt: 'Cejas antes del tratamiento', verificar: true },
+  'cejas-1-despues': { alt: 'Las mismas cejas después: peinadas, definidas y con más presencia', verificar: true },
+  'cejas-2-antes': { alt: 'Cejas antes del tratamiento', verificar: true },
+  'cejas-2-despues': { alt: 'Las mismas cejas después: peinadas hacia arriba y definidas', verificar: true },
+  'cejas-3-antes': { alt: 'Cejas antes del tratamiento', verificar: true },
+  'cejas-3-despues': { alt: 'Las mismas cejas después: peinadas, prolijas y con forma', verificar: true },
+  'cejas-laminado-detalle': { alt: 'Cejas peinadas y fijadas, vistas de cerca sobre la camilla', verificar: true },
+  'labios-antes': { alt: 'Labios antes del tratamiento', verificar: true },
+  'labios-despues': { alt: 'Los mismos labios después: más hidratados y con brillo', verificar: true },
   'fachada-saenz-114': { alt: 'Frente de Almas Lindas en Sáenz 114, con el cartel de cursos y talleres avalados' },
   // Ilustrativas (Unsplash)
   'facial-brocha': { alt: 'Esteticista aplicando una máscara facial con pincel', ilustrativa: unsplash('Kimia Kazemi', 'Xxs9WvkUPLo') },
@@ -53,10 +76,17 @@ export interface Foto { id: FotoId; src: ImageMetadata; alt: string; ilustrativa
 
 export function foto(id: FotoId): Foto {
   const d: Def = defs[id];
-  const mod = d.ilustrativa ? editoriales[`../assets/editorial/${id}.jpg`] : reales[`../assets/fotos/${id}.jpg`];
+  const mod = d.ilustrativa ? editoriales[`../assets/editorial/${id}.jpg`] : d.verificar ? resultados[`../assets/resultados/${id}.jpg`] : reales[`../assets/fotos/${id}.jpg`];
   if (!mod) throw new Error(`Foto inexistente: ${id}`);
   return { id, src: mod.default, alt: d.alt, ilustrativa: d.ilustrativa };
 }
+
+/** ¿Está disponible esta foto en este build? (las comparaciones pendientes de verificar pueden faltar) */
+export const hay = (id: FotoId): boolean => {
+  const d: Def = defs[id];
+  if (d.ilustrativa) return Boolean(editoriales[`../assets/editorial/${id}.jpg`]);
+  return Boolean(d.verificar ? resultados[`../assets/resultados/${id}.jpg`] : reales[`../assets/fotos/${id}.jpg`]);
+};
 
 /** Foto de cada capacitación (las que no tienen foto propia usan una ilustrativa rotulada). */
 const porCapacitacion: Record<string, FotoId> = {
@@ -81,4 +111,16 @@ export const fotoCategoria: Record<string, FotoId> = {
   capilar: 'servicio-capilar-resultado',
   labios: 'labios',
   corporal: 'corporal',
+};
+
+/** Sólo opción D (las otras propuestas no cambian): fotos propias de Peluquería y del área facial. */
+const porCapacitacionD: Record<string, FotoId> = {
+  'peluqueria-integral-profesional': 'peluqueria-practica-modelo',
+  'peluqueria-integral-intensivo': 'peluqueria-lavado-tecnica',
+};
+export const fotoDeD = (slug: string): FotoId => porCapacitacionD[slug] ?? fotoDe(slug);
+export const fotoCategoriaD: Record<string, FotoId> = {
+  ...fotoCategoria,
+  facial: 'facial-aparatologia-gabinete',
+  cejas: hay('cejas-laminado-detalle') ? 'cejas-laminado-detalle' : 'servicio-cejas-perfilado',
 };

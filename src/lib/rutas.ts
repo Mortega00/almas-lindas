@@ -12,6 +12,7 @@ export const rutasOp = (op: Op) => ({
   gaby: u(`/opcion${op}/nosotros/`),
   trabajos: u(`/opcion${op}/#trabajos`),
   contacto: u(`/opcion${op}/#visita`),
+  legal: (slug: string) => u(`/opcion${op}/${slug}/`),
 });
 /** Propuestas anteriores, disponibles como referencia */
 export const opciones: { op: Op; nombre: string; titulo: string; bajada: string }[] = [

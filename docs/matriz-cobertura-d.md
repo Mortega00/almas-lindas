@@ -39,15 +39,15 @@ Todas las capacitaciones son presenciales, en el salón.
 
 | Programa | Programa | Certificación | Foto | Video |
 | --- | --- | --- | --- | --- |
-| Peluquería Integral Profesional | 11 módulos | Cámara Argentina | practica-peluqueria-salon (real) | — |
-| Peluquería Integral — Intensivo | 11 módulos | Cámara Argentina (**96 h o 108 h**) | practica-guiada-docente-color (real) | — |
+| Peluquería Integral Profesional | 11 módulos | Cámara Argentina | peluqueria-practica-modelo (real, desde 18/12) | — |
+| Peluquería Integral — Intensivo | 11 módulos | Cámara Argentina (**96 h o 108 h**) | peluqueria-lavado-tecnica (real, desde 18/12) | — |
 | Barbería Nivel 1 | 4 bloques | Cámara Argentina, con las 8 clases completas | barberia-practica-dos-alumnos (real) | — |
 | Colorimetría Inicial | 3 bloques | Cámara Argentina (**nombre institucional**) | colorimetria-clase-teorica-estrella (real, grupal) | — |
 | Máster en Colorimetría Avanzada | 11 módulos | Cámara Argentina, con la evaluación final (**docente actual**) | colorimetria-formula-balanza (fotograma real) | Fórmula con balanza |
 | **Colorimetría para Barberos** | 4 módulos completos | Cámara Argentina, con el examen final | colorimetria-barberia-platinado (real) | — |
 | Cosmetología Inicial | 4 bloques | Cámara Argentina | facial-gabinete (ilustrativa) | — |
 | Manicuría Inicial | 6 módulos | Sin mencionar la Cámara (**aval a confirmar**) | manicuria (ilustrativa) | — |
-| Taller de Tratamientos Capilares | 4 módulos | Cámara Argentina | tratamientos-capilares-resultado-lacio (real) | — |
+| Taller de Tratamientos Capilares | 4 módulos | Cámara Argentina | tratamientos-capilares-resultado-lacio (real, completa) + resultados capilares y comparación antes/después | — |
 | Taller de Alisado Fotónico Láser | 2 bloques | Cámara Argentina, según el programa | alisado-fotonico-aplicacion (fotograma real) + alisado-fotonico-equipo-salon | Aplicación con luz |
 | Taller de Cejas | 2 bloques | Cámara Argentina | servicio-cejas-laminado (real, baja resolución) | — |
 

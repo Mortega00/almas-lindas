@@ -1,35 +1,27 @@
 ---
 /**
- * Trabajos en dos carriles: resultados de tratamientos y prácticas de formación.
- * Un selector discreto (pestañas accesibles) muestra un carril por vez. Sin JS se ven los dos, uno debajo del otro.
- * Cada foto lleva un pie breve y propio; no se repiten rótulos genéricos.
- * `modo="breve"` (inicio): tres fotos por carril y enlace a la galería completa de Nosotros.
+ * «Trabajos y prácticas» en dos categorías (src/data/trabajos.ts):
+ * Resultados (lo que hacemos y logramos) y Momentos (cómo lo vivimos y aprendemos).
+ * Un selector discreto (pestañas accesibles) muestra una categoría por vez; sin JS se ven las dos, una debajo de otra.
+ * Cada categoría es un grupo del visor: se recorre completa, en círculo, sin cerrarlo.
+ * `modo="breve"` (inicio): tres trabajos por categoría y enlace a la galería completa de Nosotros.
  */
 import Ampliable from './Ampliable.astro';
+import AntesDespues from './AntesDespues.astro';
 import Icon from '../Icon.astro';
-import { foto, type FotoId } from '../../data/fotos';
-interface Item { id: FotoId; t: string; position?: string }
-interface Props { id: string; titulo: string; intro: string; modo?: 'breve' | 'completo'; masHref?: string; nivel?: 'h1' | 'h2' }
+import { foto } from '../../data/fotos';
+import { resultados, momentos, type ItemTrabajo } from '../../data/trabajos';
+interface Props { id: string; titulo: string; intro: string; modo?: 'breve' | 'completo'; masHref?: string }
 const { id, titulo, intro, modo = 'completo', masHref } = Astro.props;
-
-const resultados: Item[] = [
-  { id: 'servicio-capilar-resultado', t: 'Tratamiento capilar con terminación lacia', position: '50% 35%' },
-  { id: 'servicio-cejas-laminado', t: 'Laminado de cejas' },
-  { id: 'servicio-cejas-perfilado', t: 'Diseño y perfilado de cejas' },
-];
-const practicas: Item[] = [
-  { id: 'barberia-fade-terminacion', t: 'Degradado terminado en la práctica de barbería', position: '50% 30%' },
-  { id: 'colorimetria-clase-teorica-estrella', t: 'Clase de teoría del color, con el círculo cromático' },
-  { id: 'tratamientos-capilares-resultado-lacio', t: 'Taller de tratamientos capilares: cabello largo y lacio', position: '50% 40%' },
-  { id: 'barberia-practica-dos-alumnos', t: 'Práctica de barbería con modelos' },
-  { id: 'practica-peluqueria-salon', t: 'Docente y alumna trabajando juntas un peinado' },
-  { id: 'colorimetria-apuntes-colores-frios', t: 'Apuntes de colorimetría: colores fríos' },
-];
+const breve = modo === 'breve';
+const elegir = (xs: ItemTrabajo[]) => (breve ? [...xs.filter((x) => x.inicio), ...xs.filter((x) => !x.inicio)].slice(0, 3) : xs);
 const carriles = [
-  { k: 'resultados', t: 'Resultados de tratamientos', d: 'Servicios realizados a clientas en nuestro salón.', items: resultados },
-  { k: 'practicas', t: 'Prácticas de formación', d: 'Clases y prácticas con modelos, junto a las docentes.', items: modo === 'breve' ? practicas.slice(0, 3) : practicas },
+  { k: 'resultados', t: 'Resultados', d: 'Trabajos terminados en nuestro salón, en tratamientos y en las prácticas de los cursos.', items: elegir(resultados) },
+  { k: 'momentos', t: 'Momentos', d: 'Así se vive una clase en Almas Lindas: práctica con modelos y una docente al lado.', items: elegir(momentos) },
 ];
-const prop = (x: FotoId) => { const s = foto(x).src; return `${s.width} / ${s.height}`; };
+const prop = (x: ItemTrabajo) => { const s = foto(x.tipo === 'foto' ? x.id : x.antes).src; return `${s.width} / ${s.height}`; };
+const ancha = (x: ItemTrabajo) => { if (x.tipo !== 'comparacion') return false; const s = foto(x.antes).src; return s.width / s.height > 1.4; };
+const sizes = breve ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 960px) 30vw, (min-width: 600px) 50vw, 92vw';
 ---
 <section class={`d-sec d-tj d-tj--${modo}`} id="trabajos" aria-labelledby={`${id}-t`} data-tj>
   <div class="wrap">
@@ -38,25 +30,30 @@ const prop = (x: FotoId) => { const s = foto(x).src; return `${s.width} / ${s.he
       <p>{intro}</p>
     </div>
     <div class="d-tj-sel" role="tablist" aria-label="Elegí qué ver" data-tj-sel hidden>
+      <span class="d-tj-ind" aria-hidden="true"></span>
       {carriles.map((c, i) => (
-        <button type="button" role="tab" id={`${id}-tab-${c.k}`} aria-controls={`${id}-p-${c.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.t.split(' ')[0]}<span class="d-tj-l"> {c.t.split(' ').slice(1).join(' ')}</span></button>
+        <button type="button" role="tab" id={`${id}-tab-${c.k}`} aria-controls={`${id}-p-${c.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.t}</button>
       ))}
     </div>
-    {carriles.map((c, i) => (
+    {carriles.map((c) => (
       <div class="d-tj-panel" id={`${id}-p-${c.k}`} role="tabpanel" aria-labelledby={`${id}-tab-${c.k}`} data-tj-panel>
         <div class="d-tj-cab">
           <h3 class="d-h3">{c.t}</h3>
           <p>{c.d}</p>
         </div>
-        <ul class={`d-tj-grid d-tj-grid--${c.k}`}>
+        <ul class={`d-tj-grid d-tj-grid--${c.k}`} data-visor-grupo>
           {c.items.map((x, j) => (
-            <li data-r="up" style={`--i:${j % 3}`}>
-              <figure>
-                <div class="d-foto" style={modo === 'completo' && c.k !== 'resultados' ? `aspect-ratio:${prop(x.id)}` : undefined}>
-                  <Ampliable id={x.id} pie={x.t} sizes={modo === 'breve' ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 960px) 30vw, 50vw'} widths={[400, 700]} position={x.position} />
-                </div>
-                <figcaption>{x.t}</figcaption>
-              </figure>
+            <li class:list={[{ 'd-tj-ancha': !breve && ancha(x) }]} data-r="up" style={`--i:${j % 3}`}>
+              {x.tipo === 'comparacion' ? (
+                <AntesDespues antes={x.antes} despues={x.despues} pie={x.t} modo={x.modo} sizes={sizes} />
+              ) : (
+                <figure>
+                  <div class="d-foto" style={!breve ? `aspect-ratio:${prop(x)}` : undefined}>
+                    <Ampliable id={x.id} pie={x.t} sizes={sizes} widths={[400, 700]} position={x.position} />
+                  </div>
+                  <figcaption>{x.t}</figcaption>
+                </figure>
+              )}
             </li>
           ))}
         </ul>
@@ -76,9 +73,21 @@ const prop = (x: FotoId) => { const s = foto(x).src; return `${s.width} / ${s.he
     if (!sel || tabs.length < 2) return;
     sel.hidden = false;
     sec.classList.add('is-tabs');
+    const ind = sel.querySelector<HTMLElement>('.d-tj-ind');
+    const marcar = (t: HTMLElement) => { if (ind) { ind.style.width = `${t.offsetWidth}px`; ind.style.transform = `translateX(${t.offsetLeft - 4}px)`; } };
+    let primera = true;
     const ir = (i: number, foco = false) => {
       tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
-      panels.forEach((p, j) => { p.hidden = i !== j; });
+      panels.forEach((p, j) => {
+        p.hidden = i !== j;
+        if (i === j && !primera) {
+          // Al cambiar de categoría el contenido entra junto, con un fundido corto (no espera al desplazamiento)
+          p.querySelectorAll('[data-r]').forEach((el) => el.classList.add('in'));
+          p.classList.remove('is-entra'); void p.offsetWidth; p.classList.add('is-entra');
+        }
+      });
+      marcar(tabs[i]);
+      primera = false;
       if (foco) tabs[i].focus();
     };
     tabs.forEach((t, i) => {
@@ -91,40 +100,49 @@ const prop = (x: FotoId) => { const s = foto(x).src; return `${s.width} / ${s.he
       });
     });
     ir(0);
+    addEventListener('resize', () => marcar(tabs.find((t) => t.getAttribute('aria-selected') === 'true')!));
+    requestAnimationFrame(() => sec.classList.add('is-anim'));
   });
 </script>
 
 <style>
   .d-tj { background: var(--d-porcelana); scroll-margin-top: var(--header-h); }
-  .d-tj-sel { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: var(--s-6); border-radius: 999px; background: #fffdfd; box-shadow: inset 0 0 0 1px rgba(197, 157, 82, .35); max-width: 100%; }
+  .d-tj-sel { position: relative; display: inline-flex; padding: 4px; margin-bottom: var(--s-6); border-radius: 999px; background: #fffdfd; box-shadow: inset 0 0 0 1px rgba(197, 157, 82, .35); max-width: 100%; }
   .d-tj-sel[hidden] { display: none; }
-  .d-tj-sel button { min-height: 44px; padding: 0 1.15em; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: var(--t-sm); font-weight: 600; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease); }
+  /* Indicador que se desliza entre las dos categorías */
+  .d-tj-ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 0; border-radius: 999px; background: var(--d-ciruela); box-shadow: inset 0 -2px 0 var(--d-oro-vivo); }
+  .d-tj.is-anim .d-tj-ind { transition: transform .4s var(--ease), width .4s var(--ease); }
+  .d-tj-sel button { position: relative; z-index: 1; min-height: 44px; min-width: 7.5em; padding: 0 1.3em; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: var(--t-sm); font-weight: 600; cursor: pointer; transition: color .3s var(--ease); }
   .d-tj-sel button:hover { color: var(--ink); }
-  .d-tj-sel button[aria-selected='true'] { background: var(--d-ciruela); color: #fffdfd; box-shadow: inset 0 -2px 0 var(--d-oro-vivo); }
+  .d-tj-sel button[aria-selected='true'] { color: #fffdfd; }
   .d-tj-sel button:focus-visible { outline: 2px solid var(--d-oro-vivo); outline-offset: 2px; }
   .d-tj-panel + .d-tj-panel { margin-top: var(--s-7); }
   .d-tj.is-tabs .d-tj-panel + .d-tj-panel { margin-top: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .d-tj-panel.is-entra { animation: d-tj-entra .5s var(--ease) both; }
+    @keyframes d-tj-entra { from { opacity: 0; transform: translateY(8px); } }
+  }
   .d-tj-cab { display: grid; gap: var(--s-1); margin-bottom: var(--s-5); }
   .d-tj-cab .d-h3 { margin: 0; font-size: var(--t-xl); }
-  .d-tj-cab p { margin: 0; font-size: var(--t-sm); color: var(--muted); }
-  /* Con pestañas el título del carril lo da la pestaña: queda sólo la descripción. */
+  .d-tj-cab p { margin: 0; font-size: var(--t-sm); color: var(--muted); max-width: 60ch; }
   .d-tj.is-tabs .d-tj-cab .d-h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .d-tj-grid { list-style: none; margin: 0; padding: 0; }
   .d-tj-grid figure { margin: 0; }
   .d-tj-grid .d-foto { background: var(--d-petalo); }
-  .d-tj-grid figcaption { margin-top: var(--s-2); font-size: var(--t-sm); line-height: 1.4; color: var(--ink); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
+  .d-tj-grid figure > figcaption { margin-top: var(--s-2); font-size: var(--t-sm); line-height: 1.4; color: var(--ink); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
   .d-tj-mas { margin-top: var(--s-6); }
 
-  /* Inicio (y resultados, que son tres): carril horizontal en celular, tres columnas desde tableta. */
-  .d-tj--breve .d-tj-grid, .d-tj-grid--resultados { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--s-2); scrollbar-width: thin; }
-  .d-tj--breve .d-tj-grid li, .d-tj-grid--resultados li { scroll-snap-align: start; }
-  .d-tj--breve .d-foto, .d-tj-grid--resultados .d-foto { aspect-ratio: 4 / 5; }
+  /* Inicio: carril horizontal en celular, tres columnas desde tableta, todo con la misma proporción. */
+  .d-tj--breve .d-tj-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s-2); scrollbar-width: thin; }
+  .d-tj--breve .d-tj-grid li { scroll-snap-align: start; }
+  .d-tj--breve .d-foto, .d-tj--breve :global(.d-ad-marco) { aspect-ratio: 4 / 5 !important; }
   @media (min-width: 720px) {
-    .d-tj--breve .d-tj-grid, .d-tj-grid--resultados { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; gap: clamp(1rem, .2rem + 2vw, 2rem); }
+    .d-tj--breve .d-tj-grid { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; gap: clamp(1rem, .2rem + 2vw, 2rem); }
   }
-  /* Completo: mampostería de 2 / 3 columnas con la proporción real de cada foto. */
-  .d-tj--completo .d-tj-grid:not(.d-tj-grid--resultados) { columns: 2; column-gap: var(--s-4); }
-  .d-tj--completo .d-tj-grid li { break-inside: avoid; margin-bottom: var(--s-5); }
-  @media (min-width: 960px) { .d-tj--completo .d-tj-grid:not(.d-tj-grid--resultados) { columns: 3; column-gap: var(--s-6); } }
-  @media (max-width: 519px) { .d-tj-l { display: none; } .d-tj-sel button { padding: 0 1.1em; } }
+  /* Completo: grilla de 1 / 2 / 3 columnas con la proporción real de cada foto. */
+  .d-tj--completo .d-tj-grid { display: grid; grid-template-columns: 1fr; grid-auto-flow: dense; gap: var(--s-5); align-items: start; }
+  @media (min-width: 600px) { .d-tj--completo .d-tj-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s-6) var(--s-4); } }
+  @media (min-width: 960px) { .d-tj--completo .d-tj-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s-7) var(--s-6); } }
+  /* Las comparaciones apaisadas (cejas, labios) ocupan dos columnas para que se aprecie el detalle */
+  @media (min-width: 600px) { .d-tj-ancha { grid-column: span 2; } }
 </style>

@@ -16,8 +16,9 @@ const img = (n: string) => {
 export interface FotoHero { clave: string; alt: string; esc: ImageMetadata; cel: ImageMetadata; posEsc?: string; posCel?: string }
 
 export const fotosHero: FotoHero[] = [
-  { clave: '1-formacion', alt: 'Alumnas trabajando sobre modelos frente a los espejos redondos del salón', esc: img('1-formacion-esc'), cel: img('1-formacion-cel'), posEsc: '62% 12%', posCel: '50% 0%' },
+  { clave: '1-clase', alt: 'Alumnas y alumnos cortando el cabello a modelos bajo el cartel luminoso de Almas Lindas', esc: img('1-clase-esc'), cel: img('1-clase-cel'), posEsc: '70% 30%', posCel: '40% 20%' },
   { clave: '2-alisado', alt: 'Aplicación del alisado fotónico con el equipo de luz y guantes, en el salón', esc: img('2-alisado-esc'), cel: img('2-alisado-cel'), posEsc: '70% 40%', posCel: '50% 20%' },
-  { clave: '3-salon', alt: 'Nuestro salón: ventanal a la calle, puestos de trabajo y el cartel luminoso de Almas Lindas', esc: img('3-salon-esc'), cel: img('3-salon-cel'), posEsc: '70% 30%', posCel: '50% 10%' },
-  { clave: '4-peluqueria', alt: 'Docente y alumna trabajando juntas el cabello de una modelo', esc: img('4-peluqueria-esc'), cel: img('4-peluqueria-cel'), posEsc: '70% 20%', posCel: '50% 0%' },
+  { clave: '3-barberia', alt: 'Práctica de barbería: docente y alumnos trabajando sobre modelos', esc: img('3-barberia-esc'), cel: img('3-barberia-cel'), posEsc: '80% 40%', posCel: '60% 40%' },
+  { clave: '4-color', alt: 'Clase de colorimetría: alumnas trabajando con el círculo cromático sobre la mesa', esc: img('4-color-esc'), cel: img('4-color-cel'), posEsc: '75% 55%', posCel: '50% 60%' },
+  { clave: '5-peluqueria', alt: 'Docente y alumna trabajando juntas el cabello de una modelo', esc: img('5-peluqueria-esc'), cel: img('5-peluqueria-cel'), posEsc: '70% 20%', posCel: '50% 0%' },
 ];

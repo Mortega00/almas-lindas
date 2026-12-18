@@ -7,8 +7,8 @@ import { getImage } from 'astro:assets';
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import Trabajos from './Trabajos.astro';
+import Resenas from './Resenas.astro';
 import { negocio } from '../../data/negocio';
-import { resenasPublicas, resenasFuente } from '../../data/resenas';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 import { foto } from '../../data/fotos';
@@ -31,15 +31,11 @@ const estetica = [
   { t: 'Labios', href: `${r.tratamientos}#labios` },
   { t: 'Corporal', href: `${r.tratamientos}#corporal` },
 ];
+// La home orienta: sólo los dos accesos principales. Especialidades y filtros viven en la página de formación.
 const formacion = [
   { t: 'Cursos', href: `${r.formacion}?tipo=curso` },
   { t: 'Talleres', href: `${r.formacion}?tipo=taller` },
-  { t: 'Peluquería', href: `${r.formacion}?area=peluqueria` },
-  { t: 'Barbería', href: `${r.formacion}?area=barberia` },
-  { t: 'Colorimetría', href: `${r.formacion}?area=color` },
-  { t: 'Estética', href: `${r.formacion}?area=estetica` },
 ];
-const cita = resenasPublicas[0];
 ---
 <section class="d-hero" aria-labelledby="d-hero-t">
   <div class="d-hero-fotos" data-hero-fotos>
@@ -57,13 +53,13 @@ const cita = resenasPublicas[0];
   <div class="d-hero-velo" aria-hidden="true"></div>
   <div class="wrap d-hero-txt">
     <h1 class="d-h1" id="d-hero-t">Estética y formación <em>profesional</em></h1>
-    <p class="d-lead">Tratamientos de estética y cursos con práctica real en nuestro salón de Lomas de Zamora.</p>
+    <p class="d-lead">Vení a cuidarte o a aprender un oficio con práctica real. Te esperamos en nuestro salón de Lomas de Zamora.</p>
     <div class="btn-row">
-      <a class="btn btn--claro" href={r.tratamientos}>Ver tratamientos</a>
+      <a class="btn btn--claro" href={r.tratamientos}>Conocé los tratamientos</a>
       <a class="btn btn--velo" href={r.formacion}>Cursos y talleres</a>
     </div>
   </div>
-  <button type="button" class="d-hero-pausa" data-hero-pausa hidden aria-pressed="false">
+  <button type="button" class="d-hero-pausa" data-hero-pausa hidden aria-pressed="false" aria-label="Pausar el cambio de fotos">
     <span class="d-hero-pausa-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path class="i-pausa" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-play" d="M5.5 3.5v9l7-4.5z" fill="currentColor"/></svg></span>
     <span class="d-hero-pausa-t" data-hero-pausa-t>Pausar fotos</span>
   </button>
@@ -90,7 +86,7 @@ const cita = resenasPublicas[0];
   <div class="wrap">
     <div class="d-head d-head--split" data-r="up">
       <h2 class="d-h2" id="d-caminos-t">¿Qué estás <em>buscando</em>?</h2>
-      <p>Un tratamiento para vos o una formación para tu oficio. Elegí por dónde empezar.</p>
+      <p>Tanto si venís por un tratamiento como si querés empezar a formarte, te acompañamos. Elegí por dónde empezar.</p>
     </div>
     <div class="d-caminos-grid">
       <article class="d-camino">
@@ -100,7 +96,7 @@ const cita = resenasPublicas[0];
         <div class="d-camino-txt" data-r="up">
           <p class="d-eyebrow">Estética</p>
           <h3 class="d-h3"><a href={r.tratamientos}>Un tratamiento</a></h3>
-          <p>Faciales, cejas, capilares, labios y corporales, en gabinete y con productos profesionales.</p>
+          <p>Faciales, cejas, capilares, labios y corporales. Te recibimos en nuestro gabinete, con productos profesionales.</p>
           <ul class="d-sub">
             {estetica.map((x) => (<li><a href={x.href}>{x.t}<Icon name="arrow" /></a></li>))}
           </ul>
@@ -112,9 +108,9 @@ const cita = resenasPublicas[0];
         </a>
         <div class="d-camino-txt" data-r="up">
           <p class="d-eyebrow">Formación</p>
-          <h3 class="d-h3"><a href={r.formacion}>Formarme</a></h3>
-          <p>Cursos para aprender un oficio y talleres para sumar una técnica, con práctica real en nuestro salón.</p>
-          <ul class="d-sub">
+          <h3 class="d-h3"><a href={r.formacion}>Cursos y talleres</a></h3>
+          <p>Aprendé un oficio de punta a punta o sumá una técnica nueva. Practicás con modelos desde las primeras clases.</p>
+          <ul class="d-sub d-sub--dos">
             {formacion.map((x) => (<li><a href={x.href}>{x.t}<Icon name="arrow" /></a></li>))}
           </ul>
         </div>
@@ -123,7 +119,7 @@ const cita = resenasPublicas[0];
   </div>
 </section>
 
-<Trabajos id="d-trab" modo="breve" titulo="Hecho en <em>Almas Lindas</em>" intro="Resultados de nuestros tratamientos y momentos de nuestras clases, todos en el salón. Tocá una foto para verla más grande." masHref={`${r.gaby}#trabajos`} />
+<Trabajos id="d-trab" modo="breve" titulo="Trabajos y <em>prácticas</em>" intro="Lo que hacemos y cómo lo aprendemos, todo en nuestro salón. Tocá una foto para verla grande." masHref={`${r.gaby}#trabajos`} />
 
 <section class="d-sec d-gaby" aria-labelledby="d-gaby-t">
   <div class="wrap d-gaby-in">
@@ -132,25 +128,22 @@ const cita = resenasPublicas[0];
       <figcaption class="d-pie">Nuestro salón durante una clase práctica</figcaption>
     </figure>
     <div class="d-gaby-txt" data-r="up">
-      <p class="d-eyebrow">El centro</p>
-      <h2 class="d-h2" id="d-gaby-t">Estética y formación en un <em>mismo espacio</em></h2>
-      <p class="d-lead">En nuestro salón conviven los tratamientos y las clases: las mismas herramientas, los mismos productos y la misma forma de trabajar. {negocio.gaby.nombre}, directora y docente, está al frente del centro y te acompañamos desde la primera consulta.</p>
-      {cita && (
-        <blockquote class="d-cita">
-          <p>«{cita.texto}»</p>
-          <footer>{cita.autor} · <a href={resenasFuente} target="_blank" rel="noopener">opinión publicada en Google</a></footer>
-        </blockquote>
-      )}
-      <a class="btn btn--linea" href={r.gaby}>Conocer el centro</a>
+      <p class="d-eyebrow">Almas Lindas</p>
+      <h2 class="d-h2" id="d-gaby-t">Un espacio <em>para vos</em></h2>
+      <p class="d-lead">En Almas Lindas te acompañamos, tanto si buscás un tratamiento como si querés aprender una profesión. Queremos que disfrutes de cada experiencia desde el primer día.</p>
+      <p class="d-gaby-mas">En el mismo salón atendemos y damos clases, con las mismas herramientas y los mismos productos.</p>
+      <a class="btn btn--linea" href={r.gaby}>Conocé a Gaby</a>
     </div>
   </div>
 </section>
+
+<Resenas id="d-res" />
 
 <section class="d-visita" id="visita" aria-labelledby="d-visita-t">
   <div class="wrap d-visita-in" data-r="up">
     <figure class="d-foto d-visita-foto"><Foto id="fachada-saenz-114" sizes="(min-width: 960px) 40vw, 100vw" widths={[480, 800, 1200, 1574]} /></figure>
     <div>
-      <p class="d-eyebrow">Visitanos</p>
+      <p class="d-eyebrow">Te esperamos</p>
       <h2 class="d-h2" id="d-visita-t">{negocio.direccion.calle}</h2>
       <p class="d-visita-dir">{negocio.direccion.entreCalles}.<br />{negocio.direccion.localidad}, {negocio.direccion.provincia}.</p>
     </div>
@@ -164,15 +157,19 @@ const cita = resenasPublicas[0];
 
 <script>
   /*
-   * Hero: fundido cruzado continuo entre las fotos (6,5 s cada una, 1,8 s de fundido) con un acercamiento muy leve.
-   * Sin indicadores ni flechas. Botón discreto para pausar (WCAG 2.2.2). Con movimiento reducido o sin JS queda la
-   * primera foto fija. Se detiene fuera de pantalla y con la pestaña oculta.
+   * Hero: fondo ambiental. Fundido cruzado entre las fotos (6,5 s cada una, 1,8 s de fundido) con un acercamiento muy leve.
+   * Sin indicadores, flechas ni controles a la vista. Accesibilidad (WCAG 2.2.2) sin controles invasivos:
+   * - no es un bucle eterno: después de tres vueltas descansa en la primera foto;
+   * - un botón de pausa que sólo aparece al llegar con el teclado (como un «saltar al contenido»);
+   * - con movimiento reducido o sin JS queda la primera foto fija;
+   * - se detiene fuera de pantalla y con la pestaña oculta.
    */
   const caja = document.querySelector<HTMLElement>('[data-hero-fotos]');
   const pausa = document.querySelector<HTMLButtonElement>('[data-hero-pausa]');
   const fotos = caja ? [...caja.querySelectorAll<HTMLElement>('.d-hero-media')] : [];
   if (caja && pausa && fotos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let i = 0, t = 0, enPantalla = true, pausado = false;
+    let i = 0, t = 0, enPantalla = true, pausado = false, pasos = 0;
+    const maxPasos = fotos.length * 3;
     const txt = pausa.querySelector('[data-hero-pausa-t]')!;
     const siguiente = () => {
       const prox = fotos[(i + 1) % fotos.length];
@@ -181,6 +178,8 @@ const cita = resenasPublicas[0];
       fotos[i].classList.remove('is-on');
       i = (i + 1) % fotos.length;
       prox.classList.add('is-on');
+      pasos++;
+      if (pasos >= maxPasos) { caja.classList.add('is-quieto'); pausa.hidden = true; return; }
       programar();
     };
     const programar = () => { clearTimeout(t); if (!pausado && enPantalla && !document.hidden) t = window.setTimeout(siguiente, 6500); };
@@ -191,6 +190,7 @@ const cita = resenasPublicas[0];
       pausado = !pausado;
       pausa.setAttribute('aria-pressed', String(pausado));
       txt.textContent = pausado ? 'Reanudar fotos' : 'Pausar fotos';
+      pausa.setAttribute('aria-label', pausado ? 'Reanudar el cambio de fotos' : 'Pausar el cambio de fotos');
       caja.classList.toggle('is-quieto', pausado);
       programar();
     });
@@ -255,6 +255,8 @@ const cita = resenasPublicas[0];
   /* Secundario: vidrio ciruela con filete dorado; se distingue de cualquier foto sin volverse un bloque de color */
   .btn--velo { --bg: rgba(46, 29, 40, .58); --fg: #fffdfd; --bd: rgba(232, 206, 150, .75); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
   .btn--velo:hover { --bg: rgba(46, 29, 40, .78); --bd: var(--d-oro-claro); }
+  /* Sólo se ve cuando recibe el foco del teclado */
+  .d-hero-pausa:not(:focus-visible) { clip-path: inset(50%); opacity: 0; pointer-events: none; }
   .d-hero-pausa { position: absolute; right: var(--gutter); bottom: var(--s-4); z-index: 2; display: inline-flex; align-items: center; gap: .5em; min-height: 40px; padding: 0 .9em 0 .5em; border: 0; border-radius: 999px; background: rgba(30, 18, 26, .42); color: rgba(255, 253, 253, .86); font: inherit; font-size: var(--t-xs); font-weight: 500; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s var(--ease), color .2s var(--ease); }
   .d-hero-pausa[hidden] { display: none; }
   .d-hero-pausa:hover { background: rgba(30, 18, 26, .7); color: #fff; }
@@ -268,8 +270,8 @@ const cita = resenasPublicas[0];
     .d-hero-pausa-ic { box-shadow: none; }
   }
   @media (max-width: 479px) {
-    .d-hero .btn-row { display: grid; grid-template-columns: 1fr 1fr; }
-    .d-hero .btn-row .btn { justify-content: center; padding-inline: .8em; white-space: nowrap; }
+    .d-hero .btn-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .d-hero .btn-row .btn { justify-content: center; padding-inline: .8em; white-space: normal; text-align: center; line-height: 1.2; }
   }
   @media (max-width: 359px) { .d-hero .btn-row { grid-template-columns: 1fr; } }
   @media (min-width: 700px) {
@@ -348,11 +350,7 @@ const cita = resenasPublicas[0];
   .d-gaby-foto { margin: 0; }
   .d-gaby-foto .d-foto { aspect-ratio: 4 / 3; }
   .d-gaby-txt .d-lead { margin-bottom: var(--s-6); }
-  .d-cita { margin: 0 0 var(--s-6); padding-left: var(--s-5); border-left: 2px solid var(--empolvado); }
-  .d-cita p { font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.4; color: var(--ink); margin-bottom: var(--s-2); }
-  .d-cita footer { font-size: var(--t-xs); color: var(--muted); }
-  .d-cita a { color: var(--muted); }
-  .d-cita a:hover { color: var(--magenta); }
+  .d-gaby-mas { color: var(--text); margin: calc(-1 * var(--s-3)) 0 var(--s-6); max-width: 46ch; }
   @media (min-width: 760px) {
     .d-gaby-in { grid-template-columns: 6fr 5fr; gap: clamp(2rem, -1rem + 6vw, 6.5rem); }
     .d-gaby-foto .d-foto { aspect-ratio: 5 / 6; }

@@ -13,3 +13,7 @@ _cliente/
 
 # Material preparado pero NO publicado (origen o autorización por confirmar). Queda sólo en local.
 preparado/
+
+# Comparaciones de cejas y labios: los archivos recibidos se llaman «Imagen de ChatGPT…» (1536 px, sin metadatos).
+# No se publican hasta confirmar que son las fotos originales, sin procesar con IA. Ver docs/pendientes-reunion-gabriela.md.
+src/assets/resultados/

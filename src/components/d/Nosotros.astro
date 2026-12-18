@@ -1,7 +1,7 @@
 ---
 /**
- * Opción D · Nosotros. La calidez de C con el sistema editorial de D. Presenta el centro y a Gaby como directora.
- * Sólo datos verificados, en primera persona del plural. El encabezado usa el retrato de Gaby provisto por el centro;
+ * Opción D · Nosotros. Contado desde adentro: Gaby se presenta en primera persona del singular y el espacio habla
+ * en plural (Almas Lindas). Sólo datos verificados: sin anécdotas, fechas ni motivaciones que Gaby no haya contado. El encabezado usa el retrato de Gaby provisto por el centro;
  * el local se presenta con la foto del frente y los videos de src/data/videos.ts (reproducción voluntaria).
  * Los trabajos se muestran en dos carriles (Trabajos.astro). Cada foto aparece una sola vez en la página.
  */
@@ -9,24 +9,26 @@ import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import Trabajos from './Trabajos.astro';
 import Video from './Video.astro';
+import Resenas from './Resenas.astro';
 import { negocio } from '../../data/negocio';
-import { resenasPublicas, resenasFuente } from '../../data/resenas';
 import { videosPublicados } from '../../data/videos';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 const r = rutasOp('D');
 const metodo = [
-  { t: 'Práctica desde el inicio', d: 'Aprendés en nuestro salón, con modelos y herramientas profesionales.' },
-  { t: 'Grupos reducidos', d: 'Cada programa tiene un cupo máximo para poder acompañar a cada alumna y alumno.' },
-  { t: 'Acompañamiento personalizado', d: 'Te damos material de estudio y te acompañamos durante todo el programa.' },
+  { t: 'Práctica desde el inicio', d: 'Aprendés en el salón, con modelos reales y herramientas profesionales, desde las primeras clases.' },
+  { t: 'Grupos reducidos', d: 'Cada programa tiene cupo máximo. Así podemos estar al lado de cada alumna y cada alumno.' },
+  { t: 'Te acompañamos', d: 'Te damos el material de estudio y respondemos tus dudas durante todo el programa.' },
   { t: 'Certificación avalada', d: `Según cada programa, por la ${negocio.certificadora}.` },
 ];
 ---
 <section class="d-n-hero">
   <div class="wrap d-n-hero-in">
     <div class="d-n-hero-txt">
-      <h1 class="d-h1">Conocé <em>Almas Lindas</em></h1>
-      <p class="d-lead">Somos un centro de estética y formación profesional en Lomas de Zamora. En nuestro salón conviven los tratamientos y las clases, con la misma forma de trabajar. {negocio.gaby.nombre}, directora y docente, está al frente del centro.</p>
+      <p class="d-eyebrow">Nosotros</p>
+      <h1 class="d-h1">Soy Gaby, y te doy la bienvenida a <em>Almas Lindas</em></h1>
+      <p class="d-lead">En nuestro salón vas a encontrar un espacio para cuidarte, aprender y crecer profesionalmente. Tanto si venís por un tratamiento como si querés empezar a formarte, estamos para acompañarte.</p>
+      <p class="d-n-hero-mas">Atendemos y enseñamos en el mismo lugar, con las mismas herramientas y los mismos productos. Lo que aprendés en clase es lo que hacemos todos los días.</p>
       <div class="btn-row">
         <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Escribinos</span></a>
         <a class="btn btn--ghost" href={r.formacion}>Ver cursos y talleres</a>
@@ -34,7 +36,7 @@ const metodo = [
     </div>
     <figure class="d-n-retrato">
       <div class="d-foto"><Foto id="gaby-coronel-retrato" sizes="(min-width: 960px) 34vw, 90vw" widths={[480, 800, 1122]} position="50% 30%" priority /></div>
-      <figcaption>{negocio.gaby.nombre}, directora y docente</figcaption>
+      <figcaption>{negocio.gaby.nombre}, directora y docente de Almas Lindas</figcaption>
     </figure>
   </div>
 </section>
@@ -42,7 +44,7 @@ const metodo = [
 <section class="d-sec d-n-metodo" aria-labelledby="d-n-met">
   <div class="wrap">
     <div class="d-head" data-r="up">
-      <h2 class="d-h2" id="d-n-met">Cómo <em>trabajamos</em></h2>
+      <h2 class="d-h2" id="d-n-met">Cómo te <em>acompañamos</em></h2>
     </div>
     <ol class="d-n-m-lista">
       {metodo.map((m, i) => (<li data-r="up" style={`--i:${i}`}><span class="d-num">{String(i + 1).padStart(2, '0')}</span><h3 class="d-h3">{m.t}</h3><p>{m.d}</p></li>))}
@@ -53,8 +55,8 @@ const metodo = [
 <section class="d-sec d-n-local" aria-labelledby="d-n-loc">
   <div class="wrap">
     <div class="d-head d-head--split" data-r="up">
-      <h2 class="d-h2" id="d-n-loc">Nuestro local en <em>{negocio.direccion.calle}</em></h2>
-      <p>Atendemos y damos clases en {negocio.direccion.calle}, {negocio.direccion.entreCalles}, {negocio.direccion.localidad}. Un mismo salón para los tratamientos y las clases: puestos de trabajo, espejos y luz natural.</p>
+      <h2 class="d-h2" id="d-n-loc">Nuestro salón en <em>{negocio.direccion.calle}</em></h2>
+      <p>Te esperamos en {negocio.direccion.calle}, {negocio.direccion.entreCalles}, {negocio.direccion.localidad}. Puestos de trabajo, espejos y luz natural: un lugar pensado para que te sientas a gusto, vengas a atenderte o a aprender.</p>
     </div>
     <div class={`d-n-local-in d-n-local-in--${videosPublicados.length}`}>
       <figure class="d-n-fachada" data-r="wipe">
@@ -64,30 +66,16 @@ const metodo = [
       {videosPublicados.map((v) => (
         <div class="d-n-video" data-r="up">
           <p class="d-n-video-t">{v.titulo}</p>
-          <Video src={v.src} poster={v.poster} pie={v.pie} ancho={v.ancho} alto={v.alto} sonido={v.sonido} etiqueta={v.etiqueta} />
+          <Video src={v.src} poster={v.poster} pie={v.pie} titulo={v.titulo} ancho={v.ancho} alto={v.alto} sonido={v.sonido} etiqueta={v.etiqueta} />
         </div>
       ))}
     </div>
   </div>
 </section>
 
-<Trabajos id="d-n-trab" titulo="Trabajos y <em>prácticas</em>" intro="Resultados de nuestros tratamientos y momentos de nuestras clases, todos en Almas Lindas. Tocá una foto para verla más grande." />
+<Trabajos id="d-n-trab" titulo="Trabajos y <em>prácticas</em>" intro="Resultados muestra lo que hacemos y logramos; Momentos, cómo lo vivimos y aprendemos. Todo en nuestro salón. Tocá una foto para verla grande y recorrer las demás." />
 
-{resenasPublicas.length > 0 && (
-  <section class="d-sec d-n-resenas" aria-labelledby="d-n-res">
-    <div class="wrap">
-      <div class="d-head" data-r="up">
-        <h2 class="d-h2" id="d-n-res">Lo que dicen <em>quienes cursaron</em></h2>
-      </div>
-      <ul>
-        {resenasPublicas.map((x, i) => (
-          <li data-r="up" style={`--i:${i}`}><blockquote><p>«{x.texto}»</p></blockquote><span>{x.autor} · {x.sobre}</span></li>
-        ))}
-      </ul>
-      <a class="link-arrow" href={resenasFuente} target="_blank" rel="noopener">Ver opiniones en Google <Icon name="arrow" /></a>
-    </div>
-  </section>
-)}
+<Resenas id="d-n-res" titulo="Lo que dicen <em>quienes cursaron</em>" />
 
 <section class="d-n-cta" id="visita" aria-labelledby="d-n-cta-t">
   <div class="wrap d-n-cta-in" data-r="up">
@@ -105,7 +93,8 @@ const metodo = [
 <style>
   .d-n-hero { background: linear-gradient(180deg, var(--paper) 0%, var(--d-crema) 100%); padding-block: var(--s-7) var(--s-8); }
   .d-n-hero-in { display: grid; gap: var(--s-7); align-items: center; }
-  .d-n-hero-txt .d-lead { margin-bottom: var(--s-6); }
+  .d-n-hero-txt .d-lead { margin-bottom: var(--s-4); }
+  .d-n-hero-mas { color: var(--text); max-width: 48ch; margin: 0 0 var(--s-6); }
   .d-n-retrato { margin: 0; max-width: 460px; }
   .d-n-retrato .d-foto { aspect-ratio: 4 / 5; border-radius: 999px 999px var(--d-radius-lg) var(--d-radius-lg); }
   .d-n-retrato figcaption { margin-top: var(--s-3); font-size: var(--t-sm); color: var(--muted); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
@@ -131,13 +120,6 @@ const metodo = [
   .d-n-m-lista p { margin: 0; font-size: var(--t-sm); }
   @media (min-width: 720px) { .d-n-m-lista { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .d-n-m-lista { grid-template-columns: repeat(4, 1fr); } }
-
-  .d-n-resenas ul { list-style: none; display: grid; gap: var(--s-6); margin-bottom: var(--s-6); }
-  .d-n-resenas blockquote { margin: 0; }
-  .d-n-resenas blockquote p { font-family: var(--f-display); font-style: italic; font-size: var(--t-h3); line-height: 1.35; color: var(--ink); margin-bottom: var(--s-3); }
-  .d-n-resenas li > span { font-size: var(--t-sm); color: var(--muted); }
-  .d-n-resenas li { padding-left: var(--s-5); border-left: 2px solid var(--empolvado); }
-  @media (min-width: 860px) { .d-n-resenas ul { grid-template-columns: 1fr 1fr; gap: var(--s-8); } }
 
   .d-n-cta { background: var(--d-petalo); padding-block: var(--s-8); scroll-margin-top: var(--header-h); }
   .d-n-cta-in { display: grid; gap: var(--s-5); align-items: end; }

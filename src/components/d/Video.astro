@@ -4,19 +4,19 @@
  * Nunca se reproduce solo. preload="none": no se descarga nada hasta que la persona toca «Reproducir».
  * Sin JS quedan los controles nativos del navegador.
  */
-interface Props { src: string; poster: string; pie: string; ancho: number; alto: number; etiqueta?: string; sonido?: boolean; class?: string }
-const { src, poster, pie, ancho, alto, etiqueta = 'Ver video', sonido = false, class: cls = '' } = Astro.props;
+interface Props { src: string; poster: string; pie: string; titulo?: string; ancho: number; alto: number; etiqueta?: string; sonido?: boolean; class?: string }
+const { src, poster, pie, titulo, ancho, alto, etiqueta = 'Ver video', sonido = false, class: cls = '' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <figure class={`d-video ${cls}`} data-video>
   <div class="d-video-marco" style={`aspect-ratio:${ancho} / ${alto}`}>
-    <video src={base + src} poster={base + poster} preload="none" playsinline controls width={ancho} height={alto} aria-label={pie} muted={!sonido}></video>
+    <video src={base + src} poster={base + poster} preload="none" playsinline controls width={ancho} height={alto} aria-label={titulo ?? pie} muted={!sonido}></video>
     <button type="button" class="d-video-play" data-video-play hidden>
       <span class="d-video-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
       <span>{etiqueta}</span>
     </button>
   </div>
-  <figcaption class="d-pie">{pie}{!sonido && <span class="d-video-mudo"> · sin sonido</span>}</figcaption>
+  {pie && <figcaption class="d-pie">{pie}</figcaption>}
 </figure>
 
 <script>
@@ -46,5 +46,4 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .d-video-ic svg { margin-left: 2px; }
   .d-video-play:hover { background: rgba(41, 30, 38, .86); box-shadow: inset 0 0 0 1px var(--d-oro-claro); }
   .d-video-play:active { transform: scale(.98); }
-  .d-video-mudo { color: var(--muted); }
 </style>

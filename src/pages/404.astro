@@ -1,5 +1,5 @@
 ---
-/** Página de error de GitHub Pages (se publica como /almas-lindas/404.html). Usa el sistema de la propuesta integral. */
+/** Página de error de GitHub Pages (se publica como /almas-lindas/404.html). Usa el sistema visual de Almas Lindas (D). */
 import Base from '../layouts/Base.astro';
 import Sistema from '../components/d/Sistema.astro';
 import Firma from '../components/Firma.astro';
@@ -7,14 +7,14 @@ import Icon from '../components/Icon.astro';
 import { rutasOp } from '../lib/rutas';
 const r = rutasOp('D');
 ---
-<Base op="D" title="Página no encontrada" description="La página que buscás no existe o cambió de dirección.">
+<Base op="D" title="Página no encontrada" description="No encontramos la página que estabas buscando.">
   <Sistema />
   <section class="d-404">
     <div class="wrap d-404-in">
       <Firma alt="Almas Lindas" eager />
-      <p class="d-eyebrow">Error 404</p>
-      <h1 class="d-h1">No encontramos <em>esta página</em></h1>
-      <p class="d-lead">Puede que el enlace haya cambiado. Desde acá podés seguir recorriendo Almas Lindas.</p>
+      <p class="d-eyebrow">Página no encontrada</p>
+      <h1 class="d-h1">Parece que nos desviamos <em>un poquito</em></h1>
+      <p class="d-lead">No encontramos la página que estabas buscando, pero podemos volver a empezar.</p>
       <div class="btn-row">
         <a class="btn" href={r.inicio}>Volver al inicio</a>
         <a class="btn btn--ghost" href={r.tratamientos}>Tratamientos</a>

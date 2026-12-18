@@ -87,3 +87,9 @@ El contador de «+70 alumnos formados» (inicio D) adapta el comportamiento de N
 ## Tipografías
 
 Albert Sans y Newsreader, vía Fontsource (SIL Open Font License 1.1).
+
+## Material del 18/12/2026
+
+- Recortes de fotos y fotogramas de videos enviados por Almas Lindas. El detalle está en `docs/material-nuevo-inventario.md`.
+- Las comparaciones de cejas y labios quedan fuera del repositorio hasta confirmar que son originales.
+- No se incorporaron imágenes de bancos ni generadas con IA.

@@ -39,14 +39,14 @@ const items = await Promise.all(
       <div class="d-head d-head--split" data-r="up">
         <h2 class="d-h2" id="d-eg-t">Alumnas y alumnos <em>con su certificado</em></h2>
         <div class="d-eg-ctrl">
-          <p>Fotos tomadas en el salón al terminar cada curso o taller. Tocá una para verla más grande.</p>
+          <p>Así terminan sus cursos y talleres en nuestro salón. Tocá una foto para verla grande y pasar a la siguiente.</p>
           <div class="d-eg-nav" data-eg-nav hidden>
             <button type="button" class="d-eg-btn" data-eg-prev aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
             <button type="button" class="d-eg-btn" data-eg-next aria-label="Fotos siguientes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
           </div>
         </div>
       </div>
-      <ul class="d-eg-carril" data-eg-carril tabindex="0" aria-label={`Galería de ${items.length} fotos de alumnas y alumnos`}>
+      <ul class="d-eg-carril" data-eg-carril data-visor-grupo tabindex="0" aria-label={`Galería de ${items.length} fotos de alumnas y alumnos`}>
         {items.map((e) => (
           <li>
             <figure>

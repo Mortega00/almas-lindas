@@ -109,3 +109,41 @@ Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
 | `WhatsApp Video 2026-12-17 at 18.41.43.mp4` | 26 s, de la puerta al salón | `public/video/entrada-salon.mp4` en Nosotros (sin audio) |
 
 Las cuatro fotos son de 960×1280 y no traen metadatos EXIF. Los originales no se modificaron.
+
+## Entrega del 18/12/2026
+
+Los originales no se modificaron. Las copias web son recortes en JPEG de calidad 86 sin metadatos. No se usó IA generativa ni retoque: solo recorte, rotación y escala.
+
+### Fotos con nombre «Imagen de ChatGPT 18 dic 2026…»
+Son 5 archivos webp de 1536 px, sin EXIF ni C2PA.
+
+| Archivo (hora) | Contenido | Uso |
+|---|---|---|
+| 02_49_44 | Cejas antes/después (collage) | `cejas-1-*`, **retenida** |
+| 02_49_50 | Cejas antes/después (collage) | `cejas-2-*`, **retenida** |
+| 02_50_02 | Cejas antes/después (collage) | `cejas-3-*`, **retenida** |
+| 02_49_56 | Labios antes/después | `labios-*`, **retenida** |
+| 02_49_32 | Cejas laminadas, de costado | `cejas-laminado-detalle` (rotada −90°), **retenida** |
+
+- **Por qué están retenidas:** el nombre de los archivos sugiere que pasaron por ChatGPT.
+- **Dónde están:** `src/assets/resultados/`, carpeta excluida del repositorio. El sitio publicado no las muestra hasta confirmar que son originales (ver pendientes, punto 16).
+- **Recorte:** se quitaron los márgenes, el texto «Almas Lindas» y los restos de rótulos.
+
+### Videos
+| Archivo | Revisión | Uso |
+|---|---|---|
+| `1000666222` | Marca de agua de TikTok de otra cuenta, «InShot» y un lugar que no parece el salón | **No se usa** |
+| `1000666233` | Misma persona, misma capa roja y mismo salón (espejos redondos) | Fotograma 0,5 s → `capilar-alisado-antes`; 7,2 s → `capilar-alisado-despues`. Sin el texto sobreimpreso |
+| `1000666236` | Resultado oscuro y lacio, sin textos | Fotograma 10,5 s → `capilar-resultado-lacio-oscuro` |
+| `1000666230` | Aparatología facial y luego el rostro completo de la clienta | Solo un recorte de la frente con el cabezal (3,5 s) → `facial-aparatologia-gabinete`. Sin rostro |
+| `1905.49` (32 s) | Salón con luces de neón | Fotograma 2,5 s → `capilar-resultado-castano-brillo`, como resultado individual (no se dice si fue servicio o práctica) |
+| `1000666246` | — | No llegó |
+
+### Fotos originales de la clienta (15/12, `_cliente/originales/fotos/`)
+| Archivo | Uso |
+|---|---|
+| `15.33.42 (1)` | Hero 1 (`1-clase`) y `peluqueria-corte-modelos` (Momentos). Es la misma foto con distinto encuadre |
+| `15.33.38 (3)` | Hero 3 (`3-barberia`) |
+| `15.33.41` | Hero 4 (`4-color`) |
+| `15.33.45` | `peluqueria-practica-modelo`: foto de Peluquería Integral |
+| `15.33.37` | `peluqueria-lavado-tecnica`: foto de Peluquería Intensivo |

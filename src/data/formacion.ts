@@ -42,7 +42,7 @@ export interface Capacitacion {
   /** Aval documentado en el material de la clienta */
   certificada: boolean;
   certificacionDetalle?: string;
-  /** Video corto del procedimiento (reproducción voluntaria, sin sonido) */
+  /** Video corto del procedimiento (reproducción voluntaria, sin audio) */
   video?: { src: string; poster: string; pie: string; ancho: number; alto: number };
   /** Próximo inicio: sólo cuando esté confirmado */
   proximoInicio?: string;
@@ -425,7 +425,7 @@ export const capacitaciones: Capacitacion[] = [
     certificada: true,
     certificacionDetalle: 'Examen final y certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa.',
     foto: 'colorimetria-formula-balanza',
-    video: { src: '/video/colorimetria-formula-balanza.mp4', poster: '/video/colorimetria-formula-balanza.jpg', pie: 'Preparación de una fórmula de decoloración con balanza', ancho: 540, alto: 960 },
+    video: { src: '/video/colorimetria-formula-balanza.mp4', poster: '/video/colorimetria-formula-balanza.jpg', pie: 'Pesamos cada fórmula: así se trabaja el color con precisión', ancho: 540, alto: 960 },
     programaCompleto: true,
     relacionados: ['colorimetria-inicial', 'peluqueria-integral-profesional', 'alisado-fotonico-laser'],
     seo: {
@@ -805,7 +805,7 @@ export const capacitaciones: Capacitacion[] = [
     certificacionDetalle: 'Certificado de asistencia avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa.',
     foto: 'alisado-fotonico-aplicacion',
     fotosExtra: ['alisado-fotonico-equipo-salon'],
-    video: { src: '/video/alisado-fotonico-laser.mp4', poster: '/video/alisado-fotonico-laser.jpg', pie: 'Aplicación con equipo de luz en el salón de Almas Lindas', ancho: 540, alto: 960 },
+    video: { src: '/video/alisado-fotonico-laser.mp4', poster: '/video/alisado-fotonico-laser.jpg', pie: 'Así se aplica el alisado fotónico en nuestro salón', ancho: 540, alto: 960 },
     programaCompleto: true,
     relacionados: ['tratamientos-capilares', 'peluqueria-integral-profesional', 'master-colorimetria-avanzada'],
     seo: {

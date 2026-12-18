@@ -7,8 +7,11 @@
  */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
+import Ampliable from './Ampliable.astro';
+import AntesDespues from './AntesDespues.astro';
+import { resultadosCategoria, comparacionCategoria, fotoServicio } from '../../data/trabajos';
 import { categoriasServicios } from '../../data/servicios';
-import { fotoCategoria } from '../../data/fotos';
+import { fotoCategoriaD as fotoCategoria } from '../../data/fotos';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 const r = rutasOp('D');
@@ -18,7 +21,7 @@ const ancha = (id: string) => id === 'cejas';
 ---
 <section class="wrap d-t-head">
   <h1 class="d-h1">Tratamientos de <em>estética</em></h1>
-  <p class="d-lead">{total} tratamientos en cinco áreas. Elegí un área, abrí cada tratamiento para ver qué incluye y consultanos por WhatsApp.</p>
+  <p class="d-lead">Tenemos {total} tratamientos en cinco áreas. Elegí la que te interesa, mirá qué incluye cada uno y escribinos: te asesoramos por WhatsApp.</p>
 </section>
 
 <div class="wrap">
@@ -35,9 +38,13 @@ const ancha = (id: string) => id === 'cejas';
   {categoriasServicios.map((c, i) => (
     <section class="d-t-cat" id={c.id} aria-labelledby={`d-t-${c.id}`} data-cat>
       <div class="d-t-lado">
-        <div class={`d-foto d-t-foto ${ancha(c.id) ? 'd-t-foto--ancha' : ''}`} data-r="wipe">
-          <Foto id={fotoCategoria[c.id]} sizes="(min-width: 960px) 32vw, 100vw" widths={[480, 800, 1100]} position={c.id === 'labios' ? '50% 60%' : '50% 40%'} priority={i === 0} />
-        </div>
+        {comparacionCategoria(c.id) ? (
+          <AntesDespues antes={comparacionCategoria(c.id)!.antes} despues={comparacionCategoria(c.id)!.despues} pie={comparacionCategoria(c.id)!.t} modo="deslizador" sizes="(min-width: 960px) 32vw, 100vw" />
+        ) : (
+          <div class={`d-foto d-t-foto ${ancha(c.id) ? 'd-t-foto--ancha' : ''}`} data-r="wipe">
+            <Foto id={fotoCategoria[c.id]} sizes="(min-width: 960px) 32vw, 100vw" widths={[480, 800, 1100]} position={c.id === 'labios' ? '50% 60%' : '50% 40%'} priority={i === 0} />
+          </div>
+        )}
         <div class="d-t-lado-txt">
           <span class="d-num">{String(i + 1).padStart(2, '0')}</span>
           <h2 class="d-h2" id={`d-t-${c.id}`}>{c.titulo}</h2>
@@ -54,6 +61,9 @@ const ancha = (id: string) => id === 'cejas';
                 <span class="d-t-ctl"><span class="d-t-ver">Ver detalle</span><span class="d-t-cerrar">Cerrar</span><Icon name="plus" class="d-t-mas" /></span>
               </summary>
               <div class="d-t-det">
+                {fotoServicio[s.id] && (
+                  <div class="d-foto d-t-sfoto" data-visor-grupo><Ampliable id={fotoServicio[s.id]} pie={s.nombre} sizes="(min-width: 760px) 30vw, 90vw" widths={[400, 800]} /></div>
+                )}
                 <p class="d-t-label">Qué incluye</p>
                 <p>{s.incluye}</p>
                 {s.beneficios.length > 0 && (<ul class="d-t-ben">{s.beneficios.map((b) => <li>{b}</li>)}</ul>)}
@@ -64,12 +74,31 @@ const ancha = (id: string) => id === 'cejas';
           </li>
         ))}
       </ul>
+      {resultadosCategoria(c.id).length > 0 && (
+        <div class="d-t-resul">
+          <h3 class="d-h3">Resultados en <em>nuestro salón</em></h3>
+          <ul class={`d-t-resul-grid d-t-resul-grid--${c.id}`} data-visor-grupo>
+            {resultadosCategoria(c.id).map((x, j) => (
+              <li data-r="up" style={`--i:${j % 3}`}>
+                {x.tipo === 'comparacion' ? (
+                  <AntesDespues antes={x.antes} despues={x.despues} pie={x.t} modo={x.modo} sizes="(min-width: 960px) 30vw, 92vw" />
+                ) : (
+                  <figure class="d-t-resul-foto">
+                    <div class="d-foto"><Ampliable id={x.id} pie={x.t} sizes="(min-width: 960px) 30vw, 46vw" widths={[400, 700]} position={x.position} /></div>
+                    <figcaption>{x.t}</figcaption>
+                  </figure>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   ))}
 
   <aside class="d-t-pie">
     <p>Los tratamientos estéticos no reemplazan la consulta médica o dermatológica.</p>
-    <p>¿Querés aprender estas técnicas? <a href={r.formacion}>Mirá los cursos y talleres</a>.</p>
+    <p>¿Te gustaría aprender estas técnicas? <a href={r.formacion}>Conocé nuestros cursos y talleres</a>.</p>
   </aside>
 </div>
 
@@ -171,6 +200,17 @@ const ancha = (id: string) => id === 'cejas';
   @media (max-width: 479px) {
     .d-t-ver, .d-t-cerrar, .d-t-card[open] .d-t-cerrar { display: none; }
   }
+
+  /* Resultados reales de cada área */
+  .d-t-resul { grid-column: 1 / -1; padding-top: var(--s-6); border-top: 1px solid var(--line); }
+  .d-t-resul .d-h3 { margin: 0 0 var(--s-5); font-size: var(--t-xl); }
+  .d-t-resul-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); align-items: start; }
+  .d-t-resul-foto { margin: 0; }
+  .d-t-resul-foto .d-foto { aspect-ratio: 3 / 4; }
+  .d-t-resul-foto figcaption { margin-top: var(--s-2); font-size: var(--t-sm); color: var(--ink); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
+  @media (min-width: 600px) { .d-t-resul-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .d-t-resul-grid--capilar { grid-template-columns: repeat(3, 1fr); } }
+  .d-t-sfoto { width: min(100%, 420px); aspect-ratio: 819 / 337; margin-bottom: var(--s-2); }
 
   .d-t-pie { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); font-size: var(--t-sm); color: var(--muted); }
   .d-t-pie p { margin: 0; }

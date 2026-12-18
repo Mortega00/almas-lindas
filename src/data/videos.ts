@@ -11,15 +11,15 @@ export interface VideoLocal { clave: string; titulo: string; pie: string; src: s
 export const videosLocal: VideoLocal[] = [
   {
     clave: 'entrada',
-    titulo: 'Entrá a nuestro salón',
-    pie: 'De la puerta de Sáenz 114 al salón, en un día de clase',
+    titulo: 'Entrá, estás en Almas Lindas',
+    pie: 'Conocé el lugar donde empieza tu formación',
     src: '/video/entrada-salon.mp4', poster: '/video/entrada-salon.jpg', ancho: 478, alto: 850,
     sonido: false, etiqueta: 'Ver el recorrido', publicar: true,
   },
   {
     clave: 'inauguracion',
-    titulo: 'La inauguración',
-    pie: 'Inauguración del local de Sáenz 114',
+    titulo: 'Así abrimos nuestras puertas',
+    pie: 'El día que inauguramos el salón de Sáenz 114',
     src: '/video/inauguracion.mp4', poster: '/video/inauguracion.jpg', ancho: 464, alto: 832,
     sonido: true, etiqueta: 'Ver la inauguración', publicar: false,
   },

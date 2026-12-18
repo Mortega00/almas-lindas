@@ -1,6 +1,6 @@
 # Pendientes para el lanzamiento definitivo
 
-Actualizado el 17/12/2026, después de la consolidación de la propuesta D.
+Actualizado el 18/12/2026, después del refinamiento editorial, visual y funcional de la propuesta D.
 
 ## Para confirmar con Gabriela antes del lanzamiento
 1. **Cantidad de alumnos formados.** El inicio muestra «+70». Falta que Gabriela confirme el número; se cambia en `src/data/negocio.ts`. La cantidad de fotos de la galería (33) no es un dato de egresados y no se usa como tal.
@@ -33,6 +33,17 @@ Actualizado el 17/12/2026, después de la consolidación de la propuesta D.
     - estética facial, labios, corporal, cosmetología y manicuría;
     - coloración en barbería, para el curso nuevo.
 15. **Dominio definitivo y aprobación para indexar.** Hoy el sitio sigue con `noindex` (ver `seo-checklist-publicacion.md`).
+16. **Comparaciones de cejas y labios (entrega del 18/12).**
+    - Llegaron como 5 archivos llamados «Imagen de ChatGPT 18 dic 2026…» (webp de 1536 px, sin metadatos).
+    - Están recortadas y listas en `src/assets/resultados/`, pero esa carpeta está fuera del repositorio (`.gitignore`) y **no se publican**.
+    - Para activarlas hace falta que Gabriela confirme que son las fotos originales, sin retoque ni procesamiento con IA, y que envíe los archivos originales de la cámara si los tiene.
+    - Además: qué técnica muestra cada comparación (perfilado, laminado o laminado + henna) y autorización de las clientas.
+    - Para publicarlas: quitar la línea de `.gitignore` y sumar los archivos al repositorio. El sitio las muestra solo, sin otros cambios.
+17. **Video `1000666222`.** Tiene la marca de agua de TikTok de otra cuenta (`@almita_flores29`) y el lugar no parece el salón. No se usa hasta confirmar de quién es y contar con autorización.
+18. **Video `1000666230` (facial).** Se usa solo un recorte de la frente con el cabezal, sin el rostro. Falta confirmar qué técnica es (el sitio dice solo «aparatología») y la autorización de la clienta para mostrar el rostro, si se quisiera.
+19. **Video `1905.49`.** Se usa un fotograma como resultado capilar («Castaño largo, lacio y luminoso») sin decir si fue un servicio o una práctica. Confirmar.
+20. **Archivo `1000666246`** (captura de referencia mencionada en el pedido): no llegó en la carpeta.
+21. **Términos y condiciones y política de privacidad.** Estructura preparada, sin publicar. Faltan los datos listados en `legales-pendientes.md`.
 
 ## Resuelto en esta etapa
 - **Galería de egresados:** el desenfoque total se reemplazó por máscaras localizadas (nombre, DNI, QR o código, firmas y credenciales). Se ven el diseño del certificado, la Cámara Argentina, el tipo y la capacitación.
