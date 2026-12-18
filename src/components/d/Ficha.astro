@@ -154,8 +154,7 @@ const extra = (c.fotosExtra ?? []).filter((id) => id !== fotoDe(c.slug));
             <span class="d-fi-cert-ic"><Icon name="cert" /></span>
             <div>
               <h2 class="d-h3" id="d-fi-cert">Certificación</h2>
-              <p>{c.certificacionDetalle ?? `Certificado avalado por la ${negocio.certificadora}.`}</p>
-              <p class="d-fi-nota">Es una certificación de formación profesional. No es un título universitario ni una habilitación oficial.</p>
+              <p>{c.certificacionDetalle ?? `${c.tipo === 'taller' ? 'Certificado de asistencia avalado' : 'Certificado avalado'} por la ${negocio.certificadora}, según las condiciones del programa.`}</p>
             </div>
           </div>
         </section>

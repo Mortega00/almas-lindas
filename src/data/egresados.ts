@@ -6,8 +6,10 @@
  *   (17/12/2026), así que las 33 copias anonimizadas se versionan y se publican. Para retirar una foto,
  *   marcarla con `publicar: false` (o borrar el archivo): la galería se arma sólo con las disponibles.
  * - La cantidad de fotos NO equivale al número de egresados: no usarla como dato institucional.
- * - En cada copia se ocultó de forma irreversible el certificado (nombre, DNI, QR, firmas), se quitaron los
- *   metadatos y no se modificaron rostros. Los originales quedan en material-nuevo/ (fuera del repositorio).
+ * - En cada copia se taparon con máscaras opacas e irreversibles sólo los datos personales del certificado
+ *   (nombre, DNI, QR o código de validación, firmas y credenciales). Quedan visibles el diseño del certificado,
+ *   la institución que lo avala, el tipo (aprobación o asistencia) y la capacitación. Sin metadatos y sin
+ *   modificar rostros. Los originales quedan en material-nuevo/ (fuera del repositorio).
  * - No se registran nombres. Excluidas: una foto con un niño, una con una persona que podría ser menor, un
  *   duplicado exacto, una de baja calidad, una grupal de un taller fuera del catálogo y el flyer de Manicuría.
  *

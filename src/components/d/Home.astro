@@ -6,21 +6,23 @@
 import { getImage } from 'astro:assets';
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
-import Ampliable from './Ampliable.astro';
+import Trabajos from './Trabajos.astro';
 import { negocio } from '../../data/negocio';
 import { resenasPublicas, resenasFuente } from '../../data/resenas';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 import { foto } from '../../data/fotos';
 const r = rutasOp('D');
-// Hero: dos encuadres de la misma práctica real (escritorio apaisado, celular vertical con el cartel luminoso arriba).
-const hEsc = foto('practica-color-grupo');
-const hCel = foto('hero-practica-celular');
+// Hero: fotos reales que se funden entre sí (src/data/hero.ts). Cada una con encuadre propio para escritorio y celular.
+import { fotosHero } from '../../data/hero';
 const srcset = async (src: ImageMetadata, ws: number[], format: 'avif' | 'webp' | 'jpg') =>
-  (await Promise.all(ws.filter((w) => w <= src.width).map(async (w) => `${(await getImage({ src, width: w, format, quality: 74 })).src} ${w}w`))).join(', ');
-const heroEsc = { avif: await srcset(hEsc.src, [960, 1280, 1600], 'avif'), webp: await srcset(hEsc.src, [960, 1280, 1600], 'webp') };
-const heroCel = { avif: await srcset(hCel.src, [480, 800], 'avif'), webp: await srcset(hCel.src, [480, 800], 'webp') };
-const heroFallback = await getImage({ src: hEsc.src, width: 1280, format: 'jpg', quality: 74 });
+  (await Promise.all(ws.filter((w) => w <= src.width).concat(src.width < Math.min(...ws) ? [src.width] : []).map(async (w) => `${(await getImage({ src, width: w, format, quality: 72 })).src} ${w}w`))).join(', ');
+const slides = await Promise.all(fotosHero.map(async (f) => ({
+  ...f,
+  escAvif: await srcset(f.esc, [960, 1280, 1600], 'avif'), escWebp: await srcset(f.esc, [960, 1280, 1600], 'webp'),
+  celAvif: await srcset(f.cel, [480, 800], 'avif'), celWebp: await srcset(f.cel, [480, 800], 'webp'),
+  fallback: (await getImage({ src: f.esc, width: Math.min(1280, f.esc.width), format: 'jpg', quality: 72 })).src,
+})));
 const alumnos = negocio.alumnosFormados;
 const estetica = [
   { t: 'Facial', href: `${r.tratamientos}#facial` },
@@ -40,13 +42,18 @@ const formacion = [
 const cita = resenasPublicas[0];
 ---
 <section class="d-hero" aria-labelledby="d-hero-t">
-  <picture class="d-hero-media">
-    <source media="(max-width: 699px)" type="image/avif" srcset={heroCel.avif} sizes="100vw" />
-    <source media="(max-width: 699px)" type="image/webp" srcset={heroCel.webp} sizes="100vw" />
-    <source type="image/avif" srcset={heroEsc.avif} sizes="100vw" />
-    <source type="image/webp" srcset={heroEsc.webp} sizes="100vw" />
-    <img src={heroFallback.src} alt={hEsc.alt} width={hEsc.src.width} height={hEsc.src.height} fetchpriority="high" loading="eager" decoding="sync" />
-  </picture>
+  <div class="d-hero-fotos" data-hero-fotos>
+    {slides.map((f, i) => (
+      <picture class:list={['d-hero-media', { 'is-on': i === 0 }]} style={`--pe:${f.posEsc ?? '50% 50%'};--pc:${f.posCel ?? '50% 50%'}`}>
+        <source media="(max-width: 699px)" type="image/avif" srcset={f.celAvif} sizes="100vw" />
+        <source media="(max-width: 699px)" type="image/webp" srcset={f.celWebp} sizes="100vw" />
+        <source type="image/avif" srcset={f.escAvif} sizes="100vw" />
+        <source type="image/webp" srcset={f.escWebp} sizes="100vw" />
+        <img src={f.fallback} alt={i === 0 ? f.alt : ''} width={f.esc.width} height={f.esc.height}
+          fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} />
+      </picture>
+    ))}
+  </div>
   <div class="d-hero-velo" aria-hidden="true"></div>
   <div class="wrap d-hero-txt">
     <h1 class="d-h1" id="d-hero-t">Estética y formación <em>profesional</em></h1>
@@ -56,21 +63,25 @@ const cita = resenasPublicas[0];
       <a class="btn btn--velo" href={r.formacion}>Cursos y talleres</a>
     </div>
   </div>
+  <button type="button" class="d-hero-pausa" data-hero-pausa hidden aria-pressed="false">
+    <span class="d-hero-pausa-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path class="i-pausa" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-play" d="M5.5 3.5v9l7-4.5z" fill="currentColor"/></svg></span>
+    <span class="d-hero-pausa-t" data-hero-pausa-t>Pausar fotos</span>
+  </button>
 </section>
 
-<section class="d-respaldo" aria-label="Respaldo de la formación en Almas Lindas">
+<section class="d-respaldo" aria-label="Respaldo de nuestra formación">
   <ul class="wrap d-resp">
-    <li class="d-resp-alumnos">
-      <strong class="d-resp-num" data-contador={alumnos.valor} data-prefijo={alumnos.prefijo}>{alumnos.prefijo}{alumnos.valor}</strong>
-      <span>alumnos formados</span>
+    <li>
+      <span class="d-resp-lead"><strong class="d-resp-num" data-contador={alumnos.valor} data-prefijo={alumnos.prefijo}>{alumnos.prefijo}{alumnos.valor}</strong></span>
+      <span class="d-resp-txt"><strong>Alumnos formados</strong>En nuestros cursos y talleres</span>
     </li>
     <li>
-      <span class="d-resp-ic" aria-hidden="true"><Icon name="users" /></span>
-      <span><strong>Práctica real</strong>Formación con modelos en el salón</span>
+      <span class="d-resp-lead d-resp-ic" aria-hidden="true"><Icon name="users" /></span>
+      <span class="d-resp-txt"><strong>Práctica real</strong>Con modelos, en nuestro salón</span>
     </li>
     <li>
-      <span class="d-resp-ic" aria-hidden="true"><Icon name="cert" /></span>
-      <span><strong>Certificación avalada</strong>Según cada programa</span>
+      <span class="d-resp-lead d-resp-ic" aria-hidden="true"><Icon name="cert" /></span>
+      <span class="d-resp-txt"><strong>Certificación avalada</strong>Por la Cámara Argentina, según cada programa</span>
     </li>
   </ul>
 </section>
@@ -97,12 +108,12 @@ const cita = resenasPublicas[0];
       </article>
       <article class="d-camino d-camino--b">
         <a class="d-foto d-camino-foto" href={r.formacion} tabindex="-1" aria-hidden="true" data-r="wipe">
-          <Foto id="practica-peluqueria-salon" sizes="(min-width: 900px) 44vw, 100vw" widths={[480, 800, 1100]} position="50% 35%" />
+          <Foto id="colorimetria-aplicacion-alumna" sizes="(min-width: 900px) 44vw, 100vw" widths={[480, 800, 1100]} position="50% 40%" />
         </a>
         <div class="d-camino-txt" data-r="up">
           <p class="d-eyebrow">Formación</p>
           <h3 class="d-h3"><a href={r.formacion}>Formarme</a></h3>
-          <p>Cursos para aprender un oficio y talleres para sumar una técnica, con práctica real en el salón.</p>
+          <p>Cursos para aprender un oficio y talleres para sumar una técnica, con práctica real en nuestro salón.</p>
           <ul class="d-sub">
             {formacion.map((x) => (<li><a href={x.href}>{x.t}<Icon name="arrow" /></a></li>))}
           </ul>
@@ -112,46 +123,18 @@ const cita = resenasPublicas[0];
   </div>
 </section>
 
-<section class="d-sec d-oscuro d-tono d-tono--oscuro d-trabajos" id="trabajos" aria-labelledby="d-trab-t">
-  <div class="wrap">
-    <div class="d-head d-head--split" data-r="up">
-      <div>
-        <p class="d-eyebrow">Trabajos reales</p>
-        <h2 class="d-h2" id="d-trab-t">Hecho en <em>Almas Lindas</em></h2>
-      </div>
-      <p>Resultados de tratamientos y prácticas de clase, fotografiados en el salón.</p>
-    </div>
-    <div class="d-trab-grid">
-      <figure class="d-trab d-trab--cap" data-r="up">
-        <div class="d-foto"><Ampliable id="servicio-capilar-resultado" pie="Tratamiento capilar con terminación lacia" sizes="(min-width: 900px) 38vw, 100vw" widths={[480, 800]} position="50% 35%" /></div>
-        <figcaption><span>Resultado</span>Tratamiento capilar</figcaption>
-      </figure>
-      <figure class="d-trab d-trab--cej" data-r="up" style="--i:1">
-        <div class="d-foto"><Ampliable id="servicio-cejas-laminado" pie="Laminado de cejas" sizes="(min-width: 900px) 52vw, 100vw" widths={[480, 819]} /></div>
-        <figcaption><span>Resultado</span>Laminado de cejas</figcaption>
-      </figure>
-      <figure class="d-trab d-trab--bar" data-r="up" style="--i:2">
-        <div class="d-foto"><Ampliable id="barberia-fade-terminacion" pie="Degradado en la práctica de barbería" sizes="(min-width: 900px) 26vw, 50vw" widths={[400, 700]} position="50% 30%" /></div>
-        <figcaption><span>Práctica</span>Barbería</figcaption>
-      </figure>
-      <a class="d-trab-mas" href={`${r.gaby}#trabajos`} data-r="up" style="--i:3">
-        <span class="d-h3">Más trabajos y <em>prácticas</em></span>
-        <span class="d-trab-mas-pie">Ver la galería <Icon name="arrow" /></span>
-      </a>
-    </div>
-  </div>
-</section>
+<Trabajos id="d-trab" modo="breve" titulo="Hecho en <em>Almas Lindas</em>" intro="Resultados de nuestros tratamientos y momentos de nuestras clases, todos en el salón. Tocá una foto para verla más grande." masHref={`${r.gaby}#trabajos`} />
 
 <section class="d-sec d-gaby" aria-labelledby="d-gaby-t">
   <div class="wrap d-gaby-in">
     <figure class="d-gaby-foto" data-r="wipe">
-      <div class="d-foto"><Foto id="practica-guiada-docente-color" sizes="(min-width: 900px) 46vw, 100vw" widths={[480, 800, 1100, 1600]} position="40% 50%" /></div>
-      <figcaption class="d-pie">Práctica guiada de color en el salón</figcaption>
+      <div class="d-foto"><Foto id="instalaciones-salon-vista-general" sizes="(min-width: 900px) 46vw, 100vw" widths={[480, 800, 1100, 1600]} position="50% 50%" /></div>
+      <figcaption class="d-pie">Nuestro salón durante una clase práctica</figcaption>
     </figure>
     <div class="d-gaby-txt" data-r="up">
       <p class="d-eyebrow">El centro</p>
       <h2 class="d-h2" id="d-gaby-t">Estética y formación en un <em>mismo espacio</em></h2>
-      <p class="d-lead">En Almas Lindas los tratamientos y las clases comparten el salón, las herramientas y la forma de trabajar. El centro está dirigido por {negocio.gaby.nombre}, directora y docente.</p>
+      <p class="d-lead">En nuestro salón conviven los tratamientos y las clases: las mismas herramientas, los mismos productos y la misma forma de trabajar. {negocio.gaby.nombre}, directora y docente, está al frente del centro y te acompañamos desde la primera consulta.</p>
       {cita && (
         <blockquote class="d-cita">
           <p>«{cita.texto}»</p>
@@ -180,6 +163,42 @@ const cita = resenasPublicas[0];
 </section>
 
 <script>
+  /*
+   * Hero: fundido cruzado continuo entre las fotos (6,5 s cada una, 1,8 s de fundido) con un acercamiento muy leve.
+   * Sin indicadores ni flechas. Botón discreto para pausar (WCAG 2.2.2). Con movimiento reducido o sin JS queda la
+   * primera foto fija. Se detiene fuera de pantalla y con la pestaña oculta.
+   */
+  const caja = document.querySelector<HTMLElement>('[data-hero-fotos]');
+  const pausa = document.querySelector<HTMLButtonElement>('[data-hero-pausa]');
+  const fotos = caja ? [...caja.querySelectorAll<HTMLElement>('.d-hero-media')] : [];
+  if (caja && pausa && fotos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0, t = 0, enPantalla = true, pausado = false;
+    const txt = pausa.querySelector('[data-hero-pausa-t]')!;
+    const siguiente = () => {
+      const prox = fotos[(i + 1) % fotos.length];
+      const img = prox.querySelector('img')!;
+      if (!img.complete) { img.loading = 'eager'; t = window.setTimeout(siguiente, 900); return; }
+      fotos[i].classList.remove('is-on');
+      i = (i + 1) % fotos.length;
+      prox.classList.add('is-on');
+      programar();
+    };
+    const programar = () => { clearTimeout(t); if (!pausado && enPantalla && !document.hidden) t = window.setTimeout(siguiente, 6500); };
+    // Precarga del resto después de la primera foto, sin competir con ella
+    addEventListener('load', () => fotos.slice(1).forEach((f) => (f.querySelector('img')!.loading = 'eager')), { once: true });
+    pausa.hidden = false;
+    pausa.addEventListener('click', () => {
+      pausado = !pausado;
+      pausa.setAttribute('aria-pressed', String(pausado));
+      txt.textContent = pausado ? 'Reanudar fotos' : 'Pausar fotos';
+      caja.classList.toggle('is-quieto', pausado);
+      programar();
+    });
+    new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; programar(); }).observe(caja);
+    document.addEventListener('visibilitychange', programar);
+    programar();
+  }
+
   /*
    * Contador del respaldo. Adaptado del comportamiento de «Number Ticker» (Magic UI, licencia MIT,
    * https://magicui.design/docs/components/number-ticker) a JS sin dependencias: cuenta una sola vez al
@@ -215,64 +234,87 @@ const cita = resenasPublicas[0];
 </script>
 
 <style>
-  /* ---------- Hero: fotografía real a todo el ancho, texto sobre la imagen ---------- */
-  .d-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(540px, 84svh, 700px); overflow: hidden; background: var(--d-ciruela-2); color: #fffdfd; }
-  .d-hero-media, .d-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .d-hero-media { z-index: -2; }
-  .d-hero-media img { object-fit: cover; object-position: 50% 0%; filter: saturate(.92) contrast(1.03); }
-  /* Velo localizado: oscurece sólo donde va el texto y funde la foto con la franja de respaldo */
+  /* ---------- Hero: fotografías reales en fundido continuo, texto fijo encima ---------- */
+  .d-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(560px, 86svh, 720px); overflow: hidden; background: var(--d-ciruela-2); color: #fffdfd; }
+  .d-hero-fotos, .d-hero-media, .d-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .d-hero-fotos { z-index: -2; }
+  .d-hero-media { opacity: 0; transition: opacity 1.8s cubic-bezier(.4, 0, .2, 1); }
+  .d-hero-media.is-on { opacity: 1; }
+  .d-hero-media img { object-fit: cover; object-position: var(--pc); filter: saturate(.94) contrast(1.03); }
+  /* Velo localizado: oscurece sólo donde va el texto; igual para todas las fotos, así el texto se lee siempre */
   .d-hero-velo { position: absolute; inset: 0; z-index: -1; background:
-      linear-gradient(180deg, rgba(46, 29, 40, 0) 26%, rgba(46, 29, 40, .55) 52%, rgba(46, 29, 40, .93) 80%, var(--d-ciruela-2) 100%); }
+      linear-gradient(180deg, rgba(46, 29, 40, .28) 0%, rgba(46, 29, 40, 0) 22%, rgba(46, 29, 40, .5) 46%, rgba(46, 29, 40, .9) 72%, var(--d-ciruela-2) 100%); }
   .d-hero-txt { padding-block: var(--s-8) var(--s-6); }
-  .d-hero .d-h1 { color: #fffdfd; font-size: clamp(2.3rem, 1.2rem + 5vw, 3.4rem); max-width: 14ch; margin-bottom: var(--s-4); text-wrap: balance; }
+  .d-hero .d-h1 { color: #fffdfd; font-size: clamp(2.4rem, 1.2rem + 5vw, 3.5rem); max-width: 14ch; margin-bottom: var(--s-4); text-wrap: balance; text-shadow: 0 1px 24px rgba(30, 18, 26, .35); }
   .d-hero .d-h1 em { color: var(--d-acento-oscuro); }
-  .d-hero .d-lead { color: #f1e4ea; max-width: 34ch; margin-bottom: var(--s-6); }
+  .d-hero .d-lead { color: #f4e9ee; max-width: 34ch; margin-bottom: var(--s-6); }
   .d-hero .btn-row { gap: var(--s-3); }
-  .btn--claro { --bg: #fffdfd; --fg: var(--ink); --bd: transparent; }
-  .btn--claro:hover { --bg: #f6ecef; --bd: var(--d-oro-claro); }
-  .btn--velo { --bg: rgba(255, 253, 253, .06); --fg: #fffdfd; --bd: rgba(255, 253, 253, .62); }
-  .btn--velo:hover { --bg: rgba(255, 253, 253, .12); --bd: var(--d-oro-claro); }
+  .d-hero .btn { min-height: 54px; padding-inline: 1.7em; font-size: 1rem; }
+  .btn--claro { --bg: #fffdfd; --fg: var(--ink); --bd: #fffdfd; box-shadow: 0 10px 30px -12px rgba(20, 10, 16, .6); }
+  .btn--claro:hover { --bg: var(--d-oro-luz); --bd: var(--d-oro-luz); }
+  /* Secundario: vidrio ciruela con filete dorado; se distingue de cualquier foto sin volverse un bloque de color */
+  .btn--velo { --bg: rgba(46, 29, 40, .58); --fg: #fffdfd; --bd: rgba(232, 206, 150, .75); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
+  .btn--velo:hover { --bg: rgba(46, 29, 40, .78); --bd: var(--d-oro-claro); }
+  .d-hero-pausa { position: absolute; right: var(--gutter); bottom: var(--s-4); z-index: 2; display: inline-flex; align-items: center; gap: .5em; min-height: 40px; padding: 0 .9em 0 .5em; border: 0; border-radius: 999px; background: rgba(30, 18, 26, .42); color: rgba(255, 253, 253, .86); font: inherit; font-size: var(--t-xs); font-weight: 500; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .d-hero-pausa[hidden] { display: none; }
+  .d-hero-pausa:hover { background: rgba(30, 18, 26, .7); color: #fff; }
+  .d-hero-pausa:focus-visible { outline: 2px solid var(--d-oro-claro); outline-offset: 2px; }
+  .d-hero-pausa-ic { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(232, 206, 150, .6); color: var(--d-oro-claro); }
+  .d-hero-pausa .i-play, .d-hero-pausa[aria-pressed='true'] .i-pausa { display: none; }
+  .d-hero-pausa[aria-pressed='true'] .i-play { display: inline; }
+  @media (max-width: 699px) {
+    .d-hero-pausa { top: var(--s-4); bottom: auto; padding: 0; width: 40px; justify-content: center; }
+    .d-hero-pausa-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .d-hero-pausa-ic { box-shadow: none; }
+  }
   @media (max-width: 479px) {
     .d-hero .btn-row { display: grid; grid-template-columns: 1fr 1fr; }
     .d-hero .btn-row .btn { justify-content: center; padding-inline: .8em; white-space: nowrap; }
   }
-  @media (max-width: 374px) { .d-hero .btn-row { grid-template-columns: 1fr; } }
+  @media (max-width: 359px) { .d-hero .btn-row { grid-template-columns: 1fr; } }
   @media (min-width: 700px) {
-    .d-hero { align-items: center; min-height: clamp(560px, calc(92svh - var(--header-h)), 760px); }
-    .d-hero-media img { object-position: 62% 12%; }
+    .d-hero { align-items: center; min-height: clamp(560px, calc(90svh - var(--header-h)), 780px); }
+    .d-hero-media img { object-position: var(--pe); }
     .d-hero-velo { background:
-        linear-gradient(90deg, rgba(46, 29, 40, .9) 0%, rgba(46, 29, 40, .74) 30%, rgba(46, 29, 40, .3) 58%, rgba(46, 29, 40, 0) 78%),
-        linear-gradient(180deg, rgba(46, 29, 40, 0) 70%, var(--d-ciruela-2) 100%); }
+        linear-gradient(90deg, rgba(46, 29, 40, .92) 0%, rgba(46, 29, 40, .78) 30%, rgba(46, 29, 40, .32) 60%, rgba(46, 29, 40, .05) 82%),
+        linear-gradient(180deg, rgba(46, 29, 40, 0) 72%, var(--d-ciruela-2) 100%); }
     .d-hero-txt { padding-block: var(--s-9); }
-    .d-hero .d-h1 { font-size: clamp(3rem, 1rem + 4.4vw, 5.1rem); max-width: 12ch; }
-    .d-hero .d-lead { max-width: 36ch; }
+    .d-hero .d-h1 { font-size: clamp(3.1rem, 1rem + 4.6vw, 5.4rem); max-width: 12ch; }
+    .d-hero .d-lead { max-width: 36ch; font-size: clamp(1.1rem, 1rem + .3vw, 1.3rem); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .d-hero-media img { animation: d-encuadre 2.4s var(--ease) both; }
+    /* Acercamiento casi imperceptible mientras cada foto está visible */
+    .d-hero-media.is-on img { animation: d-acerca 8.4s cubic-bezier(.3, 0, .6, 1) both; }
+    .d-hero-fotos.is-quieto img { animation-play-state: paused; }
+    @keyframes d-acerca { from { transform: scale(1.055); } to { transform: scale(1); } }
     .d-hero-txt > * { animation: d-sube .8s var(--ease) both; }
     .d-hero-txt > :nth-child(2) { animation-delay: .1s; }
     .d-hero-txt > :nth-child(3) { animation-delay: .2s; }
-    :global(html.intro) .d-hero-media img, :global(html.intro) .d-hero-txt > * { animation-play-state: paused; }
-    @keyframes d-encuadre { from { transform: scale(1.06); } }
+    :global(html.intro) .d-hero-txt > * { animation-play-state: paused; }
     @keyframes d-sube { from { opacity: .001; transform: translateY(14px); } }
   }
 
-  /* ---------- Respaldo: tres datos compactos, continuación del hero ---------- */
-  .d-respaldo { background: var(--d-ciruela-2); color: var(--d-sobre-oscuro); padding-block: var(--s-5) var(--s-7); }
-  .d-resp { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-5); border-top: 1px solid rgba(217, 198, 156, .32); padding-top: var(--s-5); }
-  .d-resp li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-sm); line-height: 1.35; }
-  .d-resp li > span:last-child { display: grid; }
-  .d-resp strong { color: #fffdfd; font-weight: 600; }
-  .d-resp-alumnos { grid-column: 1 / -1; align-items: baseline !important; }
-  .d-resp-num { font-family: var(--f-display); font-weight: 360; font-size: clamp(2.6rem, 2rem + 2.4vw, 3.6rem); line-height: 1; letter-spacing: -.03em; color: var(--d-oro-claro) !important; font-variant-numeric: tabular-nums; display: inline-block; }
-  .d-resp-alumnos > span { font-size: var(--t-base); color: #fffdfd; }
-  .d-resp-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--d-oro-claro); box-shadow: inset 0 0 0 1px rgba(217, 198, 156, .5); }
-  .d-resp-ic :global(svg) { width: 19px; height: 19px; }
+  /* ---------- Respaldo: tres argumentos con el mismo peso; el número, en dorado, marca el ritmo ---------- */
+  .d-respaldo { background: var(--d-ciruela-2); color: var(--d-sobre-oscuro); padding-block: var(--s-2) var(--s-7); }
+  .d-resp { list-style: none; display: grid; gap: var(--s-4); border-top: 1px solid rgba(232, 206, 150, .3); padding-top: var(--s-5); }
+  .d-resp li { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: var(--s-4); }
+  .d-resp-lead { display: grid; place-items: center; height: 56px; }
+  .d-resp-txt { display: grid; gap: 2px; font-size: var(--t-sm); line-height: 1.4; color: #dccbd3; }
+  .d-resp-txt strong { color: #fffdfd; font-weight: 600; font-size: 1.0625rem; letter-spacing: .005em; }
+  .d-resp-num { font-family: var(--f-display); font-weight: 380; font-size: 2.6rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; display: inline-block; color: var(--d-oro-claro);
+    background: linear-gradient(180deg, var(--d-oro-luz) 10%, var(--d-oro-claro) 55%, var(--d-oro-vivo) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .d-resp-ic { width: 56px; border-radius: 50%; color: var(--d-oro-claro); box-shadow: inset 0 0 0 1px rgba(232, 206, 150, .55); background: radial-gradient(circle at 50% 30%, rgba(232, 206, 150, .14), rgba(232, 206, 150, 0) 70%); }
+  .d-resp-ic :global(svg) { width: 26px; height: 26px; stroke-width: 1.3; }
   @media (min-width: 760px) {
-    .d-resp { grid-template-columns: auto 1fr 1fr; align-items: center; gap: 0; }
-    .d-resp li { padding-inline: clamp(1.25rem, -1rem + 4vw, 3.5rem); }
-    .d-resp li:first-child { padding-left: 0; grid-column: auto; }
-    .d-resp li + li { border-left: 1px solid rgba(217, 198, 156, .32); }
+    .d-respaldo { padding-block: var(--s-3) var(--s-8); }
+    .d-resp { grid-template-columns: repeat(3, 1fr); gap: 0; padding-top: var(--s-6); }
+    .d-resp li { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: var(--s-3); padding-inline: clamp(1rem, -1rem + 3vw, 3rem); }
+    .d-resp li + li { border-left: 1px solid rgba(232, 206, 150, .26); }
+    .d-resp-lead { height: 64px; }
+    .d-resp-ic { width: 64px; }
+    .d-resp-ic :global(svg) { width: 28px; height: 28px; }
+    .d-resp-num { font-size: 3.6rem; }
+    .d-resp-txt { max-width: 26ch; }
   }
 
   /* ---------- Dos caminos ---------- */
@@ -299,29 +341,6 @@ const cita = resenasPublicas[0];
   }
 
   /* ---------- Trabajos reales ---------- */
-  .d-trabajos .d-head p { color: #d9c6cf; }
-  .d-trab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); }
-  .d-trab { margin: 0; }
-  .d-trab .d-foto { background: rgba(255, 255, 255, .06); }
-  .d-trab--cap, .d-trab--cej { grid-column: 1 / -1; }
-  .d-trab--cap .d-foto { aspect-ratio: 4 / 5; }
-  .d-trab--cej .d-foto { aspect-ratio: 819 / 337; }
-  .d-trab--bar .d-foto { aspect-ratio: 4 / 5; }
-  .d-trab figcaption { display: grid; margin-top: var(--s-3); font-size: var(--t-sm); color: #fffdfd; }
-  .d-trab figcaption span { font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--d-acento-oscuro); }
-  .d-trab-mas { display: grid; align-content: space-between; gap: var(--s-5); padding: var(--s-5); border-radius: var(--d-radius); border: 1px solid rgba(243, 198, 217, .28); text-decoration: none; color: #fffdfd; aspect-ratio: 4 / 5; transition: background-color .3s var(--ease), border-color .3s var(--ease); }
-  .d-trab-mas .d-h3 { color: #fffdfd; font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem); }
-  .d-trab-mas-pie { display: inline-flex; align-items: center; gap: .5em; font-size: var(--t-sm); font-weight: 600; color: var(--d-acento-oscuro); }
-  .d-trab-mas-pie :global(svg) { width: 18px; height: 18px; transition: transform .25s var(--ease); }
-  .d-trab-mas:hover { background: rgba(255, 255, 255, .05); border-color: var(--d-acento-oscuro); }
-  .d-trab-mas:hover :global(svg) { transform: translateX(4px); }
-  @media (min-width: 700px) {
-    .d-trab-grid { grid-template-columns: 5fr 3.5fr 3.5fr; grid-template-rows: auto auto; gap: var(--s-5) clamp(1rem, .2rem + 2vw, 2rem); align-items: start; }
-    .d-trab--cap { grid-column: 1; grid-row: 1 / span 2; }
-    .d-trab--cej { grid-column: 2 / span 2; grid-row: 1; }
-    .d-trab--bar { grid-column: 2; grid-row: 2; }
-    .d-trab-mas { grid-column: 3; grid-row: 2; }
-  }
 
   /* ---------- Gaby ---------- */
   .d-gaby { background: var(--d-crema); }
@@ -353,8 +372,8 @@ const cita = resenasPublicas[0];
   .d-contacto :global(.d-c-fl) { width: 18px; height: 18px; color: var(--magenta); transition: transform .25s var(--ease); }
   .d-contacto a:hover strong { color: var(--magenta); }
   .d-contacto a:hover :global(.d-c-fl) { transform: translateX(4px); }
-  @media (min-width: 760px) {
-    .d-visita-in { grid-template-columns: 1fr minmax(300px, 420px); gap: var(--s-6) clamp(2rem, -1rem + 6vw, 6.5rem); }
-    .d-visita-foto { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+  @media (min-width: 960px) {
+    .d-visita-in { grid-template-columns: 7fr 5fr; gap: var(--s-6) clamp(2rem, -1rem + 5vw, 5rem); align-items: start; }
+    .d-visita-foto { grid-row: 1 / span 2; align-self: center; }
   }
 </style>

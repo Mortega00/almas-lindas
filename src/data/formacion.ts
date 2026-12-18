@@ -118,7 +118,7 @@ export const capacitaciones: Capacitacion[] = [
     incluye: incluyePeluqueria,
     certificada: true,
     foto: 'practica-peluqueria-salon',
-    fotosExtra: ['practica-guiada-docente-color', 'colorimetria-clase-teorica-estrella'],
+    fotosExtra: ['colorimetria-aplicacion-alumna'],
     programaCompleto: true,
     relacionados: ['peluqueria-integral-intensivo', 'colorimetria-inicial', 'tratamientos-capilares'],
     seo: {
@@ -154,8 +154,8 @@ export const capacitaciones: Capacitacion[] = [
     programa: moduloPeluqueria,
     incluye: incluyePeluqueria,
     certificada: true,
-    foto: 'practica-color-grupo',
-    fotosExtra: ['instalaciones-salon-vista-general'],
+    foto: 'practica-guiada-docente-color',
+    fotosExtra: ['practica-color-grupo'],
     programaCompleto: true,
     relacionados: ['peluqueria-integral-profesional', 'colorimetria-inicial', 'barberia-nivel-1'],
     seo: {
@@ -207,7 +207,7 @@ export const capacitaciones: Capacitacion[] = [
     incluye: ['Material de estudio', 'Prácticas guiadas', 'Acompañamiento docente', 'Certificación avalada por la Cámara Argentina'],
     certificada: true,
     certificacionDetalle:
-      'Para rendir el examen final y recibir el certificado es necesario completar las 8 clases de la capacitación.',
+      'Examen final y certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa. Para rendir el examen es necesario completar las 8 clases.',
     foto: 'barberia-practica-dos-alumnos',
     fotosExtra: ['barberia-fade-terminacion'],
     programaCompleto: true,
@@ -224,7 +224,7 @@ export const capacitaciones: Capacitacion[] = [
     area: 'color',
     nombre: 'Colorimetría Inicial',
     nivel: 'Sin conocimientos previos',
-    resumen: 'Entender el color del cabello para dejar de adivinar: teoría aplicada, oxidantes, diagnóstico y aplicaciones paso a paso.',
+    resumen: 'Los fundamentos del color y tus primeras prácticas: teoría aplicada, oxidantes, diagnóstico y aplicaciones paso a paso.',
     presentacion:
       'Un curso para aprender colorimetría desde cero: entender el color del cabello, dejar de “adivinar” y empezar a trabajar con seguridad y criterio profesional.',
     dirigidoA: [
@@ -290,7 +290,7 @@ export const capacitaciones: Capacitacion[] = [
     nombre: 'Máster en Colorimetría Avanzada',
     nombreCorto: 'Máster en Colorimetría',
     nivel: 'Avanzado',
-    resumen: 'Diagnosticar, formular y corregir: decoloración, iluminación, rubios, correcciones y color creativo.',
+    resumen: 'Para profesionales que buscan perfeccionar su técnica: formulación precisa, decoloración, rubios, correcciones y color creativo.',
     presentacion:
       'Una formación para especializarse en colorimetría y resolver casos reales sin dañar la fibra capilar. El objetivo es diagnosticar, formular y corregir colores de manera profesional, entendiendo el porqué de cada paso.',
     dirigidoA: [
@@ -423,9 +423,8 @@ export const capacitaciones: Capacitacion[] = [
     ],
     incluye: ['Formación presencial', 'Material de estudio', 'Acompañamiento docente durante todo el curso', 'Certificación avalada por la Cámara Argentina'],
     certificada: true,
-    certificacionDetalle: 'El certificado se entrega tras aprobar la evaluación final teórica y práctica.',
+    certificacionDetalle: 'Examen final y certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa.',
     foto: 'colorimetria-formula-balanza',
-    fotosExtra: ['practica-grupal-colorimetria-salon'],
     video: { src: '/video/colorimetria-formula-balanza.mp4', poster: '/video/colorimetria-formula-balanza.jpg', pie: 'Preparación de una fórmula de decoloración con balanza', ancho: 540, alto: 960 },
     programaCompleto: true,
     relacionados: ['colorimetria-inicial', 'peluqueria-integral-profesional', 'alisado-fotonico-laser'],
@@ -747,7 +746,8 @@ export const capacitaciones: Capacitacion[] = [
     ],
     incluye: ['Práctica guiada', 'Material de apoyo', 'Enfoque en salida laboral', 'Certificado avalado por la Cámara Argentina'],
     certificada: true,
-    foto: 'servicio-capilar-resultado',
+    foto: 'tratamientos-capilares-resultado-lacio',
+    fotosExtra: ['servicio-capilar-resultado'],
     programaCompleto: true,
     relacionados: ['alisado-fotonico-laser', 'peluqueria-integral-profesional', 'colorimetria-inicial'],
     seo: {
@@ -802,8 +802,9 @@ export const capacitaciones: Capacitacion[] = [
     ],
     incluye: ['Material de estudio', 'Práctica supervisada', 'Aplicación de la técnica paso a paso', 'Certificación avalada por la Cámara Argentina'],
     certificada: true,
-    certificacionDetalle: 'Certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa',
+    certificacionDetalle: 'Certificado de asistencia avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa.',
     foto: 'alisado-fotonico-aplicacion',
+    fotosExtra: ['alisado-fotonico-equipo-salon'],
     video: { src: '/video/alisado-fotonico-laser.mp4', poster: '/video/alisado-fotonico-laser.jpg', pie: 'Aplicación con equipo de luz en el salón de Almas Lindas', ancho: 540, alto: 960 },
     programaCompleto: true,
     relacionados: ['tratamientos-capilares', 'peluqueria-integral-profesional', 'master-colorimetria-avanzada'],

@@ -1,7 +1,7 @@
 /**
  * Fotografías de las propuestas.
  * - Reales: material de Almas Lindas (copias optimizadas). Publicación sujeta a autorización de la clienta y de quienes aparecen.
- * - Ilustrativas: Unsplash (Licencia Unsplash) o Pexels (Licencia Pexels). Se rotulan "Imagen ilustrativa" donde podrían confundirse con trabajos reales.
+ * - Ilustrativas: Unsplash (Licencia Unsplash). Se rotulan "Imagen ilustrativa" donde podrían confundirse con trabajos reales.
  */
 import type { ImageMetadata } from 'astro';
 
@@ -12,7 +12,6 @@ export interface Credito { autor: string; url: string }
 interface Def { alt: string; ilustrativa?: Credito }
 
 const unsplash = (autor: string, id: string): Credito => ({ autor, url: `https://unsplash.com/photos/${id}` });
-const pexels = (autor: string, ruta: string): Credito => ({ autor, url: `https://www.pexels.com/photo/${ruta}/` });
 
 export const defs = {
   // Reales
@@ -34,6 +33,9 @@ export const defs = {
   'gaby-coronel-retrato': { alt: 'Gaby Coronel, directora de Almas Lindas, con el delantal del centro en el salón' },
   'colorimetria-formula-balanza': { alt: 'Preparación de una fórmula de decoloración: oxidante sobre el polvo decolorante en un bowl apoyado en la balanza' },
   'alisado-fotonico-aplicacion': { alt: 'Aplicación del alisado fotónico: equipo de luz sobre un mechón de cabello, con guantes, en el salón de Almas Lindas' },
+  'colorimetria-barberia-platinado': { alt: 'Corte masculino corto con reflejos platinados realizado en Almas Lindas, visto de costado' },
+  'tratamientos-capilares-resultado-lacio': { alt: 'Cabello largo, lacio y brillante en tono castaño rojizo, resultado del taller de tratamientos capilares' },
+  'alisado-fotonico-equipo-salon': { alt: 'Equipo de alisado fotónico con luz azul sobre el cabello, sostenido con guantes, en nuestro salón' },
   'fachada-saenz-114': { alt: 'Frente de Almas Lindas en Sáenz 114, con el cartel de cursos y talleres avalados' },
   // Ilustrativas (Unsplash)
   'facial-brocha': { alt: 'Esteticista aplicando una máscara facial con pincel', ilustrativa: unsplash('Kimia Kazemi', 'Xxs9WvkUPLo') },
@@ -42,7 +44,6 @@ export const defs = {
   'facial-mascarilla': { alt: 'Esteticista aplicando una mascarilla facial', ilustrativa: unsplash('Kimia Kazemi', '2OVrIfOXDDY') },
   manicuria: { alt: 'Manicura profesional trabajando las cutículas', ilustrativa: unsplash('Giorgio Trovato', 'gb6gtiTZKB8') },
   labios: { alt: 'Primer plano de labios hidratados', ilustrativa: unsplash('Tony Litvyak', 'V1HlnmgS1fM') },
-  'colorimetria-barberia-aplicacion': { alt: 'Aplicación de color con pincel sobre cabello masculino con laterales degradados', ilustrativa: pexels('John Diez', 'black-man-and-master-dying-hair-in-salon-7389077') },
   corporal: { alt: 'Masaje corporal de gabinete sobre camilla con toalla blanca', ilustrativa: unsplash('Mat Kilkeary', 'yBLLzNcA6GU') },
 } satisfies Record<string, Def>;
 
@@ -60,14 +61,14 @@ export function foto(id: FotoId): Foto {
 /** Foto de cada capacitación (las que no tienen foto propia usan una ilustrativa rotulada). */
 const porCapacitacion: Record<string, FotoId> = {
   'peluqueria-integral-profesional': 'practica-peluqueria-salon',
-  'peluqueria-integral-intensivo': 'practica-color-grupo',
+  'peluqueria-integral-intensivo': 'practica-guiada-docente-color',
   'barberia-nivel-1': 'barberia-practica-dos-alumnos',
   'colorimetria-inicial': 'colorimetria-clase-teorica-estrella',
   'master-colorimetria-avanzada': 'colorimetria-formula-balanza',
-  'colorimetria-barberos-lady-barber': 'colorimetria-barberia-aplicacion',
+  'colorimetria-barberos-lady-barber': 'colorimetria-barberia-platinado',
   'cosmetologia-inicial': 'facial-gabinete',
   'manicuria-inicial': 'manicuria',
-  'tratamientos-capilares': 'servicio-capilar-resultado',
+  'tratamientos-capilares': 'tratamientos-capilares-resultado-lacio',
   'alisado-fotonico-laser': 'alisado-fotonico-aplicacion',
   'taller-de-cejas': 'servicio-cejas-laminado',
 };

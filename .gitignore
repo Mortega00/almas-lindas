@@ -10,3 +10,6 @@ dist/
 material-nuevo/
 _cliente/
 *.pdf
+
+# Material preparado pero NO publicado (origen o autorización por confirmar). Queda sólo en local.
+preparado/

@@ -1,43 +1,32 @@
 ---
 /**
  * Opción D · Nosotros. La calidez de C con el sistema editorial de D. Presenta el centro y a Gaby como directora.
- * Sólo datos verificados. El encabezado usa el retrato de Gaby provisto por el centro; el local se presenta con
- * el video de la inauguración (reproducción voluntaria) y la foto del frente. Cada foto aparece una sola vez en la página.
+ * Sólo datos verificados, en primera persona del plural. El encabezado usa el retrato de Gaby provisto por el centro;
+ * el local se presenta con la foto del frente y los videos de src/data/videos.ts (reproducción voluntaria).
+ * Los trabajos se muestran en dos carriles (Trabajos.astro). Cada foto aparece una sola vez en la página.
  */
 import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
-import Ampliable from './Ampliable.astro';
+import Trabajos from './Trabajos.astro';
 import Video from './Video.astro';
 import { negocio } from '../../data/negocio';
 import { resenasPublicas, resenasFuente } from '../../data/resenas';
-import { foto, type FotoId } from '../../data/fotos';
+import { videosPublicados } from '../../data/videos';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 const r = rutasOp('D');
 const metodo = [
-  { t: 'Práctica desde el inicio', d: 'Se aprende en el salón, con modelos y herramientas profesionales.' },
-  { t: 'Grupos reducidos', d: 'Cada programa tiene un cupo máximo para acompañar a cada alumna y alumno.' },
-  { t: 'Acompañamiento personalizado', d: 'Los programas incluyen material de estudio y acompañamiento personalizado.' },
+  { t: 'Práctica desde el inicio', d: 'Aprendés en nuestro salón, con modelos y herramientas profesionales.' },
+  { t: 'Grupos reducidos', d: 'Cada programa tiene un cupo máximo para poder acompañar a cada alumna y alumno.' },
+  { t: 'Acompañamiento personalizado', d: 'Te damos material de estudio y te acompañamos durante todo el programa.' },
   { t: 'Certificación avalada', d: `Según cada programa, por la ${negocio.certificadora}.` },
 ];
-const galeria: { id: FotoId; t: string; g: 'Resultado' | 'En clase' }[] = [
-  { id: 'servicio-capilar-resultado', t: 'Tratamiento capilar', g: 'Resultado' },
-  { id: 'practica-peluqueria-salon', t: 'Práctica de peluquería con docente', g: 'En clase' },
-  { id: 'servicio-cejas-perfilado', t: 'Diseño y perfilado de cejas', g: 'Resultado' },
-  { id: 'colorimetria-clase-teorica-estrella', t: 'Clase teórica de colorimetría', g: 'En clase' },
-  { id: 'barberia-practica-dos-alumnos', t: 'Práctica de barbería con modelos', g: 'En clase' },
-  { id: 'servicio-cejas-laminado', t: 'Laminado de cejas', g: 'Resultado' },
-  { id: 'practica-color-grupo', t: 'Práctica de color en grupo', g: 'En clase' },
-  { id: 'barberia-fade-terminacion', t: 'Degradado en la práctica de barbería', g: 'En clase' },
-  { id: 'colorimetria-apuntes-colores-frios', t: 'Material de estudio de colorimetría', g: 'En clase' },
-];
-const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.height}`; };
 ---
 <section class="d-n-hero">
   <div class="wrap d-n-hero-in">
     <div class="d-n-hero-txt">
       <h1 class="d-h1">Conocé <em>Almas Lindas</em></h1>
-      <p class="d-lead">Un centro de estética y formación profesional. Los tratamientos y las clases comparten el mismo salón y la misma forma de trabajar, bajo la dirección de {negocio.gaby.nombre}, directora y docente.</p>
+      <p class="d-lead">Somos un centro de estética y formación profesional en Lomas de Zamora. En nuestro salón conviven los tratamientos y las clases, con la misma forma de trabajar. {negocio.gaby.nombre}, directora y docente, está al frente del centro.</p>
       <div class="btn-row">
         <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Escribinos</span></a>
         <a class="btn btn--ghost" href={r.formacion}>Ver cursos y talleres</a>
@@ -53,7 +42,7 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
 <section class="d-sec d-n-metodo" aria-labelledby="d-n-met">
   <div class="wrap">
     <div class="d-head" data-r="up">
-      <h2 class="d-h2" id="d-n-met">Cómo se <em>trabaja</em></h2>
+      <h2 class="d-h2" id="d-n-met">Cómo <em>trabajamos</em></h2>
     </div>
     <ol class="d-n-m-lista">
       {metodo.map((m, i) => (<li data-r="up" style={`--i:${i}`}><span class="d-num">{String(i + 1).padStart(2, '0')}</span><h3 class="d-h3">{m.t}</h3><p>{m.d}</p></li>))}
@@ -62,48 +51,27 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
 </section>
 
 <section class="d-sec d-n-local" aria-labelledby="d-n-loc">
-  <div class="wrap d-n-local-in">
-    <div class="d-n-local-txt" data-r="up">
-      <h2 class="d-h2" id="d-n-loc">El local de <em>{negocio.direccion.calle}</em></h2>
-      <p class="d-lead">Almas Lindas atiende y da clases en {negocio.direccion.calle}, {negocio.direccion.entreCalles}, en {negocio.direccion.localidad}. Así fue la inauguración del local.</p>
-    </div>
-    <div class="d-n-local-video" data-r="up">
-      <Video src="/video/inauguracion.mp4" poster="/video/inauguracion.jpg" pie="Inauguración del local de Sáenz 114" ancho={464} alto={832} sonido etiqueta="Ver la inauguración" />
-    </div>
-    <figure class="d-foto d-n-fachada" data-r="wipe"><Foto id="fachada-saenz-114" sizes="(min-width: 960px) 44vw, 100vw" widths={[480, 800, 1200, 1574]} /></figure>
-  </div>
-</section>
-
-<section class="d-sec d-n-salon" aria-labelledby="d-n-sal">
-  <div class="wrap d-n-salon-in">
-    <div class="d-n-salon-txt" data-r="up">
-      <h2 class="d-h2" id="d-n-sal">El <em>salón</em></h2>
-      <p class="d-lead">Un mismo espacio para los tratamientos y las clases: puestos de trabajo, espejos y luz natural.</p>
-    </div>
-    <figure class="d-foto d-n-s1" data-r="wipe"><Foto id="instalaciones-salon-vista-general" sizes="(min-width: 960px) 58vw, 100vw" widths={[480, 800, 1100, 1600]} /></figure>
-  </div>
-</section>
-
-<section class="d-sec d-oscuro d-tono d-tono--oscuro d-n-trabajos" id="trabajos" aria-labelledby="d-n-trab">
   <div class="wrap">
     <div class="d-head d-head--split" data-r="up">
-      <div>
-        <h2 class="d-h2" id="d-n-trab">Trabajos y <em>prácticas</em></h2>
-      </div>
-      <p>Resultados de tratamientos y momentos de clase, todos en Almas Lindas. Tocá una foto para verla más grande.</p>
+      <h2 class="d-h2" id="d-n-loc">Nuestro local en <em>{negocio.direccion.calle}</em></h2>
+      <p>Atendemos y damos clases en {negocio.direccion.calle}, {negocio.direccion.entreCalles}, {negocio.direccion.localidad}. Un mismo salón para los tratamientos y las clases: puestos de trabajo, espejos y luz natural.</p>
     </div>
-    <ul class="d-n-galeria">
-      {galeria.map((x, i) => (
-        <li data-r="up" style={`--i:${i % 3}`}>
-          <figure>
-            <div class="d-foto" style={`aspect-ratio:${prop(x.id)}`}><Ampliable id={x.id} pie={x.t} sizes="(min-width: 960px) 30vw, 50vw" widths={[400, 700]} /></div>
-            <figcaption><span>{x.g}</span>{x.t}</figcaption>
-          </figure>
-        </li>
+    <div class={`d-n-local-in d-n-local-in--${videosPublicados.length}`}>
+      <figure class="d-n-fachada" data-r="wipe">
+        <div class="d-foto"><Foto id="fachada-saenz-114" sizes="(min-width: 960px) 52vw, 100vw" widths={[480, 800, 1200, 1574]} /></div>
+        <figcaption class="d-pie">Nuestro frente, con el cartel y el número 114. <a href={negocio.mapsUrl} target="_blank" rel="noopener">Ver en Google Maps</a></figcaption>
+      </figure>
+      {videosPublicados.map((v) => (
+        <div class="d-n-video" data-r="up">
+          <p class="d-n-video-t">{v.titulo}</p>
+          <Video src={v.src} poster={v.poster} pie={v.pie} ancho={v.ancho} alto={v.alto} sonido={v.sonido} etiqueta={v.etiqueta} />
+        </div>
       ))}
-    </ul>
+    </div>
   </div>
 </section>
+
+<Trabajos id="d-n-trab" titulo="Trabajos y <em>prácticas</em>" intro="Resultados de nuestros tratamientos y momentos de nuestras clases, todos en Almas Lindas. Tocá una foto para verla más grande." />
 
 {resenasPublicas.length > 0 && (
   <section class="d-sec d-n-resenas" aria-labelledby="d-n-res">
@@ -144,18 +112,17 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
   @media (min-width: 960px) { .d-n-hero-in { grid-template-columns: 1.15fr .85fr; gap: var(--s-9); } .d-n-retrato { justify-self: end; width: 100%; } }
 
   .d-n-local { background: var(--d-crema); }
-  .d-n-local-in { display: grid; gap: var(--s-6); }
-  .d-n-local-video { width: min(240px, 62%); justify-self: center; order: 3; }
-  .d-n-local-txt { order: 1; }
-  .d-n-fachada { order: 2; }
-  .d-n-fachada { margin: 0; aspect-ratio: 1574 / 1015; }
+  .d-n-local-in { display: grid; gap: var(--s-6); align-items: start; }
+  .d-n-fachada { margin: 0; }
+  .d-n-fachada .d-foto { aspect-ratio: 1574 / 1015; }
+  .d-n-fachada .d-pie a { color: var(--magenta); }
+  .d-n-video { width: min(300px, 78%); justify-self: center; }
+  .d-n-video-t { margin: 0 0 var(--s-3); font-family: var(--f-display); font-size: var(--t-xl); color: var(--ink); }
   @media (min-width: 900px) {
-    .d-n-local-in { grid-template-columns: minmax(240px, 300px) 1fr; grid-template-areas: 'txt txt' 'video foto'; column-gap: var(--s-7); align-items: end; }
-    .d-n-local-txt { grid-area: txt; max-width: 52ch; }
-    .d-n-local-video { grid-area: video; width: auto; justify-self: stretch; }
-    .d-n-fachada { grid-area: foto; }
+    .d-n-local-in--1 { grid-template-columns: 1fr minmax(240px, 300px); column-gap: var(--s-7); align-items: center; }
+    .d-n-local-in--2 { grid-template-columns: 1fr minmax(200px, 260px) minmax(200px, 260px); column-gap: var(--s-6); align-items: center; }
+    .d-n-video { width: auto; justify-self: stretch; }
   }
-
   .d-n-metodo { background: var(--paper); }
   .d-n-m-lista { list-style: none; display: grid; gap: var(--s-4); }
   .d-n-m-lista li { padding: var(--s-5); border-radius: var(--d-radius-lg); background: var(--d-crema); }
@@ -164,23 +131,6 @@ const prop = (id: FotoId) => { const s = foto(id).src; return `${s.width} / ${s.
   .d-n-m-lista p { margin: 0; font-size: var(--t-sm); }
   @media (min-width: 720px) { .d-n-m-lista { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .d-n-m-lista { grid-template-columns: repeat(4, 1fr); } }
-
-  .d-n-salon { padding-top: 0; }
-  .d-n-salon-in { display: grid; gap: var(--s-5); }
-  .d-n-s1 { margin: 0; aspect-ratio: 16 / 10; }
-  @media (min-width: 960px) {
-    .d-n-salon-in { grid-template-columns: 5fr 7fr; column-gap: var(--s-7); align-items: center; }
-  }
-
-  .d-n-trabajos { scroll-margin-top: var(--header-h); }
-  .d-n-trabajos .d-head p { color: #d9c6cf; }
-  .d-n-galeria { list-style: none; columns: 2; column-gap: var(--s-4); }
-  .d-n-galeria li { break-inside: avoid; margin-bottom: var(--s-5); }
-  .d-n-galeria figure { margin: 0; }
-  .d-n-galeria .d-foto { background: rgba(255, 255, 255, .06); }
-  .d-n-galeria figcaption { display: grid; margin-top: var(--s-2); font-size: var(--t-sm); color: #fffdfd; line-height: 1.4; }
-  .d-n-galeria figcaption span { font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--d-acento-oscuro); }
-  @media (min-width: 960px) { .d-n-galeria { columns: 3; column-gap: var(--s-6); } .d-n-galeria li { margin-bottom: var(--s-6); } }
 
   .d-n-resenas ul { list-style: none; display: grid; gap: var(--s-6); margin-bottom: var(--s-6); }
   .d-n-resenas blockquote { margin: 0; }

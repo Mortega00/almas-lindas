@@ -48,7 +48,7 @@ Se distinguió el tipo de certificado según lo que dice cada uno. No se invent�
 - 1 grupal de un taller que no está en el catálogo.
 
 Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
-- **Certificado oculto de forma irreversible** con pixelado, desenfoque y velado: nombre, DNI, QR y firmas quedan ilegibles también al ampliar.
+- **Máscaras localizadas, opacas e irreversibles** sobre nombre, DNI, QR o código de validación, firmas y credenciales. Se mantienen visibles el diseño del certificado, la Cámara Argentina, el tipo (aprobación o asistencia) y la capacitación. Revisadas a máxima resolución una por una (reemplazan el desenfoque completo anterior).
 - Encuadre uniforme 3:4, a 900×1200 px.
 - Leve ajuste de contraste y nitidez, sin tocar rostros, cuerpos ni resultados.
 - Guardadas sin metadatos.
@@ -94,3 +94,18 @@ Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
    - El PDF actual habla de un intensivo de 6 horas.
    - La versión anterior de la ficha decía «dos encuentros» (día 1 teoría, día 2 práctica).
    - Se tomó el PDF. Hay que confirmar si son uno o dos encuentros.
+
+
+## Entrega del 17/12/2026 (tarde)
+
+| Archivo | Contenido | Uso |
+| --- | --- | --- |
+| `WhatsApp Image 2026-12-17 at 19.31.41.jpeg` | Corte masculino con platinado, de costado, con anteojos | Foto principal de Colorimetría para Barberos (`colorimetria-barberia-platinado`) |
+| `WhatsApp Image 2026-12-17 at 133.31.41.jpeg` | Platinado sobre un chico que podría ser menor | **No publicada** (autorización pendiente) |
+| `WhatsApp Image 2026-12-17 at 19.34.41.jpeg` | Platinado sobre un chico que podría ser menor | **No publicada** (autorización pendiente) |
+| `WhatsApp Image 2026-12-17 at 19.33.17.jpeg` | Cabello largo, lacio, castaño rojizo sobre capa roja | Foto principal del Taller de Tratamientos Capilares (`tratamientos-capilares-resultado-lacio`) |
+| `WhatsApp Video 2026-12-17 at 18.05.49.mp4` | 83 s, procedimiento de alisado con equipo dorado y luz azul | Fotograma de 50 s: `alisado-fotonico-equipo-salon` y hero de D en celular |
+| `WhatsApp Video 2026-12-17 at 1905.49.mp4` | 32 s, resultado de cabello largo y brillante | Sin uso por ahora (no se sabe si corresponde a un servicio o a una práctica) |
+| `WhatsApp Video 2026-12-17 at 18.41.43.mp4` | 26 s, de la puerta al salón | `public/video/entrada-salon.mp4` en Nosotros (sin audio) |
+
+Las cuatro fotos son de 960×1280 y no traen metadatos EXIF. Los originales no se modificaron.

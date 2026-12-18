@@ -14,13 +14,16 @@
   --d-ciruela-2: #2e1d28;
   --d-sobre-oscuro: #ecdde4;
   --d-acento-oscuro: #f3c6d9;
-  --d-sec: clamp(4rem, 2.8rem + 5vw, 7.5rem); /* ritmo entre secciones */
-  /* Dorado champagne institucional: complemento, nunca protagonista. Sólo trazos, estados y números
-     grandes; no se usa para texto chico (no alcanza contraste AA sobre fondos claros). */
-  --d-oro: #b49a68;
-  --d-oro-hondo: #8a7243; /* dorado legible sobre claro (4.5:1 sobre porcelana) */
-  --d-oro-suave: rgba(180, 154, 104, .38);
-  --d-oro-claro: #d9c69c; /* sobre ciruela y sobre fotos oscuras */
+  --d-sec: clamp(3rem, 2.2rem + 3.2vw, 5.25rem); /* ritmo entre secciones (más compacto en escritorio) */
+  /* Dorado champagne luminoso: acento de jerarquía, nunca protagonista. Tres tonos según el fondo:
+     --d-oro (#C59D52) trazos y estados sobre claro; --d-oro-claro (#E8CE96) sobre ciruela y fotos (9:1);
+     --d-oro-luz para el brillo superior del número del respaldo. Para texto chico sobre claro, --d-oro-hondo (4.8:1). */
+  --d-oro: #c59d52;
+  --d-oro-vivo: #d4af67;
+  --d-oro-claro: #e8ce96;
+  --d-oro-luz: #f6e6c2;
+  --d-oro-hondo: #86652a;
+  --d-oro-suave: rgba(212, 175, 103, .42);
 }
 
 /* Tipografía */
@@ -33,8 +36,11 @@
 .d-num { font-family: var(--f-display); font-style: italic; color: var(--magenta); }
 
 /* Ritmo */
+/* En D se aprovecha mejor el ancho de escritorio (A, B y C siguen con 1200 px). */
+html.op-d { --wrap: 1280px; }
+@media (min-width: 1680px) { html.op-d { --wrap: 1380px; } }
 .d-sec { padding-block: var(--d-sec); }
-.d-head { display: grid; gap: var(--s-3); margin-bottom: clamp(2rem, 1.4rem + 2vw, 3.5rem); }
+.d-head { display: grid; gap: var(--s-3); margin-bottom: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem); }
 .d-head p { margin: 0; color: var(--muted); max-width: 52ch; }
 @media (min-width: 900px) {
   .d-head--split { grid-template-columns: 1fr auto; align-items: end; column-gap: var(--s-8); }
@@ -90,3 +96,21 @@
 @media (hover: none) {
   .d-chip:active, .btn:active { box-shadow: inset 0 0 0 1px var(--d-oro); }
 }
+
+/* ---------- Botones de D (auditoría dic. 2026) ----------
+   Más presencia y área táctil (52 px), foco visible con anillo doble, ícono de WhatsApp siempre en un disco propio
+   para que no se funda con el fondo del botón. Sólo afecta a la opción D (html.op-d). */
+.op-d .btn { min-height: 50px; padding: .8em 1.55em; font-size: .975rem; letter-spacing: .005em; -webkit-tap-highlight-color: transparent; }
+.op-d .btn:focus-visible { outline: 2px solid var(--d-oro-vivo); outline-offset: 3px; }
+.op-d .btn:active { transform: scale(.975); }
+/* Ícono de WhatsApp dentro de un disco: blanco con glifo magenta en el botón principal, verde con glifo blanco
+   en los botones claros (footer, sobre ciruela). Así nunca queda del mismo tono que el fondo. */
+.op-d .btn > svg[data-i='wa'] { box-sizing: content-box; width: 17px; height: 17px; padding: 5.5px; margin-left: -.7em; border-radius: 50%; background: #fffdfd; color: var(--magenta); }
+.op-d .btn--claro > svg[data-i='wa'], .op-d .btn--wa-claro > svg[data-i='wa'], .op-d .site-footer .btn > svg[data-i='wa'] { background: var(--wa); color: #fff; }
+.op-d .btn--ghost > svg[data-i='wa'] { padding: 0; margin-left: 0; width: 19px; height: 19px; background: none; color: var(--wa); }
+.op-d .btn--linea:focus-visible { outline-color: var(--magenta); }
+@media (hover: none) { .op-d .btn:active { box-shadow: 0 0 0 3px var(--d-oro-suave); } }
+/* Footer: el botón de WhatsApp pasa a blanco cálido con filete dorado; el disco verde del ícono resalta sobre él */
+.op-d .site-footer .f-top a.btn { --bg: #fffdfd; --fg: var(--ink); --bd: var(--d-oro-claro); min-height: 54px; padding-inline: 1.3em 1.7em; font-size: 1rem; }
+.op-d .site-footer .f-top a.btn:hover { --bg: var(--d-oro-luz); --bd: var(--d-oro-vivo); }
+.op-d .site-footer .f-top a.btn:focus-visible { outline-color: var(--d-oro-claro); }
