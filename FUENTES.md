@@ -30,6 +30,8 @@ Material entregado por la clienta. **Antes de publicar el sitio definitivo hay q
 | colorimetria-barberia-platinado | `material-nuevo/WhatsApp Image 2026-12-17 at 19.31.41.jpeg`: corte masculino con platinado, de costado y con anteojos. Sólo recorte (860×1075), sin cambios de color | Tarjeta y ficha de Colorimetría para Barberos y Lady Barber (reemplaza la foto de Pexels) |
 | tratamientos-capilares-resultado-lacio | `material-nuevo/WhatsApp Image 2026-12-17 at 19.33.17.jpeg`: cabello largo, lacio, castaño rojizo. Sólo recorte (960×1200), sin tocar brillo, color ni textura | Tarjeta y ficha del Taller de Tratamientos Capilares, galería de trabajos (prácticas) |
 | cosmetologia-radiofrecuencia | Fotograma (1,7 s) del video `1000666230`, confirmado por Gabriela como radiofrecuencia: cabezal sobre la frente, guantes y gel. 576×1024, sin metadatos, sin retoque de piel | Tarjeta y ficha de Cosmetología Inicial (reemplaza a `facial-gabinete`, ilustrativa) |
+| facial-cabezal-frente | Fotograma (7,6 s) del video facial `WhatsApp Video 2026-12-18 at 16.43.58.mp4` (el «1000666350» del pedido): mano con guante y cabezal redondo sobre la frente, con vincha; sin ojos. Recorte 352×520, ampliación ×2 (Lanczos) y nitidez suave; sin retoque de piel | Tratamientos (facial, «Así trabajamos en el gabinete»), Nosotros (Momentos) |
+| facial-cabezal-mejilla | Fotograma (29,4 s) del mismo video: cabezal cilíndrico sobre la mejilla, con guantes. Recorte superior 352×380 que deja afuera los labios; mismo tratamiento | Tratamientos (facial), ficha de Cosmetología Inicial |
 | alisado-fotonico-equipo-salon | Fotograma (50 s) del video `WhatsApp Video 2026-12-17 at 18.05.49.mp4`: equipo con luz azul sobre el cabello. Recorte vertical, ampliación Lanczos y nitidez suave | Ficha del Alisado (foto adicional), hero de D (celular) |
 
 ### Hero anterior de D (`src/assets/hero`)
@@ -70,6 +72,7 @@ Copias recodificadas (H.264, sin metadatos, `faststart`) de videos entregados po
 | inauguracion.mp4 / .jpg (**no publicado**) | `material-nuevo/video-inauguracion.mp4` (con sonido). Movido a `preparado/video/`, fuera del sitio y del repositorio, hasta confirmar su origen (cartel «Distribuidor Saphirus») | Preparado para Nosotros D: `publicar: false` en `src/data/videos.ts` |
 | alisado-fotonico-laser.mp4 / .jpg | Video de WhatsApp de 17,6 s: aplicación con luz azul en el salón (sin sonido) | Ficha Alisado Fotónico Láser |
 | colorimetria-formula-balanza.mp4 / .jpg | Video de WhatsApp de 8,3 s: fórmula de decoloración en balanza (sin sonido) | Ficha Máster en Colorimetría Avanzada |
+| cosmetologia-aparatologia.mp4 / .jpg | `WhatsApp Video 2026-12-18 at 16.43.58.mp4`, tramo de 2,8 s a 7,75 s (5 s, 352×624, sin sonido, 470 KB): cabezal redondo sobre la frente, sin el rostro. La técnica no se nombra hasta que Gabriela la confirme | Ficha Cosmetología Inicial, junto al de radiofrecuencia |
 | cosmetologia-radiofrecuencia.mp4 / .jpg | `1000666230`, tramo de 1,05 s a 4,75 s (3,7 s, 540×960, sin sonido): sólo la radiofrecuencia sobre la frente. Se dejaron afuera el resultado de cabello (6–9,5 s) y el rostro completo de la clienta (desde 10,5 s) | Ficha Cosmetología Inicial, «Así se trabaja en el gabinete» |
 
 El tercer video de procedimiento (6,2 s, misma aplicación en el lavacabezas) no se usa: repite lo que muestra el de 17,6 s.

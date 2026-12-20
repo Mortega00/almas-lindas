@@ -42,6 +42,10 @@ Actualizado el 18/12/2026, después del refinamiento editorial, visual y funcion
 21. **Términos y condiciones y política de privacidad.** Estructura preparada, sin publicar. Faltan los datos listados en `legales-pendientes.md`.
 22. **Hero del inicio de D: video de stock.** El fondo es un video ambiental armado con clips de Pexels y Mixkit (licencias que permiten uso comercial; detalle en `FUENTES.md`). No es el salón ni sus alumnas y no se presenta como propio. Confirmar que Gabriela está conforme con el resultado; si más adelante hay videos propios de buena calidad (horizontales y verticales), se pueden reemplazar las escenas.
 23. **Más fotos de coloración masculina.** Para sumar trabajos a Colorimetría para Barberos y a Resultados hacen falta fotos de clientes adultos o la autorización del responsable de los chicos de `133.31.41` y `19.34.41` (ver 10b).
+24. **Video facial del 18/12 (`WhatsApp Video 2026-12-18 at 16.43.58.mp4`).**
+    - **Técnica:** confirmar qué aparatología es (¿la misma radiofrecuencia, con dos cabezales?). Mientras tanto el sitio dice «aparatología facial» y no lo asocia a ningún tratamiento de la lista.
+    - **Rostro:** entre los segundos 8 y 30 (y desde el 31) se ve el rostro completo de la clienta. Sólo se publicaron tramos sin rostro. Para usar el tramo 18–30 s hace falta su autorización.
+    - **Calidad:** el archivo llegó en 352×624 (comprimido por WhatsApp). Si existe el original del teléfono, conviene pedirlo.
 
 ## Resuelto en esta etapa
 - **Galería de egresados:** el desenfoque total se reemplazó por máscaras localizadas (nombre, DNI, QR o código, firmas y credenciales). Se ven el diseño del certificado, la Cámara Argentina, el tipo y la capacitación.

@@ -40,12 +40,19 @@ const totalTemas = c.programa.reduce((n, m) => n + m.items.length, 0);
 const extrasD: Record<string, FotoId[]> = {
   'peluqueria-integral-intensivo': ['practica-peluqueria-salon'],
   'tratamientos-capilares': ['capilar-resultado-lacio-oscuro', 'capilar-resultado-castano-brillo', 'servicio-capilar-resultado'],
+  'cosmetologia-inicial': ['facial-cabezal-mejilla'],
 };
 // Opción D: videos propios que todavía no están en los datos compartidos
-const videosD: Record<string, Capacitacion['video']> = {
-  'cosmetologia-inicial': { src: '/video/cosmetologia-radiofrecuencia.mp4', poster: '/video/cosmetologia-radiofrecuencia.jpg', pie: 'Radiofrecuencia facial en nuestro gabinete', ancho: 540, alto: 960 },
+type VideoFicha = NonNullable<Capacitacion['video']>;
+const videosD: Record<string, VideoFicha[]> = {
+  'cosmetologia-inicial': [
+    { src: '/video/cosmetologia-radiofrecuencia.mp4', poster: '/video/cosmetologia-radiofrecuencia.jpg', pie: 'Radiofrecuencia facial en nuestro gabinete', ancho: 540, alto: 960 },
+    // Video facial del 18/12 (2,8–7,75 s): sin el rostro. La técnica no se nombra hasta confirmarla
+    { src: '/video/cosmetologia-aparatologia.mp4', poster: '/video/cosmetologia-aparatologia.jpg', pie: 'Aparatología facial con cabezal redondo', ancho: 352, alto: 624 },
+  ],
 };
-const video = videosD[c.slug] ?? c.video;
+const videos: VideoFicha[] = videosD[c.slug] ?? (c.video ? [c.video] : []);
+const video = videos.length > 0;
 const extra = (extrasD[c.slug] ?? c.fotosExtra ?? []).filter((id) => id !== fotoDeD(c.slug));
 // Resultados capilares: el taller enseña estas técnicas; las fotos son resultados hechos en el salón
 const esResultados = c.slug === 'tratamientos-capilares';
@@ -158,10 +165,10 @@ const vertical = principal.height > principal.width;
         <section class="wrap d-fi-sec" aria-labelledby="d-fi-clase">
           <h2 class="d-h3" id="d-fi-clase" data-r="up">{esResultados ? <>Resultados en <em>nuestro salón</em></> : c.slug === 'cosmetologia-inicial' ? <>Así se trabaja <em>en el gabinete</em></> : <>Así se trabaja <em>en clase</em></>}</h2>
           {esResultados && <p class="d-fi-nota">Algunos trabajos capilares terminados en nuestro salón.</p>}
-          <ul class={`d-fi-extra${video ? ' d-fi-extra--video' : ''}${esResultados ? ' d-fi-extra--vert' : ''}${comparacion ? ' d-fi-extra--comp' : ''}`} data-visor-grupo>
+          <ul class={`d-fi-extra${video ? ' d-fi-extra--video' : ''}${videos.length > 1 ? ' d-fi-extra--videos' : ''}${esResultados ? ' d-fi-extra--vert' : ''}${comparacion ? ' d-fi-extra--comp' : ''}`} data-visor-grupo>
             {comparacion && (<li class="d-fi-comp" data-r="up"><AntesDespues antes={comparacion.antes} despues={comparacion.despues} pie={comparacion.t} modo="deslizador" sizes="(min-width: 760px) 32vw, 92vw" /></li>)}
-            {video && (<li class="d-fi-extra-video"><Video {...video} /></li>)}
-            {extra.map((id, i) => (<li class="d-foto" data-r="up" style={`--i:${i}`}><Ampliable id={id} pie={foto(id).alt} sizes="(min-width: 900px) 30vw, 50vw" widths={[400, 700, 1000]} position={esResultados ? '50% 25%' : undefined} /></li>))}
+            {videos.map((v) => (<li class="d-fi-extra-video"><Video {...v} /></li>))}
+            {extra.map((id, i) => (<li class="d-foto" data-r="up" style={`--i:${i}`}><Ampliable id={id} pie={foto(id).alt} sizes="(min-width: 900px) 30vw, 50vw" widths={[400, 700, 1000]} position={esResultados ? '50% 25%' : videos.length > 1 ? '80% 50%' : undefined} /></li>))}
           </ul>
         </section>
       )}
@@ -356,6 +363,14 @@ const vertical = principal.height > principal.width;
   @media (min-width: 700px) {
     .d-fi-extra--video { grid-template-columns: minmax(240px, 300px) repeat(2, minmax(0, 1fr)); align-items: start; }
     .d-fi-extra--video li.d-fi-extra-video { grid-column: 1; grid-row: span 2; max-width: none; }
+    /* Dos videos verticales: uno al lado del otro y las fotos en la tercera columna */
+    .d-fi-extra--videos { grid-template-columns: repeat(3, minmax(0, 260px)); }
+    .d-fi-extra--videos li.d-foto { aspect-ratio: 3 / 4; }
+    .d-fi-extra--videos li.d-fi-extra-video { grid-column: auto; }
+  }
+  @media (max-width: 699px) {
+    .d-fi-extra--videos li.d-fi-extra-video { grid-column: auto; max-width: none; }
+    .d-fi-extra--videos li.d-foto { grid-column: 1 / -1; }
   }
 
   /* Certificación */

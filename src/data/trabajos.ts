@@ -38,6 +38,7 @@ const momentosTodos: ItemTrabajo[] = [
   { tipo: 'foto', id: 'peluqueria-corte-modelos', t: 'Tijera en mano, bajo nuestro cartel' },
   { tipo: 'foto', id: 'colorimetria-apuntes-colores-frios', t: 'Apuntes para repasar en casa', inicio: true },
   { tipo: 'foto', id: 'colorimetria-aplicacion-alumna', t: 'Preparando la primera aplicación de color' },
+  { tipo: 'foto', id: 'facial-cabezal-frente', t: 'Aparatología facial en el gabinete, con guantes y gel' },
 ];
 
 const disponible = (x: ItemTrabajo) => (x.tipo === 'foto' ? hay(x.id) : hay(x.antes) && hay(x.despues));
@@ -51,6 +52,11 @@ const porCategoria: Record<string, ItemTrabajo[]> = {
     { tipo: 'comparacion', antes: 'cejas-2-antes', despues: 'cejas-2-despues', t: 'Cejas definidas y peinadas hacia arriba', modo: 'par' },
     { tipo: 'comparacion', antes: 'cejas-3-antes', despues: 'cejas-3-despues', t: 'Cejas con forma y prolijas', modo: 'deslizador' },
   ],
+  // Facial: procedimiento en el gabinete (no es un resultado). Técnica a confirmar: no se asocia a un tratamiento puntual
+  facial: [
+    { tipo: 'foto', id: 'facial-cabezal-frente', t: 'Cabezal redondo sobre la frente, con gel conductor', position: '50% 30%' },
+    { tipo: 'foto', id: 'facial-cabezal-mejilla', t: 'El cabezal sobre la mejilla, siempre con guantes', position: '80% 50%' },
+  ],
   capilar: [
     { tipo: 'comparacion', antes: 'capilar-alisado-antes', despues: 'capilar-alisado-despues', t: 'De ondas con frizz a un lacio con brillo', modo: 'deslizador' },
     { tipo: 'foto', id: 'capilar-resultado-lacio-oscuro', t: 'Lacio profundo, con brillo de punta a punta', position: '50% 30%' },
@@ -58,6 +64,8 @@ const porCategoria: Record<string, ItemTrabajo[]> = {
   ],
 };
 export const resultadosCategoria = (id: string) => (porCategoria[id] ?? []).filter(disponible);
+/** Áreas cuyo bloque muestra el procedimiento y no resultados terminados. */
+export const esProcedimiento = (id: string) => id === 'facial';
 
 /** Comparación que reemplaza a la foto ilustrativa del área, si está disponible. */
 const ladoCategoria: Record<string, ItemTrabajo> = {

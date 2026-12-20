@@ -46,6 +46,9 @@ export const defs = {
   'capilar-resultado-lacio-oscuro': { alt: 'Cabello oscuro, lacio y con mucho brillo, terminado en nuestro salón' },
   'capilar-resultado-castano-brillo': { alt: 'Cabello largo castaño, lacio y brillante, terminado en nuestro salón' },
   'cosmetologia-radiofrecuencia': { alt: 'Radiofrecuencia facial en nuestro gabinete: el cabezal sobre la frente, con guantes y gel conductor' },
+  // Fotogramas del video facial del 18/12 (WhatsApp 16.43.58), sin el rostro: técnica a confirmar, no se nombra
+  'facial-cabezal-frente': { alt: 'Aparatología facial en nuestro gabinete: cabezal redondo sobre la frente, con guantes y gel' },
+  'facial-cabezal-mejilla': { alt: 'Aparatología facial en nuestro gabinete: el cabezal sobre la mejilla, con guantes' },
   'facial-aparatologia-gabinete': { alt: 'Tratamiento facial con aparatología en nuestro gabinete: cabezal sobre la frente, con guantes' },
   'peluqueria-corte-modelos': { alt: 'Alumnos cortando el cabello a modelos bajo el cartel luminoso de Almas Lindas, con la docente al lado' },
   'peluqueria-practica-modelo': { alt: 'Alumna trabajando el cabello de una modelo durante una práctica de peluquería' },

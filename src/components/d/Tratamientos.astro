@@ -9,7 +9,7 @@ import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import Ampliable from './Ampliable.astro';
 import AntesDespues from './AntesDespues.astro';
-import { resultadosCategoria, comparacionCategoria, fotoServicio } from '../../data/trabajos';
+import { resultadosCategoria, comparacionCategoria, fotoServicio, esProcedimiento } from '../../data/trabajos';
 import { categoriasServicios } from '../../data/servicios';
 import { fotoCategoriaD as fotoCategoria } from '../../data/fotos';
 import { waLink, mensajes } from '../../lib/whatsapp';
@@ -79,7 +79,7 @@ const ancha = (id: string) => id === 'cejas';
       </div>
       {resultadosCategoria(c.id).length > 0 && (
         <div class="d-t-resul">
-          <h3 class="d-h3">Resultados en <em>nuestro salón</em></h3>
+          <h3 class="d-h3">{esProcedimiento(c.id) ? <>Así trabajamos <em>en el gabinete</em></> : <>Resultados en <em>nuestro salón</em></>}</h3>
           <ul class={`d-t-resul-grid d-t-resul-grid--${c.id}`} data-visor-grupo>
             {resultadosCategoria(c.id).map((x, j) => (
               <li class:list={[{ 'd-t-resul-alto': x.tipo === 'comparacion' && x.modo === 'par' }]} data-r="up" style={`--i:${j % 3}`}>
@@ -228,6 +228,9 @@ const ancha = (id: string) => id === 'cejas';
   }
   /* Capilar: la comparación es casi cuadrada y las fotos 3:4. Con columnas 4:3:3 las tres quedan de la misma altura sin recortar nada */
   @media (min-width: 600px) { .d-t-resul-grid--capilar { grid-template-columns: 4fr 3fr 3fr; } }
+  /* Facial: fotogramas de un video de baja resolución; se muestran chicos para que no pierdan nitidez */
+  .d-t-resul-grid.d-t-resul-grid--facial { grid-template-columns: repeat(2, minmax(0, 300px)); gap: var(--s-4); }
+  .d-t-resul-grid--facial .d-foto { aspect-ratio: 3 / 4; }
   .d-t-sfoto { width: min(100%, 420px); aspect-ratio: 819 / 337; margin-bottom: var(--s-2); }
 
   .d-t-pie { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); font-size: var(--t-sm); color: var(--muted); }
