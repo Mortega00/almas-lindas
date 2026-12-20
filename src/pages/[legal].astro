@@ -1,0 +1,53 @@
+---
+/**
+ * Términos y condiciones y Política de privacidad. Se generan siempre; mientras no estén aprobados
+ * (`publicar: false` en src/data/legales.ts) salen como BORRADOR: aviso visible, noindex, fuera del sitemap y sin enlace en el pie.
+ */
+import Base from '../layouts/Base.astro';
+import Sistema from '../components/d/Sistema.astro';
+import { legales, type DocumentoLegal } from '../data/legales';
+import { rutas } from '../lib/rutas';
+import { migas } from '../lib/schema';
+export function getStaticPaths() {
+  return legales.map((l) => ({ params: { legal: l.slug }, props: { doc: l } }));
+}
+const { doc } = Astro.props as { doc: DocumentoLegal };
+const borrador = !doc.publicar;
+const otro = legales.find((l) => l.slug !== doc.slug)!;
+---
+<Base op="D" title={doc.titulo} description={`${doc.titulo} del sitio de Almas Lindas — Estética & Formación, Lomas de Zamora.`} noindex={borrador} jsonLd={borrador ? undefined : migas([{ nombre: 'Inicio', ruta: rutas.inicio }, { nombre: doc.titulo, ruta: rutas.legal(doc.slug) }])}>
+  <Sistema />
+  <article class="wrap d-legal">
+    {borrador && (
+      <aside class="d-legal-borrador" role="note">
+        <strong>Borrador para revisión.</strong> Este texto todavía no está aprobado y no tiene validez. Lo marcado como «A confirmar» lo debe completar Almas Lindas, y el documento final lo tiene que revisar un profesional.
+      </aside>
+    )}
+    <p class="d-eyebrow">Información legal</p>
+    <h1 class="d-h1">{doc.titulo}</h1>
+    <p class="d-legal-fecha">{doc.actualizado ? `Última actualización: ${doc.actualizado}` : 'Fecha de vigencia: a confirmar'}</p>
+    <p class="d-lead">{doc.intro}</p>
+    {doc.secciones.map((s, i) => (
+      <section aria-labelledby={`l-${i}`}>
+        <h2 class="d-h3" id={`l-${i}`}>{s.titulo}</h2>
+        {s.parrafos.map((p) => <p>{p}</p>)}
+        {borrador && s.pendientes?.length ? (
+          <div class="d-legal-pend"><p class="d-legal-pend-t">A confirmar</p><ul>{s.pendientes.map((p) => <li>{p}</li>)}</ul></div>
+        ) : null}
+      </section>
+    ))}
+    <p class="d-legal-otro"><a class="link-arrow" href={rutas.legal(otro.slug)}>{otro.titulo}</a></p>
+  </article>
+</Base>
+<style>
+  .d-legal { max-width: 760px; padding-block: var(--s-8) var(--s-9); }
+  .d-legal .d-h1 { margin-bottom: var(--s-2); }
+  .d-legal section { margin-top: var(--s-7); }
+  .d-legal section p { max-width: 68ch; }
+  .d-legal-fecha { color: var(--muted); font-size: var(--t-sm); margin-bottom: var(--s-5); }
+  .d-legal-borrador { margin-bottom: var(--s-6); padding: var(--s-4) var(--s-5); border-radius: 14px; background: #fbf1de; border: 1px solid #e3c98f; color: #4a3a1c; font-size: var(--t-sm); line-height: 1.55; }
+  .d-legal-pend { margin-top: var(--s-3); padding: var(--s-3) var(--s-4); border-left: 3px solid #d7b46a; background: #fdf8ee; border-radius: 0 10px 10px 0; font-size: var(--t-sm); }
+  .d-legal-pend-t { font-weight: 600; color: #6b5220; margin-bottom: var(--s-1); }
+  .d-legal-pend ul { margin: 0; padding-left: 1.1em; display: grid; gap: .3em; }
+  .d-legal-otro { margin-top: var(--s-8); }
+</style>

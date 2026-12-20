@@ -6,8 +6,8 @@ import serifItUrl from '@fontsource-variable/newsreader/files/newsreader-latin-w
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
-import Icon from '../components/Icon.astro';
-import { waLink, mensajes } from '../lib/whatsapp';
+import WaFlotante from '../components/WaFlotante.astro';
+import type { ContextoWa } from '../lib/whatsapp';
 import { u, type Op } from '../lib/rutas';
 import { sitio } from '../data/sitio';
 
@@ -17,16 +17,20 @@ interface Props {
   description?: string;
   /** Inicio de la propuesta: muestra la entrada animada de marca */
   intro?: boolean;
-  waMensaje?: string;
+  /** Invitación y mensaje del WhatsApp flotante (src/lib/whatsapp.ts → contextos). */
+  wa?: ContextoWa;
+  /** Página que no debe indexarse nunca (borradores). */
+  noindex?: boolean;
   /** Título completo para <title> (si falta: «title · Almas Lindas»). Sólo afecta a la pestaña y a buscadores. */
   tituloSeo?: string;
   /** Datos estructurados de la página (JSON-LD). */
   jsonLd?: object | object[];
 }
-const { op, title, description = 'Almas Lindas — Estética y formación profesional en Lomas de Zamora.', intro = false, waMensaje = mensajes.general(), tituloSeo, jsonLd } = Astro.props;
-const esD = op === 'D';
-const tituloPagina = esD ? (tituloSeo ?? `${title} · Almas Lindas`) : `${title} · Almas Lindas · Propuesta ${op}`;
-const canonica = `${sitio.urlBase}${Astro.url.pathname.replace(/^\/almas-lindas/, '')}`;
+const { op, title, description = 'Almas Lindas — Estética y formación profesional en Lomas de Zamora.', intro = false, wa, tituloSeo, jsonLd, noindex = false } = Astro.props;
+const esD = true;
+const tituloPagina = tituloSeo ?? `${title} · Almas Lindas`;
+const ruta = sitio.base && Astro.url.pathname.startsWith(sitio.base) ? Astro.url.pathname.slice(sitio.base.length) : Astro.url.pathname;
+const canonica = `${sitio.urlBase}${ruta || '/'}`;
 const imagenSocial = `${sitio.urlBase}${sitio.imagenSocial}`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -37,7 +41,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloPagina}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={esD && sitio.indexar ? 'index, follow' : 'noindex, nofollow, noarchive'} />
+    <meta name="robots" content={sitio.indexar && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow, noarchive'} />
     {esD && (
       <>
         <link rel="canonical" href={canonica} />
@@ -95,8 +99,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer op={op} />
-    {op !== 'D' && <a class="volver" href={u('/')}><Icon name="grid" /><span><b>{op === 'D' ? 'Propuesta integral' : `Propuesta ${op}`}</b><span class="lg"> · </span><span class="lg">Ver todas</span></span><span class="sr-only"> (volver al selector de propuestas)</span></a>}
-    <a class="wa-float" href={waLink(waMensaje)} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp (se abre WhatsApp)"><Icon name="wa" /></a>
+    <WaFlotante ctx={wa} />
     <script>
       // Revelado una sola vez por bloque (umbral ~15 %). El contenido ya está visible sin JS.
       if (document.documentElement.classList.contains('rv')) {
@@ -106,8 +109,8 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         );
         document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
       }
-      // Opción D: el WhatsApp flotante se oculta cuando el footer (que ya tiene su botón) está a la vista
-      const wa = document.querySelector<HTMLElement>('.op-d .wa-float');
+      // El WhatsApp flotante se oculta cuando el footer (que ya tiene su botón) está a la vista
+      const wa = document.querySelector<HTMLElement>('[data-wa-flotante]');
       const pie = document.querySelector('.site-footer');
       if (wa && pie) new IntersectionObserver(([e]) => wa.classList.toggle('wa-oculto', e.isIntersecting)).observe(pie);
     </script>

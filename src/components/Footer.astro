@@ -4,23 +4,18 @@ import Firma from './Firma.astro';
 import { negocio } from '../data/negocio';
 import { cursos, talleres } from '../data/formacion';
 import { waLink, mensajes } from '../lib/whatsapp';
-import { rutasOp, type Op } from '../lib/rutas';
+import { rutas as r, u } from '../lib/rutas';
 import { legalesPublicados } from '../data/legales';
-const { op } = Astro.props as { op: Op };
-const r = rutasOp(op);
-/** En la opción D los grupos de enlaces se pliegan en celular (sin JS quedan abiertos). */
-const plegable = op === 'D';
+/** Los grupos de enlaces se pliegan en celular (sin JS quedan abiertos). */
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="f-top">
       <a class="f-logo" href={r.inicio} aria-label="Almas Lindas, inicio"><Firma tono="clara" alt="" /></a>
-      <p class="f-claim">{plegable ? 'Vení a cuidarte, a aprender y a animarte a más.' : 'Estética y formación profesional, con práctica real en el salón.'}</p>
+      <p class="f-claim">Vení a cuidarte, a aprender y a animarte a más.</p>
       <a class="btn" href={waLink(mensajes.general())} target="_blank" rel="noopener"><Icon name="wa" /><span>Escribinos por WhatsApp</span></a>
     </div>
     <div class="f-grid">
-      {plegable ? (
-        <>
           <details class="f-acc" open data-f-acc>
             <summary class="f-h">Cursos<span class="f-acc-i" aria-hidden="true"></span></summary>
             <nav aria-label="Cursos"><ul>{cursos.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul></nav>
@@ -40,29 +35,6 @@ const plegable = op === 'D';
               <li><a href={r.contacto}>Contacto</a></li>
             </ul></nav>
           </details>
-        </>
-      ) : (
-        <>
-        <nav aria-label="Cursos">
-          <p class="f-h">Cursos</p>
-          <ul>{cursos.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
-        </nav>
-        <nav aria-label="Talleres y tratamientos">
-          <p class="f-h">Talleres</p>
-          <ul>{talleres.map((c) => <li><a href={r.ficha(c.slug)}>{c.nombreCorto ?? c.nombre}</a></li>)}</ul>
-          <p class="f-h f-h2">Estética</p>
-          <ul><li><a href={r.tratamientos}>Tratamientos</a></li></ul>
-        </nav>
-        <nav aria-label="Almas Lindas">
-          <p class="f-h">Almas Lindas</p>
-          <ul>
-            <li><a href={r.gaby}>Nosotros</a></li>
-            <li><a href={r.trabajos}>Trabajos</a></li>
-            <li><a href={r.contacto}>Contacto</a></li>
-          </ul>
-        </nav>
-        </>
-      )}
       <div>
         <p class="f-h">Visitanos</p>
         <address>{negocio.direccion.calle}, {negocio.direccion.entreCalles}<br />{negocio.direccion.localidad}, {negocio.direccion.provincia}</address>
@@ -76,9 +48,10 @@ const plegable = op === 'D';
     <div class="f-legal">
       <p>© 2026 Almas Lindas — Estética &amp; Formación</p>
       <p>Certificaciones avaladas por la {negocio.certificadora}, según cada programa.</p>
-      {plegable && legalesPublicados.length > 0 && (
+      {legalesPublicados.length > 0 && (
         <p class="f-leyes">{legalesPublicados.map((l) => <a href={r.legal(l.slug)}>{l.titulo}</a>)}</p>
       )}
+      <p class="nodo-credit">Un proyecto de <a href="https://nododigital.com.ar/" target="_blank" rel="noopener" aria-label="NODO Digital (se abre en una pestaña nueva)"><img class="nodo-credit-mark" src={u('/nodo/nodo-transparente-96.png')} srcset={`${u('/nodo/nodo-transparente-64.png')} 64w, ${u('/nodo/nodo-transparente-96.png')} 96w`} sizes="38px" width="96" height="96" alt="" loading="lazy" decoding="async" /><span>NODO</span></a></p>
     </div>
   </div>
 </footer>
@@ -113,6 +86,11 @@ const plegable = op === 'D';
   .f-leyes { display: flex; flex-wrap: wrap; gap: var(--s-4); }
   .f-leyes a { color: #d9c6cf; }
   .f-leyes a:hover { color: #fffdfd; }
+  /* Firma de autoría de NODO Digital: mismo componente que en los demás proyectos (isotipo + NODO en violeta claro sobre fondo oscuro) */
+  .nodo-credit { display: inline-flex; align-items: center; gap: 5px; margin: 0; justify-self: start; }
+  .f-legal .nodo-credit a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: #b8a0ff; font-weight: 800; letter-spacing: .055em; }
+  .f-legal .nodo-credit a:hover { color: #d9ccff; }
+  .nodo-credit-mark { width: 38px; height: 38px; object-fit: contain; }
   .site-footer :global(:focus-visible) { outline-color: var(--rosa); }
   .f-acc summary { list-style: none; display: flex; align-items: center; justify-content: space-between; }
   .f-acc summary::-webkit-details-marker { display: none; }
@@ -133,5 +111,7 @@ const plegable = op === 'D';
     .f-top { grid-template-columns: auto 1fr auto; gap: var(--s-7); }
     .f-grid { grid-template-columns: repeat(4, 1fr); }
     .f-legal { grid-template-columns: 1fr auto; }
+    .f-legal > p:not(.nodo-credit) { grid-column: 1; }
+    .f-legal .nodo-credit { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
   }
 </style>

@@ -94,7 +94,13 @@ Fondo ambiental y decorativo del inicio de D. **Es material de bancos de stock: 
 - **Licencia Pexels** (https://www.pexels.com/license/, revisada el 18/12/2026): uso gratuito, comercial incluido, sin atribución obligatoria y con permiso para modificar. No se permite mostrar a personas identificables de forma ofensiva, vender copias sin cambios, sugerir que las personas o la marca respaldan un producto, redistribuirlo en otra plataforma de stock ni usarlo como marca.
 - **Mixkit Stock Video Free License** (https://mixkit.co/license/#videoFree, revisada el 18/12/2026): uso comercial y no comercial, se puede modificar e incorporar a proyectos, sin atribución obligatoria; no se puede redistribuir como archivo suelto ni usar como marca.
 - Autores y páginas verificados en Pexels el 18/12/2026.
-- Archivos: `hero-esc.webm` (VP9, 2,04 MB), `hero-esc.mp4` (H.264, 2,58 MB), `hero-cel.webm` (1,51 MB), `hero-cel.mp4` (1,62 MB). 20 s, 24 cuadros por segundo, sin audio, sin metadatos, `faststart`. Portadas: `src/assets/hero-video/poster-esc.jpg` y `poster-cel.jpg` (primer cuadro de cada versión).
+- **Cierre de marca (20/12/2026):**
+  - Después de la quinta escena hay un fundido de 1,2 s a un fondo ciruela oscuro, con un halo cálido tenue. Está generado con ffmpeg: no es una imagen de stock ni de IA.
+  - Sobre ese fondo aparece el **logo circular original** de Almas Lindas, el mismo del favicon (`sitio/src/assets/marca/logo-almas-lindas.png`, 620×620, con transparencia). Solo se redujo de tamaño, sin redibujarlo ni corregirle el color.
+  - El logo aparece con un fundido de 1,2 s, queda unos 2 s y se desvanece en 0,8 s. Después hay un fundido de 1,2 s hacia el primer cuadro de la escena 1, así el bucle no se corta.
+  - Ubicación: a la derecha en escritorio (centro en 880×360, 200 px) y arriba en celular (270×150, 190 px), fuera de la zona de textos. Se midió en 11 tamaños de pantalla, de 320×568 a 1920×1080.
+  - Script: `docs/hero/montar-cierre.sh`. La versión anterior, sin cierre, está en `respaldo/hero-v1/`.
+- Archivos: `hero-esc.webm` (VP9, 1,61 MB), `hero-esc.mp4` (H.264, 2,01 MB), `hero-cel.webm` (1,56 MB), `hero-cel.mp4` (1,66 MB). 25,8 s, 24 cuadros por segundo, sin audio, sin metadatos, `faststart`. Portadas: `src/assets/hero-video/poster-esc.jpg` y `poster-cel.jpg` (primer cuadro de cada versión).
 - Comportamiento: se carga después del evento `load`, sólo la versión del tamaño de pantalla; no se carga con movimiento reducido, ahorro de datos o conexión 2G (queda la portada); se pausa fuera de pantalla o con la pestaña oculta; botón «Pausar video» accesible con teclado.
 
 ## Fotos de alumnas y alumnos con su certificado (`src/assets/egresados`)
@@ -119,3 +125,7 @@ Albert Sans y Newsreader, vía Fontsource (SIL Open Font License 1.1).
 - Las comparaciones de cejas y labios se publicaron el 18/12, después de que NODO confirmara que son originales.
 - No se incorporaron imágenes de bancos ni generadas con IA.
 - El 18/12 (dirección artística) se sumó el video de stock del hero de D, documentado arriba. Sigue sin haber imágenes generadas con IA.
+
+## Firma de NODO Digital (`public/nodo`)
+
+En el pie va «Un proyecto de NODO», con el isotipo de NODO que se usa en los demás proyectos (`nodo-transparente-64.png` y `nodo-transparente-96.png`). Los archivos se copiaron sin cambios desde `C:\NODO\proyectos\web-osteopatia\assets`. El enlace lleva a https://nododigital.com.ar/.

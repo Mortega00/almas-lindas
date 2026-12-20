@@ -1,14 +1,20 @@
 /**
- * Configuración de publicación. Hoy: vista previa en GitHub Pages, sin indexación.
- * Al migrar al dominio definitivo ver docs/seo-checklist-publicacion.md (cambiar `indexar`, `urlBase` y `rutaD`).
+ * Configuración de publicación. Dominio y base vienen de astro.config.mjs (DESTINO / SITIO_URL).
+ * Ver docs/guia-lanzamiento.md antes de cambiar algo.
  */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const sitio = {
-  /** false en la vista previa: todas las páginas llevan noindex y el sitemap no se anuncia en robots.txt. */
-  indexar: false,
-  /** URL pública sin barra final. En el dominio definitivo, p. ej. 'https://www.almaslindas.com.ar' (a confirmar). */
-  urlBase: 'https://mortega00.github.io/almas-lindas',
-  /** Carpeta de la propuesta D dentro del sitio. En el sitio definitivo, D pasa a ser la raíz (''). */
-  rutaD: '/opcionD',
+  /** false hasta el lanzamiento autorizado: noindex en todas las páginas y sitemap sin anunciar. Se activa con INDEXAR=1. */
+  indexar: import.meta.env.INDEXAR === true,
+  /** URL pública sin barra final (p. ej. https://mortega00.github.io/almas-lindas). */
+  urlBase: `${String(import.meta.env.SITE).replace(/\/$/, '')}${base}`,
+  /** Ruta base interna (vacía en el dominio propio). */
+  base,
   /** Imagen para compartir (Open Graph), relativa a la base. */
   imagenSocial: '/og/almas-lindas.jpg',
+  /**
+   * Rastreadores de IA que usan el contenido para ENTRENAR modelos (no los buscadores).
+   * false: robots.txt los bloquea. Es una decisión de Almas Lindas; ver docs/geo-aeo.md.
+   */
+  permitirEntrenamientoIA: false,
 };

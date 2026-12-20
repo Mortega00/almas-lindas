@@ -1,0 +1,13 @@
+---
+import { contextos } from '../../lib/whatsapp';
+import Base from '../../layouts/Base.astro';
+import Sistema from '../../components/d/Sistema.astro';
+import Nosotros from '../../components/d/Nosotros.astro';
+import { migas } from '../../lib/schema';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('D');
+---
+<Base op="D" wa={contextos.nosotros()} title="Nosotros" tituloSeo="Nosotros: el centro, el salón y trabajos reales · Almas Lindas" jsonLd={migas([{ nombre: 'Inicio', ruta: r.inicio }, { nombre: 'Nosotros', ruta: r.gaby }])} description="Almas Lindas, centro de estética y formación profesional dirigido por Gaby Coronel. El salón, la forma de enseñar y trabajos reales.">
+  <Sistema />
+  <Nosotros />
+</Base>

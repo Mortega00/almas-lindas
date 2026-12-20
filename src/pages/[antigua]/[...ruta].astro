@@ -1,0 +1,36 @@
+---
+/**
+ * Compatibilidad con los enlaces de la etapa de propuestas (/opcionA/ … /opcionD/). La versión aprobada (D)
+ * ahora es la raíz del sitio: cada dirección antigua redirige a su equivalente y conserva el ancla (#visita, #trabajos).
+ * GitHub Pages no permite redirecciones del servidor, así que se usa meta refresh + JS + enlace visible.
+ * Las propuestas anteriores siguen guardadas en la rama `propuestas-abcd` del repositorio (no se publican).
+ */
+import { capacitaciones } from '../../data/formacion';
+import { legalesPublicados } from '../../data/legales';
+import { u } from '../../lib/rutas';
+import { sitio } from '../../data/sitio';
+export function getStaticPaths() {
+  const rutas = ['', 'formacion', 'nosotros', 'tratamientos', ...capacitaciones.map((c) => `formacion/${c.slug}`), ...legalesPublicados.map((l) => l.slug)];
+  return ['A', 'B', 'C', 'D'].flatMap((op) => rutas.map((r) => ({ params: { antigua: `opcion${op}`, ruta: r || undefined }, props: { destino: r ? `/${r}/` : '/' } })));
+}
+const { destino } = Astro.props as { destino: string };
+const href = u(destino);
+const canonica = `${sitio.urlBase}${destino}`;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Almas Lindas</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonica} />
+    <script is:inline define:vars={{ href }}>location.replace(href + location.search + location.hash);</script>
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <link rel="icon" href={u('/favicon.ico')} sizes="48x48" />
+    <style>body{font:16px/1.5 system-ui,sans-serif;color:#291e26;background:#fcfaf9;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#8e3d63}</style>
+  </head>
+  <body>
+    <p>Esta página se mudó. <a href={href}>Ir a Almas Lindas</a></p>
+  </body>
+</html>

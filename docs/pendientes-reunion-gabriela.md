@@ -1,6 +1,6 @@
 # Pendientes para el lanzamiento definitivo
 
-Actualizado el 18/12/2026, después del refinamiento editorial, visual y funcional de la propuesta D.
+Actualizado el 20/12/2026: la versión D ya es el sitio oficial (raíz del proyecto, todavía con noindex).
 
 ## Para confirmar con Gabriela antes del lanzamiento
 1. **Cantidad de alumnos formados.** El inicio muestra «+70». Falta que Gabriela confirme el número; se cambia en `src/data/negocio.ts`. La cantidad de fotos de la galería (33) no es un dato de egresados y no se usa como tal.
@@ -39,13 +39,20 @@ Actualizado el 18/12/2026, después del refinamiento editorial, visual y funcion
 18. **Video `1000666230` (facial).** Gabriela confirmó que es radiofrecuencia (18/12). Se usa un fotograma y un tramo de 3,7 s de la frente con el cabezal, sin el rostro completo, en Cosmetología Inicial. Para mostrar el rostro haría falta la autorización de la clienta.
 19. **Video `1905.49`.** Se usa un fotograma como resultado capilar («Castaño largo, lacio y luminoso») sin decir si fue un servicio o una práctica. Confirmar.
 20. **Archivo `1000666246`** (captura de referencia mencionada en el pedido): no llegó en la carpeta.
-21. **Términos y condiciones y política de privacidad.** Estructura preparada, sin publicar. Faltan los datos listados en `legales-pendientes.md`.
+21. **Términos y condiciones y política de privacidad.** Hay borradores para revisar en /terminos/ y /privacidad/: no están enlazados y llevan noindex. Faltan los datos de `legales-pendientes.md` (titular, CUIT, correo, condiciones de inscripción, conservación de datos) y la revisión de un profesional. La aprobación del diseño no aprueba estos textos.
 22. **Hero del inicio de D: video de stock.** El fondo es un video ambiental armado con clips de Pexels y Mixkit (licencias que permiten uso comercial; detalle en `FUENTES.md`). No es el salón ni sus alumnas y no se presenta como propio. Confirmar que Gabriela está conforme con el resultado; si más adelante hay videos propios de buena calidad (horizontales y verticales), se pueden reemplazar las escenas.
 23. **Más fotos de coloración masculina.** Para sumar trabajos a Colorimetría para Barberos y a Resultados hacen falta fotos de clientes adultos o la autorización del responsable de los chicos de `133.31.41` y `19.34.41` (ver 10b).
 24. **Video facial del 18/12 (`WhatsApp Video 2026-12-18 at 16.43.58.mp4`).**
     - **Técnica:** confirmar qué aparatología es (¿la misma radiofrecuencia, con dos cabezales?). Mientras tanto el sitio dice «aparatología facial» y no lo asocia a ningún tratamiento de la lista.
     - **Rostro:** entre los segundos 8 y 30 (y desde el 31) se ve el rostro completo de la clienta. Sólo se publicaron tramos sin rostro. Para usar el tramo 18–30 s hace falta su autorización.
     - **Calidad:** el archivo llegó en 352×624 (comprimido por WhatsApp). Si existe el original del teléfono, conviene pedirlo.
+
+25. **Cierre del hero con el logo.** Desde el 20/12 el video termina con el logo circular original sobre un fondo ciruela, unos 2 s, y vuelve a la primera escena. Confirmar si le gusta. Si no, se vuelve a la versión anterior copiando `respaldo/hero-v1/`.
+26. **Mensajes de WhatsApp.** Las fichas de cursos y talleres arman el mensaje «¡Hola, Gaby! … información sobre el curso de …». Los demás empiezan con «¡Hola!». Confirmar que Gaby responde ese número y que está conforme con los textos del globo (`src/lib/whatsapp.ts`).
+27. **Entrenamiento de IA.** Hoy robots.txt permite que ChatGPT, Claude, Perplexity, Google y Bing encuentren y citen el sitio, pero no que lo usen para entrenar modelos. Es una decisión de Almas Lindas: confirmar (`geo-aeo.md`).
+28. **Preguntas frecuentes y horario.** Ayudarían en buscadores y asistentes, pero solo con respuestas que Gabriela confirme: no se inventan.
+29. **Dominio y hosting.** Elegirlos y registrarlos a nombre de Almas Lindas (`guia-lanzamiento.md`). No se compró ni contrató nada.
+30. **Google Maps.** Autorizar la corrección de la dirección (Antonio Sáenz 122 → Sáenz 114) y la carga de teléfono y sitio en el Perfil de Empresa. Es el principal riesgo de SEO local.
 
 ## Resuelto en esta etapa
 - **Galería de egresados:** el desenfoque total se reemplazó por máscaras localizadas (nombre, DNI, QR o código, firmas y credenciales). Se ven el diseño del certificado, la Cámara Argentina, el tipo y la capacitación.

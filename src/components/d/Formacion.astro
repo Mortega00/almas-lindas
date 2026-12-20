@@ -48,17 +48,17 @@ const niveles = grupos.map((g) => ({ tipo: g.tipo, titulo: g.titulo, n: g.items.
 </div>
 
 <div class="wrap d-f-cuerpo">
-  {grupos.map((g) => (
+  {grupos.map((g, gi) => (
     <section class="d-f-grupo" id={g.tipo === 'curso' ? 'cursos' : 'talleres'} data-grupo={g.tipo} aria-labelledby={`d-f-${g.tipo}`}>
       <div class="d-f-grupo-head">
         <h2 class="d-h2" id={`d-f-${g.tipo}`}>{g.titulo}</h2>
         <p>{g.bajada}</p>
       </div>
       <ul class="d-f-grid">
-        {g.items.map((c) => (
+        {g.items.map((c, ci) => (
           <li data-tipo={c.tipo} data-area={areasCap(c).join(' ')}>
             <a class="d-f-card" href={r.ficha(c.slug)}>
-              <span class:list={['d-f-img', { 'd-f-img--completa': completa.includes(c.slug) }]}><Foto id={fotoDeD(c.slug)} rotulo={rotuloD(fotoDeD(c.slug))} sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" widths={[400, 700, 900]} /></span>
+              <span class:list={['d-f-img', { 'd-f-img--completa': completa.includes(c.slug) }]}><Foto id={fotoDeD(c.slug)} priority={gi === 0 && ci === 0} rotulo={rotuloD(fotoDeD(c.slug))} sizes="(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw" widths={[400, 700, 900]} /></span>
               <span class="d-f-txt">
                 <span class="d-f-badges">
                   <span class={`d-f-tipo d-f-tipo--${c.tipo}`}>{c.tipo === 'curso' ? 'Curso' : 'Taller'}</span>

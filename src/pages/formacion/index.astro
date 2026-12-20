@@ -1,0 +1,13 @@
+---
+import { contextos } from '../../lib/whatsapp';
+import Base from '../../layouts/Base.astro';
+import Sistema from '../../components/d/Sistema.astro';
+import Formacion from '../../components/d/Formacion.astro';
+import { migas } from '../../lib/schema';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('D');
+---
+<Base op="D" wa={contextos.formacion()} title="Cursos y talleres" tituloSeo="Cursos de peluquería, barbería y colorimetría · Almas Lindas" description="Cursos y talleres presenciales de peluquería, barbería, colorimetría, cosmetología y manicuría en Lomas de Zamora, Zona Sur, con práctica en el salón." jsonLd={migas([{ nombre: 'Inicio', ruta: r.inicio }, { nombre: 'Cursos y talleres', ruta: r.formacion }])}>
+  <Sistema />
+  <Formacion />
+</Base>

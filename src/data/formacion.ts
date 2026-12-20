@@ -515,9 +515,9 @@ export const capacitaciones: Capacitacion[] = [
     programaCompleto: true,
     relacionados: ['colorimetria-inicial', 'barberia-nivel-1', 'master-colorimetria-avanzada'],
     seo: {
-      titulo: 'Colorimetría para Barberos y Lady Barber en Lomas de Zamora',
+      titulo: 'Colorimetría para Barberos y Lady Barber en Zona Sur',
       descripcion:
-        'Curso de colorimetría aplicada a la barbería: aclaraciones, rubios, platinados, matización y colores fantasía en cabello corto. 4 meses presenciales en Lomas de Zamora.',
+        'Colorimetría aplicada a la barbería: aclaraciones, rubios, platinados, matización y fantasía en cabello corto. 4 meses presenciales en Lomas de Zamora.',
     },
   },
   {

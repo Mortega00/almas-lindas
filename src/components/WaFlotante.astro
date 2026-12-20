@@ -1,0 +1,119 @@
+---
+/**
+ * Acceso flotante a WhatsApp con invitaciones según la página (no es un chat ni un asistente).
+ * Textos y mensajes: src/lib/whatsapp.ts. Comportamiento:
+ * - El botón está siempre (escritorio y celular). A los ~5 s aparece una invitación breve, una sola vez por
+ *   página y sesión; se oculta sola a los ~7 s.
+ * - Puede haber una segunda invitación al llegar a una sección (Trabajos, Visitanos), con al menos 20 s de
+ *   distancia y como máximo una por visita.
+ * - Si la persona cierra el globo, no vuelve a aparecer en toda la sesión. Nunca abre WhatsApp sola ni suena.
+ */
+import Icon from './Icon.astro';
+import { waLink, mensajesPorArea, contextos, type ContextoWa } from '../lib/whatsapp';
+interface Props { ctx?: ContextoWa }
+const { ctx = contextos.general() } = Astro.props;
+/** El corazón no queda solo en un renglón. */
+const nb = (t: string) => t.replace(/ (\p{Extended_Pictographic})/gu, "\u00a0$1");
+const datos = {
+  clave: ctx.clave,
+  inicial: { texto: nb(ctx.inicial.texto), href: waLink(ctx.inicial.mensaje) },
+  secciones: Object.entries(ctx.secciones ?? {}).map(([sel, i]) => ({ sel, texto: nb(i.texto), href: waLink(i.mensaje) })),
+  areas: ctx.porArea ? Object.fromEntries(Object.entries(mensajesPorArea()).map(([id, m]) => [id, waLink(m)])) : null,
+};
+---
+<div class="wa" data-wa-flotante data-ctx={JSON.stringify(datos)}>
+  <div class="wa-globo" data-wa-globo hidden>
+    <a class="wa-globo-link" href={datos.inicial.href} target="_blank" rel="noopener" data-wa-globo-link>
+      <span data-wa-globo-t>{datos.inicial.texto}</span><span class="sr-only"> (se abre WhatsApp)</span>
+    </a>
+    <button type="button" class="wa-globo-x" data-wa-cerrar aria-label="Cerrar la invitación"><span aria-hidden="true">×</span></button>
+  </div>
+  <a class="wa-float" href={datos.inicial.href} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp (se abre WhatsApp)" data-wa-boton><Icon name="wa" /></a>
+</div>
+<script>
+  type Datos = { clave: string; inicial: { texto: string; href: string }; secciones: { sel: string; texto: string; href: string }[]; areas: Record<string, string> | null };
+  const raiz = document.querySelector<HTMLElement>('[data-wa-flotante]');
+  if (raiz) {
+    const d = JSON.parse(raiz.dataset.ctx!) as Datos;
+    const globo = raiz.querySelector<HTMLElement>('[data-wa-globo]')!;
+    const link = raiz.querySelector<HTMLAnchorElement>('[data-wa-globo-link]')!;
+    const texto = raiz.querySelector<HTMLElement>('[data-wa-globo-t]')!;
+    const boton = raiz.querySelector<HTMLAnchorElement>('[data-wa-boton]')!;
+    const ss = {
+      get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+      set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* sin almacenamiento: solo esta visita */ } },
+    };
+    const vistos = (): string[] => JSON.parse(ss.get('al-wa-vistos') || '[]');
+    const marcar = (k: string) => ss.set('al-wa-vistos', JSON.stringify([...vistos(), k]));
+    let cerrado = ss.get('al-wa-cerrado') === '1';
+    let timer = 0, ultimo = 0, segunda = false;
+    const visible = () => !document.documentElement.classList.contains('menu-open') && !raiz.classList.contains('wa-oculto') && !document.querySelector('dialog[open]') && document.visibilityState === 'visible';
+    const ocultar = () => {
+      window.clearTimeout(timer);
+      if (globo.hidden) return;
+      globo.classList.remove('on');
+      window.setTimeout(() => { if (!globo.classList.contains('on')) globo.hidden = true; }, 320);
+    };
+    const mostrar = (t: string, href: string) => {
+      if (cerrado || !visible()) return false;
+      texto.textContent = t;
+      link.href = href;
+      globo.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => globo.classList.add('on')));
+      ultimo = Date.now();
+      window.clearTimeout(timer);
+      timer = window.setTimeout(ocultar, 7000);
+      return true;
+    };
+    raiz.querySelector('[data-wa-cerrar]')!.addEventListener('click', () => { cerrado = true; ss.set('al-wa-cerrado', '1'); ocultar(); boton.focus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !globo.hidden) ocultar(); });
+    // Mientras el puntero o el foco están sobre el globo, no se oculta
+    globo.addEventListener('pointerenter', () => window.clearTimeout(timer));
+    globo.addEventListener('pointerleave', () => { if (!globo.hidden) timer = window.setTimeout(ocultar, 2500); });
+    globo.addEventListener('focusin', () => window.clearTimeout(timer));
+    globo.addEventListener('focusout', () => { timer = window.setTimeout(ocultar, 2500); });
+    // Si el botón se oculta (footer a la vista, menú abierto), el globo también
+    new MutationObserver(() => { if (!visible()) ocultar(); }).observe(raiz, { attributes: true, attributeFilter: ['class'] });
+
+    if (!cerrado && !vistos().includes(d.clave)) {
+      window.setTimeout(() => { if (mostrar(d.inicial.texto, d.inicial.href)) marcar(d.clave); }, 5000);
+    }
+    if (d.secciones.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) {
+          if (!e.isIntersecting || segunda || cerrado) continue;
+          const s = d.secciones.find((x) => e.target.matches(x.sel))!;
+          const k = `${d.clave}${s.sel}`;
+          if (vistos().includes(k) || !globo.hidden || Date.now() - ultimo < 20000) continue;
+          if (mostrar(s.texto, s.href)) { segunda = true; marcar(k); io.disconnect(); }
+        }
+      }, { threshold: 0.35 });
+      d.secciones.forEach((s) => document.querySelectorAll(s.sel).forEach((el) => io.observe(el)));
+    }
+    // Tratamientos: el botón consulta por el área que está en pantalla
+    if (d.areas && 'IntersectionObserver' in window) {
+      const areas = d.areas;
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting && areas[(e.target as HTMLElement).id]) boton.href = areas[(e.target as HTMLElement).id];
+      }, { rootMargin: '0px 0px -40% 0px' });
+      document.querySelectorAll('[data-cat]').forEach((el) => io.observe(el));
+    }
+  }
+</script>
+<style>
+  .wa { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; transition: opacity .2s var(--ease), visibility .2s, transform .2s var(--ease); }
+  .wa > * { pointer-events: auto; }
+  .wa.wa-oculto { opacity: 0; visibility: hidden; transform: translateY(8px); }
+  :global(html.menu-open) .wa { display: none; }
+  .wa .wa-float { position: static; }
+  .wa-globo { position: relative; width: max-content; max-width: min(290px, calc(100vw - 32px)); background: #fffdfd; color: var(--ink); border: 1px solid rgba(201, 122, 152, .28); border-radius: 18px 18px 6px 18px; box-shadow: 0 18px 40px -18px rgba(31, 23, 28, .45), 0 2px 6px rgba(31, 23, 28, .08); opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 100% 100%; transition: opacity .3s cubic-bezier(.2, .8, .2, 1), transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .wa-globo.on { opacity: 1; transform: none; }
+  .wa-globo[hidden] { display: none; }
+  .wa-globo-link { display: block; padding: 13px 40px 13px 16px; color: inherit; text-decoration: none; font-size: .92rem; line-height: 1.4; font-weight: 500; border-radius: inherit; text-wrap: balance; }
+  .wa-globo-link:hover { color: #8e3d63; }
+  .wa-globo-x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: rgba(31, 23, 28, .55); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+  .wa-globo-x:hover { background: rgba(31, 23, 28, .06); color: var(--ink); }
+  .wa-globo :focus-visible { outline: 2px solid #8e3d63; outline-offset: 2px; }
+  @media (min-width: 960px) { .wa { right: max(24px, env(safe-area-inset-right)); bottom: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .wa-globo { transform: none; transition: opacity .2s linear; } }
+</style>

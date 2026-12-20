@@ -353,10 +353,8 @@ strong {
 .wa-float { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: 0 8px 24px rgba(31,26,29,.18); transition: transform .2s var(--ease); }
 .wa-float svg { width: 26px; height: 26px; }
 .wa-float:hover { transform: translateY(-2px); }
-@media (min-width: 960px) { .wa-float { display: none; } }
-html.menu-open .wa-float, html.menu-open .volver { display: none; }
-.op-d .wa-float { transition: transform .2s var(--ease), opacity .2s var(--ease), visibility .2s; }
-.op-d .wa-float.wa-oculto { opacity: 0; visibility: hidden; transform: translateY(8px); }
+/* El flotante se muestra en todos los tamaños (escritorio incluido): ver src/components/WaFlotante.astro */
+html.menu-open .wa-float { display: none; }
 .site-footer { padding-bottom: 96px; }
 @media (min-width: 960px) { .site-footer { padding-bottom: var(--s-7); } }
 ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }

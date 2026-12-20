@@ -40,7 +40,8 @@ const totalTemas = c.programa.reduce((n, m) => n + m.items.length, 0);
 const extrasD: Record<string, FotoId[]> = {
   'peluqueria-integral-intensivo': ['practica-peluqueria-salon'],
   'tratamientos-capilares': ['capilar-resultado-lacio-oscuro', 'capilar-resultado-castano-brillo', 'servicio-capilar-resultado'],
-  'cosmetologia-inicial': ['facial-cabezal-mejilla'],
+  // Cosmetología: solo los dos videos (el cuadro de la mejilla sigue en Tratamientos)
+  'cosmetologia-inicial': [],
 };
 // Opción D: videos propios que todavía no están en los datos compartidos
 type VideoFicha = NonNullable<Capacitacion['video']>;
@@ -363,8 +364,11 @@ const vertical = principal.height > principal.width;
   @media (min-width: 700px) {
     .d-fi-extra--video { grid-template-columns: minmax(240px, 300px) repeat(2, minmax(0, 1fr)); align-items: start; }
     .d-fi-extra--video li.d-fi-extra-video { grid-column: 1; grid-row: span 2; max-width: none; }
-    /* Dos videos verticales: uno al lado del otro y las fotos en la tercera columna */
-    .d-fi-extra--videos { grid-template-columns: repeat(3, minmax(0, 260px)); }
+    /* Dos videos verticales, uno al lado del otro (si hay fotos, van en una tercera columna) */
+    .d-fi-extra--videos { grid-template-columns: repeat(2, minmax(0, 300px)); }
+    /* Solo los dos videos: centrados, para que el bloque quede equilibrado */
+    .d-fi-extra--videos:not(:has(li.d-foto)) { justify-content: center; }
+    .d-fi-extra--videos:has(li.d-foto) { grid-template-columns: repeat(3, minmax(0, 260px)); }
     .d-fi-extra--videos li.d-foto { aspect-ratio: 3 / 4; }
     .d-fi-extra--videos li.d-fi-extra-video { grid-column: auto; }
   }

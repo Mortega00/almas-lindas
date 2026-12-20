@@ -1,0 +1,14 @@
+---
+import { contextos } from '../../lib/whatsapp';
+import Base from '../../layouts/Base.astro';
+import Sistema from '../../components/d/Sistema.astro';
+import Tratamientos from '../../components/d/Tratamientos.astro';
+import { migas, servicios } from '../../lib/schema';
+import { categoriasServicios } from '../../data/servicios';
+import { rutasOp } from '../../lib/rutas';
+const r = rutasOp('D');
+---
+<Base op="D" wa={contextos.tratamientos()} title="Tratamientos de estética" tituloSeo="Tratamientos faciales y capilares en Lomas de Zamora · Almas Lindas" description="Tratamientos faciales, de cejas, capilares, de labios y corporales en Almas Lindas, Lomas de Zamora. Consultá cada tratamiento por WhatsApp." jsonLd={[migas([{ nombre: 'Inicio', ruta: r.inicio }, { nombre: 'Tratamientos de estética', ruta: r.tratamientos }]), servicios(categoriasServicios)]}>
+  <Sistema />
+  <Tratamientos />
+</Base>
