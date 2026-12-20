@@ -1,92 +1,104 @@
 /**
- * Términos y condiciones y Política de privacidad de Almas Lindas — BORRADORES PARA REVISIÓN.
+ * Términos y condiciones y Política de privacidad de Almas Lindas — PREPARADOS PARA LA VALIDACIÓN FINAL.
  *
- * - Redactados a partir de lo que el sitio hace hoy (informativo, sin formularios, cuentas, pagos, reservas,
- *   analítica ni cookies). No inventan datos fiscales, condiciones comerciales, cancelaciones, devoluciones ni
- *   plazos de conservación: todo eso figura como `pendientes`.
- * - Mientras `publicar` sea false la página se genera como BORRADOR: con aviso visible, noindex, fuera del sitemap
- *   y sin enlace en el pie. Solo se llega con la dirección directa, para revisarla.
- * - Para publicar: completar los pendientes con datos confirmados por Almas Lindas, hacer revisar el texto por un
- *   profesional y pasar `publicar` a true. El build se detiene si un documento publicado tiene pendientes.
+ * - Datos del establecimiento confirmados por Gabriela el 20/12/2026 (titular, CUIT, domicilio, WhatsApp, Instagram).
+ * - La privacidad describe solo lo que el sitio hace de verdad (auditado en el código el 20/12/2026): sitio
+ *   informativo, sin registro de usuarios, formularios, base de datos propia, pagos, inscripción automática,
+ *   cookies ni analítica; solo almacenamiento de sesión en el navegador.
+ * - No se inventan condiciones de inscripción, señas, cancelación ni devolución, ni plazos de conservación:
+ *   quedan como `pendientes` (se ven solo en el borrador, en recuadros «A confirmar»).
+ * - Mientras `publicar` sea false la página sale como BORRADOR: aviso visible, noindex, fuera del sitemap y sin
+ *   enlace en el pie. Para publicar: resolver pendientes, revisión profesional y `publicar: true` con la fecha.
+ *   El build se detiene si un documento publicado tiene pendientes.
  * Fuentes normativas y estado: docs/legales-pendientes.md.
  */
-export interface SeccionLegal { titulo: string; parrafos: string[]; pendientes?: string[] }
+export interface SeccionLegal { titulo: string; parrafos: string[]; lista?: string[]; cierre?: string[]; pendientes?: string[] }
 export interface DocumentoLegal { slug: 'terminos' | 'privacidad'; titulo: string; publicar: boolean; actualizado?: string; intro: string; secciones: SeccionLegal[] }
 
-const titular = 'Almas Lindas — Estética & Formación, centro de estética y formación profesional dirigido por Gaby Coronel, con domicilio comercial en Sáenz 114 (entre Pellegrini y Alem), Lomas de Zamora, provincia de Buenos Aires';
-const pendTitular = 'Nombre completo o razón social del titular, CUIT y domicilio legal (si es distinto del comercial).';
-const pendCorreo = 'Un correo electrónico para consultas sobre datos personales y reclamos (hoy el único canal publicado es WhatsApp).';
+const negocio = 'Almas Lindas — Estética & Formación';
+const titular = 'Gabriela Gisela Coronel';
+const cuit = '27-36532642-3';
+const domicilio = 'Sáenz 114, Lomas de Zamora, Buenos Aires, Argentina';
+const whatsapp = '+54 9 11 2873-8528';
+/** Fecha de esta versión. Al publicar, reemplazarla por la fecha real de aprobación. */
+const fecha = '20 de diciembre de 2026';
 
 export const legales: DocumentoLegal[] = [
   {
     slug: 'terminos',
     titulo: 'Términos y condiciones',
     publicar: false,
-    intro: 'Estos términos explican cómo funciona este sitio web y cómo se usa la información que publica. Al navegarlo, aceptás estas condiciones.',
+    actualizado: fecha,
+    intro: 'Estas condiciones explican cómo funciona nuestro sitio web y cómo se usa la información que publicamos.',
     secciones: [
       {
-        titulo: 'Quiénes somos',
-        parrafos: [`Este sitio pertenece a ${titular}.`],
-        pendientes: [pendTitular],
-      },
-      {
-        titulo: 'Para qué sirve este sitio',
+        titulo: '1. Información general',
         parrafos: [
-          'El sitio es informativo: presenta los cursos, talleres y tratamientos de estética de Almas Lindas y los canales para hacer consultas.',
-          'Desde el sitio no se venden productos ni servicios, no se toman reservas ni turnos y no se realizan pagos. Tampoco hay cuentas de usuario ni formularios.',
+          `El presente sitio web pertenece a ${negocio}, cuya titular es ${titular}, CUIT ${cuit}, con establecimiento ubicado en ${domicilio}.`,
+          'Nuestro sitio tiene como finalidad brindar información sobre los cursos, talleres y tratamientos que ofrecemos, facilitar las consultas y acercarte a nuestro espacio.',
         ],
       },
       {
-        titulo: 'Información de cursos, talleres y tratamientos',
+        titulo: '2. Información sobre nuestros servicios',
         parrafos: [
-          'La duración, la frecuencia, los requisitos, los contenidos y la certificación de cada curso o taller se informan en su ficha. Las fechas de inicio y los cupos se confirman por WhatsApp, porque pueden cambiar.',
-          'Las descripciones de los tratamientos son orientativas. Cada tratamiento se evalúa de manera personal y los resultados varían según cada persona. Los tratamientos estéticos no reemplazan la consulta médica o dermatológica.',
-          'Ante una diferencia entre lo publicado y lo que se informa personalmente, vale lo que Almas Lindas confirme al momento de la consulta.',
+          'A través de nuestra página podés conocer las capacitaciones, programas de estudio, tratamientos y demás actividades que ofrecemos.',
+          'La disponibilidad, las fechas de inicio, los horarios, los cupos y los aranceles deben confirmarse mediante nuestros canales oficiales antes de contratar un servicio o inscribirse en una capacitación.',
+          'Nos comprometemos a brindar información clara y actualizada sobre nuestras propuestas.',
         ],
       },
       {
-        titulo: 'Consultas por WhatsApp e Instagram',
+        titulo: '3. Consultas e inscripciones',
         parrafos: [
-          'Los botones de WhatsApp abren la aplicación con un mensaje sugerido que podés modificar antes de enviarlo. El mensaje no se envía solo.',
-          'WhatsApp e Instagram son servicios de terceros, con sus propias condiciones y políticas de privacidad.',
+          'Las consultas se realizan principalmente a través de nuestro WhatsApp oficial. Los botones del sitio abren WhatsApp con un mensaje sugerido que podés modificar antes de enviarlo; el mensaje no se envía solo.',
+          'El envío de una consulta no implica una inscripción, una reserva de turno ni la contratación de un servicio. El sitio no inscribe, no reserva lugares y no procesa pagos.',
+          'Las condiciones particulares de cada capacitación o tratamiento se informan antes de concretar su contratación.',
         ],
-      },
-      {
-        titulo: 'Inscripción a cursos y talleres',
-        parrafos: ['La inscripción se coordina directamente con Almas Lindas por WhatsApp. El sitio no inscribe ni reserva lugares.'],
         pendientes: [
-          'Cómo se formaliza la inscripción (seña, documentación, a quién se entrega).',
-          'Condiciones de cambios, bajas y recuperación de clases, si existen. No se publican hasta que Almas Lindas las defina.',
-          'Valores y formas de pago: por decisión de Almas Lindas no se publican en el sitio; confirmar si este documento debe mencionarlos o remitir a la consulta personal.',
+          'Condiciones de inscripción, señas (todavía no está confirmado si existen), cancelación y devolución. Se resuelven en la reunión con Gabriela; hasta entonces no se publica ninguna condición.',
+          'Revisión profesional: si la inscripción o la contratación se concretan por WhatsApp, evaluar las reglas de contratación a distancia (Ley 24.240, arts. 33 y 34; Código Civil y Comercial, arts. 1105 a 1111, que prevén un derecho de revocación de 10 días e informarlo por escrito).',
         ],
       },
       {
-        titulo: 'Certificaciones',
-        parrafos: ['Las capacitaciones certificadas otorgan un certificado avalado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones de cada programa.'],
-        pendientes: ['Condiciones de aprobación y asistencia por programa, y alcance exacto del aval (confirmar con la Cámara o con Almas Lindas).'],
-      },
-      {
-        titulo: 'Fotos, videos y contenidos',
+        titulo: '4. Formación y certificaciones',
         parrafos: [
-          'Las fotos y los videos del sitio muestran trabajos, clases e instalaciones de Almas Lindas, publicados con la autorización de las personas que aparecen. Algunos videos ambientales son material de bancos de imágenes con licencia de uso comercial.',
-          'Si aparecés en una imagen y querés que la retiremos, escribinos por WhatsApp y la quitamos del sitio.',
-          'Los textos, fotos, videos y la marca Almas Lindas no pueden copiarse ni usarse con fines comerciales sin autorización.',
+          'Las características, los contenidos, la duración, las modalidades de evaluación y las condiciones de certificación se detallan en el programa de cada capacitación.',
+          'Cuando una capacitación cuenta con certificación avalada por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, se informa expresamente en su ficha.',
+          'La entrega de certificados está sujeta al cumplimiento de las condiciones académicas de cada programa.',
         ],
-        pendientes: ['Confirmar que todas las personas que aparecen en fotos y videos dieron su autorización.', 'Plazo con el que se compromete Almas Lindas a retirar una imagen cuando se lo piden.'],
       },
       {
-        titulo: 'Enlaces a otros sitios',
-        parrafos: ['El sitio enlaza a WhatsApp, Instagram y Google Maps. Almas Lindas no controla esos servicios ni es responsable de su contenido o funcionamiento.'],
+        titulo: '5. Tratamientos y resultados',
+        parrafos: [
+          'Los tratamientos se realizan considerando las características y necesidades de cada persona. Los resultados pueden variar según las condiciones individuales y el procedimiento realizado.',
+          'Las fotografías de trabajos y las comparaciones de antes y después identificadas como resultados de Almas Lindas corresponden a material real, publicado con autorización. No representan una garantía de resultados idénticos para todas las personas.',
+        ],
       },
       {
-        titulo: 'Cambios en estos términos',
-        parrafos: ['Almas Lindas puede actualizar estos términos. La fecha de la última actualización figura al principio de esta página.'],
-        pendientes: ['Fecha de vigencia de la primera versión aprobada.'],
+        titulo: '6. Propiedad intelectual y contenidos',
+        parrafos: [
+          'La identidad visual, los textos, las fotografías, los videos, los programas y demás contenidos del sitio pertenecen a Almas Lindas o se usan conforme a las autorizaciones y licencias correspondientes.',
+          'Algunas fotografías y videos de referencia provienen de bancos de imágenes y se usan según sus respectivas licencias; no muestran trabajos, instalaciones ni alumnas de Almas Lindas.',
+          'No se permite la reproducción o explotación no autorizada de contenidos protegidos, sin perjuicio de los usos permitidos por la legislación aplicable.',
+        ],
       },
       {
-        titulo: 'Contacto',
-        parrafos: ['Para consultas o reclamos sobre el sitio, escribinos por WhatsApp al 11 2873-8528 o acercate a Sáenz 114, Lomas de Zamora.'],
-        pendientes: [pendCorreo, 'Jurisdicción y ley aplicable: la debe indicar el profesional que revise el documento.'],
+        titulo: '7. Servicios externos',
+        parrafos: [
+          'Nuestro sitio incluye enlaces hacia WhatsApp, Instagram y Google Maps. Esos servicios tienen sus propias condiciones de uso y políticas de privacidad.',
+        ],
+      },
+      {
+        titulo: '8. Derechos del consumidor',
+        parrafos: [
+          'Estas condiciones no limitan ni excluyen los derechos reconocidos por la normativa argentina de defensa del consumidor (Ley 24.240 y Código Civil y Comercial de la Nación).',
+        ],
+      },
+      {
+        titulo: '9. Contacto',
+        parrafos: [
+          `Para consultas sobre estas condiciones, podés escribirnos a nuestro WhatsApp oficial: ${whatsapp}.`,
+          'También podés visitarnos en Sáenz 114, Lomas de Zamora, Buenos Aires.',
+        ],
       },
     ],
   },
@@ -94,65 +106,89 @@ export const legales: DocumentoLegal[] = [
     slug: 'privacidad',
     titulo: 'Política de privacidad',
     publicar: false,
-    intro: 'Esta política explica qué datos personales recibe Almas Lindas, para qué los usa y cómo podés ejercer tus derechos, según la Ley 25.326 de Protección de los Datos Personales.',
+    actualizado: fecha,
+    intro: 'Nuestro sitio es informativo. Esta política explica qué información podemos recibir cuando nos contactás, para qué la usamos y cómo podés ejercer tus derechos según la Ley 25.326 de Protección de los Datos Personales.',
     secciones: [
       {
-        titulo: 'Responsable de los datos',
-        parrafos: [`El responsable de los datos es ${titular}.`],
-        pendientes: [pendTitular, pendCorreo],
+        titulo: '1. Responsable',
+        parrafos: [`La responsable del tratamiento de los datos personales gestionados por ${negocio} es ${titular}, CUIT ${cuit}, con establecimiento en ${domicilio}.`],
       },
       {
-        titulo: 'Qué datos recibimos',
+        titulo: '2. Qué información recibimos',
         parrafos: [
-          'El sitio no tiene formularios, cuentas de usuario ni registro: navegarlo no requiere darnos ningún dato.',
-          'Recibimos datos solo cuando nos escribís por WhatsApp o Instagram (por ejemplo, tu nombre, tu número o usuario y lo que nos contás en el mensaje) y cuando te inscribís a un curso o taller.',
+          'Navegar el sitio no requiere darnos ningún dato. El sitio no tiene registro de usuarios, cuentas, formularios ni pagos en línea, y no guarda datos de las personas que lo visitan en una base de datos propia.',
+          'Solo recibimos la información que nos das voluntariamente cuando nos escribís por WhatsApp o Instagram, por ejemplo:',
         ],
-        pendientes: ['Qué datos se piden en la inscripción (por ejemplo DNI para el certificado) y dónde se guardan.'],
+        lista: ['tu nombre;', 'tu número de teléfono o usuario;', 'tu consulta y lo que nos contás para responderla.'],
       },
       {
-        titulo: 'Para qué los usamos',
+        titulo: '3. Para qué la usamos',
+        parrafos: ['Usamos esa información para:'],
+        lista: [
+          'responder tus consultas;',
+          'brindarte información sobre cursos, talleres y tratamientos;',
+          'coordinar el servicio o la capacitación que nos pidas;',
+          'cumplir las obligaciones legales que correspondan.',
+        ],
+        cierre: ['No vendemos tus datos ni los usamos para publicidad de terceros.'],
+      },
+      {
+        titulo: '4. Comunicaciones por WhatsApp',
         parrafos: [
-          'Usamos tus datos para responder tus consultas, coordinar tratamientos, gestionar inscripciones y, cuando corresponde, emitir certificados.',
-          'No vendemos tus datos ni los usamos para publicidad de terceros.',
+          'WhatsApp es nuestro principal canal de comunicación. Los enlaces del sitio te llevan a esa plataforma, donde podés iniciar voluntariamente una conversación con nosotros.',
+          'El tratamiento de la información por parte de WhatsApp (y de Instagram, si nos escribís por ahí) se rige por las políticas y condiciones de esos servicios.',
         ],
-        pendientes: ['Si los datos se comparten con la Cámara Argentina (u otra entidad) para emitir certificados, indicarlo acá con su finalidad.', 'Plazo durante el cual se conservan los datos de consultas e inscripciones.'],
       },
       {
-        titulo: 'Imágenes y certificados',
+        titulo: '5. Fotografías y uso de imagen',
         parrafos: [
-          'Publicamos fotos y videos de clases y trabajos solo con la autorización de las personas que aparecen. Podés pedir que retiremos una imagen en cualquier momento.',
-          'Cuando mostramos certificados, ocultamos los datos personales (como el número de documento) y los códigos de verificación.',
+          'Las fotografías y los videos de alumnas, clientas, prácticas y resultados que publicamos como material propio cuentan con la autorización de las personas que aparecen.',
+          'Si aparecés en una imagen, podés escribirnos para consultar sobre su uso o pedir que revisemos su publicación.',
+          'Cuando mostramos certificados u otros documentos, ocultamos los datos personales y los códigos de verificación.',
         ],
-        pendientes: ['Cómo se registra la autorización de imagen (escrita, por mensaje) y, en menores de edad, la de su responsable.'],
       },
       {
-        titulo: 'Servicios externos y almacenamiento en tu navegador',
+        titulo: '6. Conservación',
+        parrafos: ['Conservamos la información solo durante el tiempo necesario para atender tu consulta, prestar el servicio solicitado y cumplir las obligaciones legales aplicables.'],
+      },
+      {
+        titulo: '7. Seguridad',
         parrafos: [
-          'El sitio no usa cookies, analítica ni publicidad. Las tipografías, las fotos y los videos se sirven desde el mismo sitio.',
-          'El servicio de alojamiento del sitio puede registrar datos técnicos de las visitas (como la dirección IP) para su funcionamiento y seguridad.',
-          'Los botones de WhatsApp, Instagram y Google Maps te llevan a esos servicios, que tratan tus datos según sus propias políticas.',
-          'El navegador guarda, solo durante la visita (almacenamiento de sesión), si ya viste o cerraste la invitación de WhatsApp y el último filtro de cursos que elegiste. No se envía a ningún servidor y se borra al cerrar la pestaña.',
+          'El sitio se sirve mediante una conexión cifrada (HTTPS) y no recopila datos personales de sus visitantes. Usamos la información que nos das solo para los fines indicados en esta política.',
         ],
-        pendientes: ['Nombre del servicio de alojamiento definitivo cuando el sitio pase al dominio propio (hoy, GitHub Pages).'],
       },
       {
-        titulo: 'Tus derechos',
+        titulo: '8. Cookies y almacenamiento en tu navegador',
         parrafos: [
-          'Podés pedir en cualquier momento acceder a tus datos, corregirlos, actualizarlos o pedir que los eliminemos. El acceso es gratuito a intervalos no menores a seis meses, salvo que acredites un interés legítimo (Ley 25.326, art. 14).',
-          'Respondemos los pedidos de acceso dentro de los 10 días corridos y los de rectificación o supresión dentro de los 5 días hábiles (Ley 25.326, arts. 14 y 16).',
-          'La Agencia de Acceso a la Información Pública, en su carácter de órgano de control de la Ley 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.',
+          'El sitio no usa cookies, herramientas de analítica ni publicidad.',
+          'Para funcionar, guarda en tu navegador, solo durante la visita (almacenamiento de sesión), dos datos que no te identifican:',
         ],
-        pendientes: ['Canal formal para ejercer estos derechos (correo o domicilio), además de WhatsApp.', 'Confirmar con un profesional el texto vigente de la leyenda de la AAIP (Resolución AAIP 14/2018).'],
+        lista: [
+          'si ya viste o cerraste la invitación flotante de WhatsApp, para no repetírtela;',
+          'el último filtro que elegiste en la página de cursos y talleres, para mantenerlo al volver.',
+        ],
+        cierre: ['Esa información no se envía a ningún servidor y se borra al cerrar la pestaña.'],
       },
       {
-        titulo: 'Seguridad',
-        parrafos: ['Tomamos medidas razonables para que los datos que nos das se usen solo para los fines indicados y no se pierdan ni se divulguen.'],
-        pendientes: ['Describir cómo se guardan los datos de inscripción (papel, planilla, teléfono) para que la frase sea verificable.'],
+        titulo: '9. Servicios de terceros',
+        parrafos: [
+          'El sitio está alojado en GitHub Pages (GitHub, Inc.), que puede registrar datos técnicos de las visitas, como la dirección IP, para su funcionamiento y seguridad, según su propia política de privacidad.',
+          'Los enlaces a WhatsApp, Instagram y Google Maps te llevan a esos servicios: el sitio no los incorpora ni les envía información mientras navegás; tratan tus datos según sus propias políticas solo cuando los abrís.',
+        ],
       },
       {
-        titulo: 'Cambios en esta política',
-        parrafos: ['Si cambia esta política, publicamos la nueva versión en esta página con su fecha de actualización.'],
-        pendientes: ['Fecha de vigencia de la primera versión aprobada.'],
+        titulo: '10. Tus derechos',
+        parrafos: [
+          'Podés pedir el acceso, la rectificación, la actualización y, cuando corresponda, la supresión de tus datos personales mediante nuestros canales de contacto. El ejercicio de estos derechos se rige por la Ley 25.326 de Protección de los Datos Personales y su normativa complementaria.',
+          'LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.',
+        ],
+      },
+      {
+        titulo: '11. Contacto',
+        parrafos: [
+          `Para consultas sobre privacidad y datos personales, escribinos a nuestro WhatsApp oficial: ${whatsapp}.`,
+          `Responsable: ${titular}. ${negocio}. ${domicilio}.`,
+        ],
       },
     ],
   },

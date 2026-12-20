@@ -1,7 +1,8 @@
 /**
  * Fotografías de las propuestas.
  * - Reales: material de Almas Lindas (copias optimizadas). Publicación sujeta a autorización de la clienta y de quienes aparecen.
- * - Ilustrativas: Unsplash (Licencia Unsplash). Se rotulan "Imagen ilustrativa" donde podrían confundirse con trabajos reales.
+ * - De referencia: Unsplash (Licencia Unsplash). Desde el 20/12/2026 no llevan rótulo sobre la foto; donde podrían
+ *   confundirse con el salón, la página agrega una nota discreta fuera de la imagen (ver esReferencia).
  */
 import type { ImageMetadata } from 'astro';
 
@@ -84,6 +85,9 @@ export function foto(id: FotoId): Foto {
   if (!mod) throw new Error(`Foto inexistente: ${id}`);
   return { id, src: mod.default, alt: d.alt, ilustrativa: d.ilustrativa };
 }
+
+/** ¿Es una foto de banco de imágenes (no muestra trabajos, instalaciones ni alumnas de Almas Lindas)? */
+export const esReferencia = (id: FotoId): boolean => Boolean((defs[id] as Def).ilustrativa);
 
 /** ¿Está disponible esta foto en este build? (las comparaciones pendientes de verificar pueden faltar) */
 export const hay = (id: FotoId): boolean => {

@@ -1,5 +1,7 @@
 # Material nuevo del cliente — inventario y uso (diciembre de 2026)
 
+> **Autorizaciones (20/12/2026):** Gabriela confirmó la autorización de uso de las imágenes del material aprobado y publicado. Las fotos de posibles menores (`133.31.41`, `19.34.41`) y el tramo con rostro del video facial del 18/12 siguen fuera hasta tener una autorización específica.
+
 Carpeta revisada: `C:\NODO\almas-lindas\material-nuevo` (49 archivos). **La carpeta original quedó intacta** y no está en el repositorio. El sitio usa sólo copias preparadas para la web. Este documento no registra nombres de alumnas ni alumnos ni datos de los certificados.
 
 ## Clasificación

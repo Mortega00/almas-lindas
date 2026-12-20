@@ -11,7 +11,7 @@ import Ampliable from './Ampliable.astro';
 import AntesDespues from './AntesDespues.astro';
 import { resultadosCategoria, comparacionCategoria, fotoServicio, esProcedimiento } from '../../data/trabajos';
 import { categoriasServicios } from '../../data/servicios';
-import { fotoCategoriaD as fotoCategoria } from '../../data/fotos';
+import { fotoCategoriaD as fotoCategoria, esReferencia } from '../../data/fotos';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
 const r = rutasOp('D');
@@ -43,9 +43,10 @@ const ancha = (id: string) => id === 'cejas';
         {comparacionCategoria(c.id) ? (
           <AntesDespues antes={comparacionCategoria(c.id)!.antes} despues={comparacionCategoria(c.id)!.despues} pie={comparacionCategoria(c.id)!.t} modo="deslizador" sizes="(min-width: 960px) 32vw, 100vw" />
         ) : (
-          <div class={`d-foto d-t-foto ${ancha(c.id) ? 'd-t-foto--ancha' : ''}`} data-r="wipe">
+          <><div class={`d-foto d-t-foto ${ancha(c.id) ? 'd-t-foto--ancha' : ''}`} data-r="wipe">
             <Foto id={fotoCategoria[c.id]} sizes="(min-width: 960px) 32vw, 100vw" widths={[480, 800, 1100]} position={c.id === 'labios' ? '50% 60%' : '50% 40%'} priority={i === 0} />
           </div>
+          {esReferencia(fotoCategoria[c.id]) && <p class="nota-foto">Foto de referencia (banco de imágenes)</p>}</>
         )}
         <div class="d-t-lado-txt">
           <span class="d-num">{String(i + 1).padStart(2, '0')}</span>

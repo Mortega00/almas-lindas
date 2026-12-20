@@ -4,7 +4,7 @@ Registro de procedencia de cada imagen usada en las propuestas. Las imágenes or
 
 ## Fotos reales de Almas Lindas (`src/assets/fotos`)
 
-Material entregado por la clienta. **Antes de publicar el sitio definitivo hay que confirmar con Gaby la autorización de las personas que aparecen** (alumnas, alumnos, modelos y clientas).
+Material entregado por la clienta. **Autorización de uso confirmada por Gabriela el 20/12/2026 para el material aprobado y publicado** (alumnas, alumnos, modelos y clientas). No alcanza a las fotos de posibles menores (ver abajo), que siguen sin publicarse hasta tener la autorización de su madre, padre o tutor, ni al tramo con rostro del video facial del 18/12.
 
 | Archivo | Contenido | Dónde se usa |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Las fotos de cejas son de baja resolución (819×337 y 832×329). Conviene pedir
 
 ## Fotos ilustrativas (`src/assets/editorial`)
 
-Descargadas de Unsplash y Pexels. Se rigen por la [Licencia Unsplash](https://unsplash.com/license): uso comercial y no comercial gratuito, sin obligación de atribución, sin permitir revender las fotos tal cual ni armar un servicio competidor. **En el sitio se rotulan "Imagen ilustrativa"** para no confundirlas con trabajos reales del salón. Se reemplazarán por fotos propias cuando estén disponibles.
+Descargadas de Unsplash y Pexels. Se rigen por la [Licencia Unsplash](https://unsplash.com/license): uso comercial y no comercial gratuito, sin obligación de atribución, sin permitir revender las fotos tal cual ni armar un servicio competidor. **Desde el 20/12/2026 no llevan el rótulo «Imagen ilustrativa» sobre la foto** (decisión estética de Almas Lindas). No se presentan como trabajos, instalaciones ni alumnas de Almas Lindas: donde el contexto podría confundir (acceso a tratamientos del inicio y Estética corporal) la página agrega debajo, fuera de la foto, «Foto de referencia (banco de imágenes)», y Términos (sección 6) lo aclara. Las galerías de resultados y antes/después usan solo material propio. Se reemplazarán por fotos propias cuando estén disponibles.
 
 | Archivo | Autor | Página original |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Descargadas de Unsplash y Pexels. Se rigen por la [Licencia Unsplash](https://un
 
 Ya no se usa ninguna *foto* de Pexels: la de coloración masculina se reemplazó por una foto propia (`colorimetria-barberia-platinado`). Los únicos recursos de Pexels son los clips del video ambiental del hero de D (ver más abajo).
 
-En la propuesta integral (D), el hero del inicio usa una foto real (`practica-color-grupo` en escritorio y su recorte `hero-practica-celular` en celulares); `facial-brocha` acompaña el acceso a tratamientos con el rótulo "Imagen ilustrativa". Nosotros abre con el retrato de Gaby. La ficha y la tarjeta de Manicuría usan `manicuria`: la clienta aprobó la foto el 18/12/2026 y se quitó el rótulo visible «Imagen ilustrativa» sólo para esta imagen (`aprobadasD` en `src/data/fotos.ts`). Sigue siendo una foto de Unsplash: no se presenta como trabajo de Almas Lindas y su crédito queda en esta tabla. Cosmetología Inicial ya no usa `facial-gabinete`: usa el fotograma real `cosmetologia-radiofrecuencia`. La ficha del Máster en Colorimetría Avanzada ya no usa `colorimetria-aplicacion-alumna` (por el cambio de docente) y usa como imagen principal un fotograma real de la preparación de fórmula con balanza, con el video completo en la ficha. Colorimetría Inicial conserva la foto grupal de la clase teórica. La imagen para compartir (`public/og/almas-lindas.jpg`) se arma con `practica-grupal-colorimetria-salon` y la firma (script `qa/propuestas/og.cjs`); su publicación queda sujeta a la misma autorización que las demás fotos con personas.
+En la propuesta integral (D), el hero del inicio usa una foto real (`practica-color-grupo` en escritorio y su recorte `hero-practica-celular` en celulares); `facial-brocha` acompaña el acceso a tratamientos con la nota «Foto de referencia (banco de imágenes)» debajo de la foto. Nosotros abre con el retrato de Gaby. La ficha y la tarjeta de Manicuría usan `manicuria`: la clienta aprobó la foto el 18/12/2026 y se quitó el rótulo visible «Imagen ilustrativa» sólo para esta imagen (`aprobadasD` en `src/data/fotos.ts`). Sigue siendo una foto de Unsplash: no se presenta como trabajo de Almas Lindas y su crédito queda en esta tabla. Cosmetología Inicial ya no usa `facial-gabinete`: usa el fotograma real `cosmetologia-radiofrecuencia`. La ficha del Máster en Colorimetría Avanzada ya no usa `colorimetria-aplicacion-alumna` (por el cambio de docente) y usa como imagen principal un fotograma real de la preparación de fórmula con balanza, con el video completo en la ficha. Colorimetría Inicial conserva la foto grupal de la clase teórica. La imagen para compartir (`public/og/almas-lindas.jpg`) se arma con `practica-grupal-colorimetria-salon` y la firma (script `qa/propuestas/og.cjs`); su publicación queda sujeta a la misma autorización que las demás fotos con personas.
 
 Pinterest se usó solo como inspiración: no hay ninguna imagen de Pinterest ni de cuentas de terceros en el sitio.
 

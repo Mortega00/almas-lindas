@@ -1,6 +1,6 @@
 # Pendientes para el lanzamiento definitivo
 
-Actualizado el 20/12/2026: la versión D ya es el sitio oficial (raíz del proyecto, todavía con noindex).
+Actualizado el 20/12/2026: la versión D ya es el sitio oficial (raíz del proyecto, todavía con noindex). Gabriela confirmó los datos del establecimiento para los documentos legales y la autorización de uso de las imágenes del material aprobado.
 
 ## Para confirmar con Gabriela antes del lanzamiento
 1. **Cantidad de alumnos formados.** El inicio muestra «+70». Falta que Gabriela confirme el número; se cambia en `src/data/negocio.ts`. La cantidad de fotos de la galería (33) no es un dato de egresados y no se usa como tal.
@@ -25,11 +25,11 @@ Actualizado el 20/12/2026: la versión D ya es el sitio oficial (raíz del proye
 8. **Carga horaria de Peluquería Integral.** Los certificados dicen 96 h y el programa intensivo, 108 h.
 9. **Nombre institucional de Colorimetría Inicial.** Los certificados dicen «Colorimetría Capilar – Nivel Inicial» y el sitio, «Colorimetría Inicial».
 10. **Video de inauguración.** Sobre la puerta se lee «Distribuidor Saphirus». Confirmar que es la inauguración de Almas Lindas. **Mientras tanto se retiró del sitio** (queda preparado en `preparado/video/`; se activa con `publicar: true` en `src/data/videos.ts`).
-10b. **Fotos de platinado sobre chicos** (`133.31.41` y `19.34.41`): podrían ser menores. No se publican sin autorización expresa de madre, padre o tutor.
-11. **Autorizaciones de las fotos de clases** (docente y alumnas). El hero del inicio ya no usa fotos de clases: es un video de stock (ver 22). Las 33 fotos de egresados ya están autorizadas.
+10b. **Fotos de platinado sobre chicos** (`133.31.41` y `19.34.41`): podrían ser menores. La autorización general del 20/12 **no las incluye**: siguen sin publicarse hasta tener la autorización expresa de madre, padre o tutor.
+11. ~~Autorizaciones de las fotos de clases~~ **Resuelto el 20/12/2026:** Gabriela confirmó la autorización de uso de las imágenes del material aprobado (ver «Resuelto en esta etapa»).
 12. **Condiciones de certificación** de cada programa: asistencia o aprobación, y requisitos.
 13. **Dirección en Google Maps.** El perfil figura como «Antonio Sáenz 122», pero la dirección confirmada es Sáenz 114, entre Pellegrini y Alem. Además, el Perfil de Empresa no tiene teléfono, horario ni sitio web.
-14. **Fotos propias para reemplazar las ilustrativas:**
+14. **Fotos propias para reemplazar las de banco de imágenes** (desde el 20/12 no llevan rótulo sobre la foto; el inicio y Estética corporal muestran la nota «Foto de referencia (banco de imágenes)» debajo):
     - estética facial, labios y corporal (cosmetología ya tiene foto propia; la de manicuría es de Unsplash, aprobada por la clienta);
     - coloración en barbería, para el curso nuevo.
 15. **Dominio definitivo y aprobación para indexar.** Hoy el sitio sigue con `noindex` (ver `seo-checklist-publicacion.md`).
@@ -39,7 +39,7 @@ Actualizado el 20/12/2026: la versión D ya es el sitio oficial (raíz del proye
 18. **Video `1000666230` (facial).** Gabriela confirmó que es radiofrecuencia (18/12). Se usa un fotograma y un tramo de 3,7 s de la frente con el cabezal, sin el rostro completo, en Cosmetología Inicial. Para mostrar el rostro haría falta la autorización de la clienta.
 19. **Video `1905.49`.** Se usa un fotograma como resultado capilar («Castaño largo, lacio y luminoso») sin decir si fue un servicio o una práctica. Confirmar.
 20. **Archivo `1000666246`** (captura de referencia mencionada en el pedido): no llegó en la carpeta.
-21. **Términos y condiciones y política de privacidad.** Hay borradores para revisar en /terminos/ y /privacidad/: no están enlazados y llevan noindex. Faltan los datos de `legales-pendientes.md` (titular, CUIT, correo, condiciones de inscripción, conservación de datos) y la revisión de un profesional. La aprobación del diseño no aprueba estos textos.
+21. **Términos y condiciones y política de privacidad.** Completos con los datos confirmados el 20/12 y listos para la validación final en /terminos/ y /privacidad/ (sin enlace en el pie y con noindex hasta aprobarlos). Falta: el punto 31 y la revisión de un profesional (`legales-pendientes.md`). La aprobación del diseño no aprueba estos textos.
 22. **Hero del inicio de D: video de stock.** El fondo es un video ambiental armado con clips de Pexels y Mixkit (licencias que permiten uso comercial; detalle en `FUENTES.md`). No es el salón ni sus alumnas y no se presenta como propio. Confirmar que Gabriela está conforme con el resultado; si más adelante hay videos propios de buena calidad (horizontales y verticales), se pueden reemplazar las escenas.
 23. **Más fotos de coloración masculina.** Para sumar trabajos a Colorimetría para Barberos y a Resultados hacen falta fotos de clientes adultos o la autorización del responsable de los chicos de `133.31.41` y `19.34.41` (ver 10b).
 24. **Video facial del 18/12 (`WhatsApp Video 2026-12-18 at 16.43.58.mp4`).**
@@ -53,8 +53,14 @@ Actualizado el 20/12/2026: la versión D ya es el sitio oficial (raíz del proye
 28. **Preguntas frecuentes y horario.** Ayudarían en buscadores y asistentes, pero solo con respuestas que Gabriela confirme: no se inventan.
 29. **Dominio y hosting.** Elegirlos y registrarlos a nombre de Almas Lindas (`guia-lanzamiento.md`). No se compró ni contrató nada.
 30. **Google Maps.** Autorizar la corrección de la dirección (Antonio Sáenz 122 → Sáenz 114) y la carga de teléfono y sitio en el Perfil de Empresa. Es el principal riesgo de SEO local.
+31. **Inscripción, señas, cancelaciones y devoluciones.** Todavía no está confirmado si existe un sistema de señas. Definir en la reunión cómo se formaliza la inscripción y qué pasa si alguien cancela o pide la devolución. Sin esto, Términos no se publica (el build lo impide). Si la inscripción se concreta por WhatsApp, el profesional debe evaluar el derecho de revocación de 10 días (Ley 24.240, art. 34; Código Civil y Comercial, arts. 1110 y 1111).
+32. **Correo electrónico.** No es obligatorio para un sitio informativo según la normativa revisada, y los documentos usan WhatsApp y el domicilio. Conviene evaluarlo con el profesional: deja constancia escrita de pedidos sobre datos personales y reclamos.
+33. **Fecha de vigencia.** Los documentos dicen «20 de diciembre de 2026»; al publicarlos hay que poner la fecha real de aprobación (`fecha` en `src/data/legales.ts`).
 
 ## Resuelto en esta etapa
+- **Datos legales (20/12/2026):** titular Gabriela Gisela Coronel, CUIT 27-36532642-3, Sáenz 114 (Lomas de Zamora), WhatsApp +54 9 11 2873-8528, Instagram @almas__lindas. Canal oficial: WhatsApp. No hay correo comercial.
+- **Autorización de imágenes (20/12/2026):** Gabriela confirmó la autorización de uso del material aprobado (fotos y videos publicados de clases, trabajos, egresados e instalaciones). Excepción: posibles menores (10b) y el tramo con rostro del video facial (24).
+- **Rótulos «Imagen ilustrativa» (20/12/2026):** se quitaron de todas las fotos. Las de banco de imágenes siguen acreditadas en `FUENTES.md`; donde podían confundirse con el salón (inicio y Estética corporal) hay una nota discreta debajo de la foto.
 - **Galería de egresados:** el desenfoque total se reemplazó por máscaras localizadas (nombre, DNI, QR o código, firmas y credenciales). Se ven el diseño del certificado, la Cámara Argentina, el tipo y la capacitación.
 - **Texto de certificación:** se quitó «No es un título universitario ni una habilitación oficial» en D. Donde el programa confirma examen y aval: «Examen final y certificado avalado por la Cámara Argentina…, según las condiciones del programa». Los talleres dicen «Certificado de asistencia». (La ficha compartida de A, B y C conserva el texto anterior: no se tocó por alcance.)
 - **Fotos nuevas:** platinado masculino (Colorimetría para Barberos) y cabello lacio castaño rojizo (Tratamientos Capilares). Ya no hay fotos de Pexels.

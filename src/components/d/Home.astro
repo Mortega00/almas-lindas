@@ -11,7 +11,7 @@ import Resenas from './Resenas.astro';
 import { negocio } from '../../data/negocio';
 import { waLink, mensajes } from '../../lib/whatsapp';
 import { rutasOp } from '../../lib/rutas';
-import { foto } from '../../data/fotos';
+import { foto, esReferencia } from '../../data/fotos';
 const r = rutasOp('D');
 // Hero: fondo audiovisual ambiental de 25,8 s: cinco escenas de bancos con licencia comercial (docs/FUENTES.md) y un cierre con el logo original (docs/hero/montar-cierre.sh). Versión anterior en respaldo/hero-v1.
 // No muestra el salón, docentes, alumnos ni trabajos de Almas Lindas: es decorativo. La autenticidad está en el resto del sitio.
@@ -98,6 +98,7 @@ const formacion = [
         <a class="d-foto d-camino-foto" href={r.tratamientos} tabindex="-1" aria-hidden="true" data-r="wipe">
           <Foto id="facial-brocha" sizes="(min-width: 900px) 44vw, 100vw" widths={[480, 800, 1100]} position="50% 35%" />
         </a>
+        {esReferencia('facial-brocha') && <p class="nota-foto">Foto de referencia (banco de imágenes)</p>}
         <div class="d-camino-txt" data-r="up">
           <p class="d-eyebrow">Estética</p>
           <h3 class="d-h3"><a href={r.tratamientos}>Un tratamiento</a></h3>

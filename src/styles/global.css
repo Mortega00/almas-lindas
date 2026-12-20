@@ -319,6 +319,8 @@ strong {
 .kicker { display: inline-flex; align-items: center; gap: .6em; font-size: var(--t-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta); margin: 0 0 var(--s-4); }
 .media { position: relative; overflow: hidden; }
 .media picture, .media img { width: 100%; height: 100%; object-fit: cover; }
+/* Nota discreta bajo una foto de banco de imágenes donde podría confundirse con el salón (va fuera de la foto) */
+.nota-foto { margin: calc(var(--s-2) - var(--s-5)) 0 0; font-size: .75rem; letter-spacing: .01em; color: var(--muted); }
 .rotulo-ilus { position: absolute; right: .75rem; top: .75rem; z-index: 2; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; padding: .3em .7em; border-radius: 999px; background: rgba(255, 253, 253, .86); color: var(--ink); backdrop-filter: blur(6px); pointer-events: none; }
 
 /* Revelado por bloque: el contenido es visible sin JS; sólo se anima si html.rv está presente */

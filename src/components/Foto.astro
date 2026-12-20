@@ -8,11 +8,11 @@ interface Props {
   priority?: boolean;
   class?: string;
   position?: string;
-  /** Muestra el rótulo "Imagen ilustrativa" si la foto es editorial */
+  /** Sin efecto desde el 20/12/2026: ya no se superpone el rótulo «Imagen ilustrativa» (se conserva por compatibilidad) */
   rotulo?: boolean;
   alt?: string;
 }
-const { id, sizes = '(min-width: 960px) 50vw, 100vw', widths = [480, 800, 1200, 1600], priority = false, class: cls = '', position, rotulo = true, alt } = Astro.props;
+const { id, sizes = '(min-width: 960px) 50vw, 100vw', widths = [480, 800, 1200, 1600], priority = false, class: cls = '', position, alt } = Astro.props;
 const f = foto(id);
 const ws = widths.filter((w) => w <= f.src.width);
 if (!ws.length) ws.push(f.src.width);
@@ -31,4 +31,3 @@ if (!ws.length) ws.push(f.src.width);
   class={cls}
   style={position ? `object-position:${position}` : undefined}
 />
-{rotulo && f.ilustrativa && <span class="rotulo-ilus">Imagen ilustrativa</span>}
