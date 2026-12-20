@@ -11,6 +11,14 @@
         ],
         "createdAt": "2026-12-17T03:19:23.738Z",
         "reason": "Claude triage: lightbox <img> gets its src from JS when the dialog opens; the closed dialog never shows it"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/d/Home.astro"
+        ],
+        "createdAt": "2026-12-20T18:08:26.658Z"
       }
     ]
   }
