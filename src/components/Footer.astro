@@ -5,7 +5,7 @@ import { negocio } from '../data/negocio';
 import { cursos, talleres } from '../data/formacion';
 import { waLink, mensajes } from '../lib/whatsapp';
 import { rutas as r, u } from '../lib/rutas';
-import { legalesPublicados } from '../data/legales';
+import { legales } from '../data/legales';
 /** Los grupos de enlaces se pliegan en celular (sin JS quedan abiertos). */
 ---
 <footer class="site-footer">
@@ -48,8 +48,8 @@ import { legalesPublicados } from '../data/legales';
     <div class="f-legal">
       <p>© 2026 Almas Lindas — Estética &amp; Formación</p>
       <p>Certificaciones avaladas por la {negocio.certificadora}, según cada programa.</p>
-      {legalesPublicados.length > 0 && (
-        <p class="f-leyes">{legalesPublicados.map((l) => <a href={r.legal(l.slug)}>{l.titulo}</a>)}</p>
+      {legales.length > 0 && (
+        <p class="f-leyes">{legales.map((l) => <a href={r.legal(l.slug)}>{l.titulo}</a>)}</p>
       )}
       <p class="nodo-credit">Un proyecto de <a href="https://nododigital.com.ar/" target="_blank" rel="noopener" aria-label="NODO Digital (se abre en una pestaña nueva)"><img class="nodo-credit-mark" src={u('/nodo/nodo-transparente-96.png')} srcset={`${u('/nodo/nodo-transparente-64.png')} 64w, ${u('/nodo/nodo-transparente-96.png')} 96w`} sizes="38px" width="96" height="96" alt="" loading="lazy" decoding="async" /><span>NODO</span></a></p>
     </div>

@@ -1,11 +1,11 @@
 /**
  * Términos y condiciones y Política de privacidad de Almas Lindas.
  *
- * ESTADO: textos terminados, pendientes de la aprobación de Gabriela y de la revisión jurídica final.
+ * ESTADO: vigentes desde el 23/12/2026. Aprobados por Gabriela Gisela Coronel, titular de Almas Lindas.
+ * No tuvieron revisión jurídica profesional: no indicar lo contrario en el sitio ni en la documentación.
  *
- * PARA PUBLICAR un documento, una vez aprobado: escribir en `vigencia` (abajo) la fecha de publicación.
- * Con ese único cambio se quita el aviso de versión para validar, aparece la fecha de vigencia, se activa el enlace
- * en el pie y la página entra en el sitemap. Sin fecha no se publica.
+ * `vigencia` (abajo) es la fecha de publicación: con fecha, la página muestra «Vigente desde el…», tiene enlace en el
+ * pie y entra en el sitemap. Si cambia el texto, actualizar la fecha.
  *
  * - Datos del establecimiento confirmados por Gabriela el 20/12/2026.
  * - La privacidad describe solo lo que el sitio hace (auditado en el código): no agregar tratamientos de datos ni
@@ -14,7 +14,7 @@
  * Fuentes normativas y estado: docs/legales-pendientes.md.
  */
 export interface SeccionLegal { titulo: string; parrafos: string[]; lista?: string[]; cierre?: string[] }
-export interface DocumentoLegal { slug: 'terminos' | 'privacidad'; titulo: string; vigencia?: string; intro: string; secciones: SeccionLegal[] }
+export interface DocumentoLegal { slug: 'terminos' | 'privacidad'; titulo: string; vigencia: string; intro: string; secciones: SeccionLegal[] }
 
 const negocio = 'Almas Lindas — Estética & Formación';
 const titular = 'Gabriela Gisela Coronel';
@@ -23,8 +23,8 @@ const domicilio = 'Sáenz 114, Lomas de Zamora, Buenos Aires, Argentina';
 const whatsapp = '+54 9 11 2873-8528';
 /** Alojamiento actual. Actualizar al migrar al hosting definitivo (también revisar qué datos técnicos registra). */
 const alojamiento = 'GitHub Pages (GitHub, Inc.)';
-/** Fecha de publicación definitiva de cada documento aprobado, por ejemplo '15 de enero de 2027'. Vacía = sin publicar. */
-const vigencia: Record<DocumentoLegal['slug'], string | undefined> = { terminos: undefined, privacidad: undefined };
+/** Fecha de publicación definitiva de cada documento aprobado. */
+const vigencia: Record<DocumentoLegal['slug'], string> = { terminos: '23 de diciembre de 2026', privacidad: '23 de diciembre de 2026' };
 
 export const legales: DocumentoLegal[] = [
   {
@@ -190,4 +190,3 @@ export const legales: DocumentoLegal[] = [
   },
 ];
 
-export const legalesPublicados = legales.filter((l) => l.vigencia);

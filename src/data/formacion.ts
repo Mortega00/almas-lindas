@@ -436,24 +436,24 @@ export const capacitaciones: Capacitacion[] = [
   },
   {
     // Fuente: Colorimetria_Inicial_Barberos_Lady_Barber_Almas_Lindas_FINAL.pdf (material-nuevo, 17/12/2026).
-    // El PDF dice "sin conocimientos previos"; Gabriela comentó que apunta a barberos ya recibidos.
-    // Hasta validarlo no se publican requisitos de ingreso (ver docs/pendientes-reunion-gabriela.md).
+    // Requisitos y destinatarios según el PDF: «No se necesitan conocimientos ni experiencia previa».
     slug: 'colorimetria-barberos-lady-barber',
     tipo: 'curso',
     area: 'color',
     areasExtra: ['barberia'],
     nombre: 'Colorimetría Inicial para Barberos y Lady Barber',
     nombreCorto: 'Colorimetría para Barberos y Lady Barber',
-    nivel: 'Nivel inicial',
+    nivel: 'Nivel inicial · sin conocimientos previos',
     resumen: 'Color aplicado a la barbería: aclaraciones, rubios, platinados, matización y colores fantasía sobre cabello corto.',
     presentacion:
-      'Una capacitación para aprender colorimetría y aplicarla al rubro de la barbería. Se trabajan los fundamentos del color, las mezclas, las aclaraciones y las técnicas de coloración orientadas a cabellos cortos, estilos masculinos y tendencias actuales, combinando teoría con prácticas guiadas para ganar seguridad y criterio profesional.',
+      'Una capacitación para aprender colorimetría desde cero y aplicarla al rubro de la barbería. Se trabajan los fundamentos del color, las mezclas, las aclaraciones y las técnicas de coloración orientadas a cabellos cortos, estilos masculinos y tendencias actuales, combinando teoría con prácticas guiadas para ganar seguridad y criterio profesional.',
     dirigidoA: [
-      'Barberos que quieran incorporar servicios de color.',
+      'Barberos principiantes que quieran incorporar servicios de color.',
       'Lady Barbers.',
       'Personas interesadas en aprender colorimetría aplicada a la barbería.',
+      'Personas sin conocimientos previos que deseen comenzar su formación.',
     ],
-    requisitos: '',
+    requisitos: 'No se necesitan conocimientos ni experiencia previa.',
     duracion: '4 meses',
     frecuencia: '1 clase por semana',
     cargaHoraria: '3 horas por clase',

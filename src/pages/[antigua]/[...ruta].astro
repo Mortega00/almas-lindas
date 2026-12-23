@@ -6,11 +6,11 @@
  * Las propuestas anteriores siguen guardadas en la rama `propuestas-abcd` del repositorio (no se publican).
  */
 import { capacitaciones } from '../../data/formacion';
-import { legalesPublicados } from '../../data/legales';
+import { legales } from '../../data/legales';
 import { u } from '../../lib/rutas';
 import { sitio } from '../../data/sitio';
 export function getStaticPaths() {
-  const rutas = ['', 'formacion', 'nosotros', 'tratamientos', ...capacitaciones.map((c) => `formacion/${c.slug}`), ...legalesPublicados.map((l) => l.slug)];
+  const rutas = ['', 'formacion', 'nosotros', 'tratamientos', ...capacitaciones.map((c) => `formacion/${c.slug}`), ...legales.map((l) => l.slug)];
   return ['A', 'B', 'C', 'D'].flatMap((op) => rutas.map((r) => ({ params: { antigua: `opcion${op}`, ruta: r || undefined }, props: { destino: r ? `/${r}/` : '/' } })));
 }
 const { destino } = Astro.props as { destino: string };

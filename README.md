@@ -27,7 +27,7 @@ GitHub Actions (`.github/workflows/deploy.yml`) publica en GitHub Pages en cada 
 | Mensajes e invitaciones de WhatsApp | `src/lib/whatsapp.ts`; el botón flotante está en `src/components/WaFlotante.astro` |
 | Cursos y talleres | `src/data/formacion.ts` |
 | Tratamientos | `src/data/servicios.ts` |
-| Legales (para validar) | `src/data/legales.ts`; se publican al completar `vigencia` |
+| Términos y Privacidad (vigentes desde el 23/12/2026) | `src/data/legales.ts`; al cambiar el texto, actualizar `vigencia` |
 | Datos estructurados | `src/lib/schema.ts` |
 | robots.txt y sitemap | `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts` |
 | Fecha de convocatorias | `src/data/convocatorias.ts` (`publicarFechas = false`) |
@@ -41,8 +41,8 @@ Los componentes del sitio están en `src/components/d/` y su sistema visual en `
 - **`guia-lanzamiento.md`:** dominio, hosting, DNS, indexación y rollback.
 - **`seo-auditoria.md`:** informe SEO técnico y local.
 - **`geo-aeo.md`:** asistentes de IA y rastreadores.
-- **`legales-pendientes.md`:** estado de los documentos legales.
-- **`pendientes-reunion-gabriela.md`:** datos para confirmar en la presentación y acciones del lanzamiento, por separado.
+- **`legales-pendientes.md`:** estado, fuentes y datos de los documentos legales.
+- **`pendientes-reunion-gabriela.md`:** estado del proyecto, dato pendiente y acciones del lanzamiento.
 - **`FUENTES.md`:** origen y licencia de cada imagen y video.
 
 ## Reglas del contenido

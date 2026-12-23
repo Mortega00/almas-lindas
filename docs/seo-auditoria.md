@@ -20,13 +20,13 @@ Fecha: 20/12/2026.
 | Encabezados | Un solo `h1` por página y sin saltos de nivel. |
 | Canonical | Cada página apunta a su propia URL en la raíz: ya no hay `/opcionD/`. Se calcula desde `astro.config.mjs`. |
 | Rutas antiguas | Las 60 direcciones de `/opcionA/` … `/opcionD/` redirigen a su equivalente, con `noindex, follow` y canonical a la URL nueva. |
-| Sitemap | `/sitemap.xml` con 15 URL. Sin los legales en borrador ni las rutas antiguas. |
+| Sitemap | `/sitemap.xml` con 17 URL, con Términos y Privacidad. Sin las rutas antiguas. |
 | robots.txt | Separa buscadores de entrenamiento de IA (ver `geo-aeo.md`). Anuncia el sitemap solo con `INDEXAR=1`. |
 | Indexabilidad | `noindex, nofollow, noarchive` en todas las páginas hasta que se autorice el lanzamiento. En producción será `index, follow, max-image-preview:large`. |
 | Enlaces internos | 23 URL revisadas, 0 rotas. Ningún enlace lleva al antiguo selector. |
 | Textos alternativos | Todas las imágenes tienen `alt`; las decorativas, vacío. |
-| Open Graph | Título, descripción, URL, imagen de 1200×630 (`public/og/almas-lindas.jpg`, foto real del salón) y `twitter:card`. |
-| Favicon | `favicon.ico`, PNG de 32 px y `apple-touch-icon`, con el logo circular original. |
+| Open Graph | Título, descripción, URL, imagen de 1200×630 con URL absoluta (`public/og/almas-lindas-estetica-formacion.jpg`: firma, título y foto real del salón) y `twitter:card`. Cada página y cada ficha de curso o taller tiene título y descripción propios. Los tratamientos comparten una sola página. Si se cambia la imagen, cambiar también el nombre: WhatsApp y Facebook guardan la anterior. |
+| Favicon | `favicon.ico`, PNG de 32 px y `apple-touch-icon` (180 px, fondo blanco sólido porque iOS pinta de negro las transparencias), con el logo circular original. |
 | 404 | Propia, con el diseño del sitio y enlaces al inicio, tratamientos, formación y contacto. Responde 404. |
 | Lighthouse (celular, inicio) | Accesibilidad 100, Buenas prácticas 100. SEO 66: la única falla es el `noindex`, que es intencional. |
 | Datos estructurados | Ver la tabla de abajo. Todo coincide con lo visible: sin precios, horarios, coordenadas ni reseñas. |

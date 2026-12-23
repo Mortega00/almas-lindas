@@ -11,7 +11,7 @@ export const sitio = {
   /** Ruta base interna (vacía en el dominio propio). */
   base,
   /** Imagen para compartir (Open Graph), relativa a la base. */
-  imagenSocial: '/og/almas-lindas.jpg',
+  imagenSocial: '/og/almas-lindas-estetica-formacion.jpg',
   /**
    * Rastreadores de IA que usan el contenido para ENTRENAR modelos (no los buscadores).
    * false: robots.txt los bloquea. Es una decisión de Almas Lindas; ver docs/geo-aeo.md.

@@ -28,7 +28,7 @@ Todas las capacitaciones son presenciales, en el salón.
 | Barbería Nivel 1 | 1 mes | 2 por semana | 3 h | Sin conocimientos previos |
 | Colorimetría Inicial | 4 meses | 1 por semana | 3 h | Sin conocimientos previos |
 | Máster en Colorimetría Avanzada | 4 meses | 1 por semana | 3 h | Avanzado / peluquero o Colorimetría Inicial aprobada |
-| **Colorimetría Inicial para Barberos y Lady Barber** (nuevo) | 4 meses | 1 por semana | 3 h | Nivel inicial / **requisitos sin publicar hasta validar** |
+| **Colorimetría Inicial para Barberos y Lady Barber** (nuevo) | 4 meses | 1 por semana | 3 h | Nivel inicial / sin conocimientos previos |
 | Cosmetología Inicial | 6 meses | 1 por semana | 2 h 30 | Sin conocimientos previos |
 | Manicuría Inicial | 2 meses | 1 por semana | 2 h | Nivel inicial |
 | Taller de Tratamientos Capilares | 1 mes | 1 por semana | 3 h | Sin conocimientos previos |
@@ -40,7 +40,7 @@ Todas las capacitaciones son presenciales, en el salón.
 | Programa | Programa | Certificación | Foto | Video |
 | --- | --- | --- | --- | --- |
 | Peluquería Integral Profesional | 11 módulos | Cámara Argentina | peluqueria-practica-modelo (real, desde 18/12) | — |
-| Peluquería Integral — Intensivo | 11 módulos | Cámara Argentina (**96 h o 108 h**) | peluqueria-lavado-tecnica (real, desde 18/12) | — |
+| Peluquería Integral — Intensivo | 11 módulos | Cámara Argentina | peluqueria-lavado-tecnica (real, desde 18/12) | — |
 | Barbería Nivel 1 | 4 bloques | Cámara Argentina, con las 8 clases completas | barberia-practica-dos-alumnos (real) | — |
 | Colorimetría Inicial | 3 bloques | Cámara Argentina (**nombre institucional**) | colorimetria-clase-teorica-estrella (real, grupal) | — |
 | Máster en Colorimetría Avanzada | 11 módulos | Cámara Argentina, con la evaluación final (**docente actual**) | colorimetria-formula-balanza (fotograma real) | Fórmula con balanza |
@@ -64,10 +64,10 @@ El detalle está en `pendientes-reunion-gabriela.md`. No se cambió ningún dato
 | Tema | Diferencia | Qué muestra hoy el sitio |
 | --- | --- | --- |
 | Barbería Nivel 1 | El flyer dice «Miércoles 7», pero el 7/1/2027 es jueves | Nada: las fechas no se publican |
-| Colorimetría para Barberos | Gabriela habla de «barberos ya recibidos»; el PDF dice «sin conocimientos previos» | Requisitos sin publicar |
+| Colorimetría para Barberos | Resuelto el 23/12: el programa dice «sin conocimientos previos» y ningún documento lo contradice | Los requisitos del programa |
 | Alisado Fotónico Láser | Gabriela dice «dos días»; el PDF dice 6 h (2 de teoría y 4 de práctica) | «6 horas», sin decir cuántas jornadas |
 | Manicuría | El flyer dice «avalados por la Cámara»; el programa no | Sin mencionar la Cámara |
-| Peluquería | El certificado dice 96 h; el programa intensivo, 108 h | 108 h, según el programa |
+| Peluquería | Resuelto el 23/12: Integral e Intensivo son dos cursos diferentes | La carga horaria de cada uno, aprobada |
 | Colorimetría Inicial | El certificado dice «Colorimetría Capilar – Nivel Inicial» | «Colorimetría Inicial» |
 | Máster | La docente actual no está confirmada | No se nombra a ninguna docente |
 | Manicuría | Posible convocatoria el miércoles 13/1/2027 a las 10 h, además de la del martes 12 a las 11 h | Nada: está cargada como «a confirmar» |

@@ -1,6 +1,6 @@
 # Guía de lanzamiento en el dominio propio
 
-**Estado al 23/12/2026:** el desarrollo está cerrado y la versión oficial está publicada para su presentación en https://mortega00.github.io/almas-lindas/, con `noindex`.
+**Estado al 23/12/2026:** el desarrollo está cerrado, Gabriela aprobó el sitio y los documentos legales, y la versión oficial está publicada en https://mortega00.github.io/almas-lindas/, con `noindex`.
 
 Ninguno de los pasos de esta guía se ejecutó todavía. Los que implican contratar, comprar o tocar servicios externos (dominio, hosting, DNS, Search Console, Google Maps, Instagram) necesitan la autorización de Almas Lindas y de NODO.
 
@@ -12,7 +12,7 @@ Ninguno de los pasos de esta guía se ejecutó todavía. Los que implican contra
 | Rutas internas | `src/lib/rutas.ts` (`u()`, `rutas`) | Ningún componente escribe `/almas-lindas/` ni `/opcionD/`: todo sale de la base configurada. |
 | URL absolutas | `src/data/sitio.ts` (`urlBase`) | Las usan el canonical, `og:url`, `og:image`, el JSON-LD, el sitemap y robots.txt. Salen de `site` + `base`. |
 | Indexación | `sitio.indexar` | Solo es `true` si el build se hace con `INDEXAR=1`. Mientras tanto todas las páginas llevan `noindex, nofollow, noarchive`. |
-| Sitemap | `/sitemap.xml` | 15 URL. No incluye los legales en borrador. Se anuncia en robots.txt recién con `INDEXAR=1`. |
+| Sitemap | `/sitemap.xml` | 17 URL, con Términos y Privacidad. Se anuncia en robots.txt recién con `INDEXAR=1`. |
 | robots.txt | `src/pages/robots.txt.ts` | Permite buscadores y asistentes que citan la fuente. Bloquea el entrenamiento de IA mientras `permitirEntrenamientoIA = false`. Ver `geo-aeo.md`. |
 | Rutas antiguas | `src/pages/[antigua]/[...ruta].astro` | `/opcionA/` … `/opcionD/` redirigen a su equivalente y conservan el ancla. En el dominio propio conviene reemplazarlas por redirecciones 301 del hosting (ver abajo). |
 | 404 | `src/pages/404.astro` | Página propia con el diseño del sitio. |
@@ -67,7 +67,7 @@ También conviene mantener el sitio de GitHub Pages publicado unas semanas, con 
    - agregar la variable `INDEXAR=1` y volver a desplegar;
    - comprobar que las páginas dicen `index, follow`;
    - comprobar que robots.txt anuncia el sitemap.
-   - Antes: aprobación de Gabriela y revisión jurídica de los legales, actualizar `alojamiento` y completar `vigencia` en `src/data/legales.ts`.
+   - Antes: actualizar `alojamiento` y la fecha de `vigencia` en `src/data/legales.ts` (cambia el proveedor que nombra Privacidad).
 8. **Google Search Console.**
    - Crear una propiedad de dominio (verificación por registro TXT en el DNS).
    - Enviar `https://<dominio>/sitemap.xml`.

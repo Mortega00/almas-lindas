@@ -81,7 +81,7 @@ Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
 | Peluquería Integral | 9 meses, 1 vez por semana · sábado 16, 17 h; intensivo de 4 meses y medio, martes y jueves 12 y 14, 13 h | Sí |
 | Manicuría | 2 meses, 1 vez por semana · martes 12/1, 11 h | Sí |
 
-### Discrepancias para confirmar (no se sobrescribió nada confirmado)
+### Discrepancias registradas en la revisión original (no se sobrescribió nada confirmado)
 
 1. **Barbería N1:** el flyer dice «Miércoles 7», pero el 7 de enero de 2027 es jueves.
 2. **Año de las convocatorias:** los flyers no lo indican. Los días de la semana coinciden con enero de 2027.
@@ -89,7 +89,7 @@ Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
    - El flyer dice «cursos y talleres avalados por la Cámara Argentina».
    - El PDF sólo dice «certificación de la formación».
    - La ficha no menciona la Cámara hasta confirmarlo.
-4. **Peluquería Integral:** los certificados dicen 96 horas y el programa intensivo suma 108 horas.
+4. **Peluquería Integral:** los certificados dicen 96 horas y el programa intensivo suma 108 horas. *Resuelto el 23/12/2026: Integral e Intensivo son dos cursos diferentes y lo publicado está aprobado.*
 5. **Nombre del curso:** los certificados dicen «Colorimetría Capilar – Nivel Inicial» y el sitio, «Colorimetría Inicial».
 6. **Máster en Colorimetría Avanzada:** la fecha cargada (sábado 16, 13 h) es de un posteo anterior y no está en los flyers nuevos.
 7. **Alisado Láser:**

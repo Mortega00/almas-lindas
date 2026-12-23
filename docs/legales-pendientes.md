@@ -1,26 +1,17 @@
 # Términos y condiciones · Política de privacidad: estado
 
-Al 23/12/2026: **textos terminados y listos para la validación final. La revisión jurídica todavía no se hizo.** No están vigentes ni enlazados.
+**Vigentes desde el 23/12/2026.** Gabriela Gisela Coronel, titular de Almas Lindas, aprobó ambos documentos. La aprobación la comunicó NODO el 23/12/2026.
 
-La aprobación del diseño por parte de Gabriela no incluye estos documentos.
-
-## Para publicar
-
-1. Aprobación de los textos por parte de Gabriela.
-2. Revisión jurídica final por un profesional matriculado.
-3. Escribir la fecha de publicación en `vigencia`, en `src/data/legales.ts` (por ejemplo `'15 de enero de 2027'`), y publicar.
-
-Con ese único dato, en cada documento:
-- se quita el aviso «Versión para validar» y aparece «Vigente desde el …»;
-- se activa su enlace en el pie, junto a «Un proyecto de NODO»;
-- la página entra en el sitemap y sigue la misma regla de indexación que el resto del sitio (hoy, `noindex`).
-
-Se probó el 23/12/2026 con una compilación local, en 1440, 768, 390 y 320 px.
-
-## Dónde se revisan
+**No hubo revisión jurídica profesional.** La aprobación es de la titular y no equivale a un dictamen: no hay que indicar lo contrario en el sitio ni en la documentación.
 
 - https://mortega00.github.io/almas-lindas/terminos/
 - https://mortega00.github.io/almas-lindas/privacidad/
+
+Los dos tienen enlace en el pie, figuran en el sitemap y siguen la misma regla de indexación que el resto del sitio (hoy, `noindex`).
+
+## Para modificar un documento
+
+Editar el texto en `src/data/legales.ts`, actualizar su fecha en `vigencia` y publicar.
 
 ## Datos confirmados (Gabriela, 20/12/2026)
 
@@ -60,9 +51,9 @@ Revisado en el código y en el build publicado. La Política de privacidad descr
 | Código Civil y Comercial | Art. 53 (derecho a la propia imagen); arts. 1105 a 1111 (contratos a distancia: información, revocación de 10 días e informarla en caracteres destacados); art. 1116 (excepciones) | [InfoLEG, Ley 26.994](https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm) |
 | Resolución 424/2020 (botón de arrepentimiento) | No aplica hoy: el sitio no comercializa ni cobra en línea. Revisar si eso cambia | — |
 
-Los textos son borradores orientativos: **no están certificados ni aprobados por un profesional.**
+Los textos se redactaron a partir de estas fuentes. **No están certificados ni aprobados por un profesional.**
 
-## Notas para la revisión jurídica
+## Notas por si se consulta a un profesional
 
 - **Condiciones comerciales:** no están definidas y el documento no incluye ninguna sobre inscripción, señas, cancelación o devolución. Términos (sección 3) dice que las condiciones de cada servicio se informan antes de contratar, y la sección 8, que no se limitan los derechos del consumidor.
 - **Contratación por WhatsApp:** si una inscripción se concreta a distancia, evaluar la Ley 24.240 (arts. 33 y 34) y el CCyC (arts. 1105 a 1111): derecho de revocación de 10 días, irrenunciable, que hay que informar por escrito.
@@ -71,4 +62,4 @@ Los textos son borradores orientativos: **no están certificados ni aprobados po
 
 ## Al migrar de hosting
 
-Actualizar `alojamiento` en `src/data/legales.ts` y revisar qué datos técnicos registra el nuevo proveedor (Privacidad, sección 9).
+Actualizar `alojamiento` y la fecha de `vigencia` en `src/data/legales.ts`, y revisar qué datos técnicos registra el nuevo proveedor (Privacidad, sección 9).

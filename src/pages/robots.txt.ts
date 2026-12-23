@@ -19,6 +19,6 @@ export const GET: APIRoute = () => {
   if (!sitio.permitirEntrenamientoIA) l.push('# Entrenamiento de modelos de IA: no autorizado', ...entrenamiento.map((b) => `User-agent: ${b}`), 'Disallow: /', '');
   l.push('User-agent: *', 'Allow: /');
   if (sitio.indexar) l.push('', `Sitemap: ${sitio.urlBase}/sitemap.xml`);
-  else l.push('', '# Sitio en revisión: todas las páginas llevan <meta name="robots" content="noindex">.');
+  else l.push('', '# Todas las páginas llevan <meta name="robots" content="noindex">.');
   return new Response(l.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
