@@ -1,6 +1,6 @@
 # Guía de lanzamiento en el dominio propio
 
-**Estado al 20/12/2026:** la versión oficial está publicada para revisión en https://mortega00.github.io/almas-lindas/, con `noindex`.
+**Estado al 23/12/2026:** el desarrollo está cerrado y la versión oficial está publicada para su presentación en https://mortega00.github.io/almas-lindas/, con `noindex`.
 
 Ninguno de los pasos de esta guía se ejecutó todavía. Los que implican contratar, comprar o tocar servicios externos (dominio, hosting, DNS, Search Console, Google Maps, Instagram) necesitan la autorización de Almas Lindas y de NODO.
 
@@ -67,7 +67,7 @@ También conviene mantener el sitio de GitHub Pages publicado unas semanas, con 
    - agregar la variable `INDEXAR=1` y volver a desplegar;
    - comprobar que las páginas dicen `index, follow`;
    - comprobar que robots.txt anuncia el sitemap.
-   - Antes, publicar los legales aprobados, o dejarlos fuera.
+   - Antes: aprobación de Gabriela y revisión jurídica de los legales, actualizar `alojamiento` y completar `vigencia` en `src/data/legales.ts`.
 8. **Google Search Console.**
    - Crear una propiedad de dominio (verificación por registro TXT en el DNS).
    - Enviar `https://<dominio>/sitemap.xml`.

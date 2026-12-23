@@ -1,6 +1,6 @@
 # Material nuevo del cliente — inventario y uso (diciembre de 2026)
 
-> **Autorizaciones (20/12/2026):** Gabriela confirmó la autorización de uso de las imágenes del material aprobado y publicado. Las fotos de posibles menores (`133.31.41`, `19.34.41`) y el tramo con rostro del video facial del 18/12 siguen fuera hasta tener una autorización específica.
+> **Autorizaciones (actualizado el 23/12/2026):** Gabriela confirmó la autorización de uso del material aprobado y publicado, y se confirmó que no hay menores de edad en las fotografías proporcionadas. Las notas de este inventario sobre posibles menores registran la revisión original y ya no son un pendiente. El tramo con rostro del video facial del 18/12 sigue fuera hasta tener una autorización específica.
 
 Carpeta revisada: `C:\NODO\almas-lindas\material-nuevo` (49 archivos). **La carpeta original quedó intacta** y no está en el repositorio. El sitio usa sólo copias preparadas para la web. Este documento no registra nombres de alumnas ni alumnos ni datos de los certificados.
 
@@ -103,8 +103,8 @@ Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
 | Archivo | Contenido | Uso |
 | --- | --- | --- |
 | `WhatsApp Image 2026-12-17 at 19.31.41.jpeg` | Corte masculino con platinado, de costado, con anteojos | Foto principal de Colorimetría para Barberos (`colorimetria-barberia-platinado`) |
-| `WhatsApp Image 2026-12-17 at 133.31.41.jpeg` | Platinado sobre un chico que podría ser menor | **No publicada** (autorización pendiente) |
-| `WhatsApp Image 2026-12-17 at 19.34.41.jpeg` | Platinado sobre un chico que podría ser menor | **No publicada** (autorización pendiente) |
+| `WhatsApp Image 2026-12-17 at 133.31.41.jpeg` | Platinado masculino | **No publicada** (se confirmó el 23/12 que no es menor; no se sumó para no cambiar las galerías aprobadas) |
+| `WhatsApp Image 2026-12-17 at 19.34.41.jpeg` | Platinado masculino | **No publicada** (se confirmó el 23/12 que no es menor; no se sumó para no cambiar las galerías aprobadas) |
 
 **Revisión del 18/12 (coloración masculina):** se volvieron a mirar las 73 fotos de la entrega. Las únicas de coloración masculina son `19.31.41` (anteojos, ya publicada en la ficha y en Resultados) y las dos de arriba, que muestran a chicos que podrían ser menores. No se agregó ninguna foto: hace falta la autorización de madre, padre o tutor, o fotos nuevas de clientes adultos.
 | `WhatsApp Image 2026-12-17 at 19.33.17.jpeg` | Cabello largo, lacio, castaño rojizo sobre capa roja | Foto principal del Taller de Tratamientos Capilares (`tratamientos-capilares-resultado-lacio`) |

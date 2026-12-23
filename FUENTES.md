@@ -4,7 +4,7 @@ Registro de procedencia de cada imagen usada en las propuestas. Las imágenes or
 
 ## Fotos reales de Almas Lindas (`src/assets/fotos`)
 
-Material entregado por la clienta. **Autorización de uso confirmada por Gabriela el 20/12/2026 para el material aprobado y publicado** (alumnas, alumnos, modelos y clientas). No alcanza a las fotos de posibles menores (ver abajo), que siguen sin publicarse hasta tener la autorización de su madre, padre o tutor, ni al tramo con rostro del video facial del 18/12.
+Material entregado por la clienta. **Autorización de uso confirmada por Gabriela el 20/12/2026 para el material aprobado y publicado** (alumnas, alumnos, modelos y clientas). El 23/12/2026 se confirmó que no hay menores de edad en las fotografías proporcionadas. La autorización no alcanza al tramo con rostro del video facial del 18/12.
 
 | Archivo | Contenido | Dónde se usa |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Material entregado por la clienta. **Autorización de uso confirmada por Gabriel
 
 Hasta el 18/12/2026 el hero del inicio de D eran cuatro fotos reales que se fundían entre sí (lista en `src/data/hero.ts`). Desde esa fecha el fondo es un video ambiental de bancos de stock (ver «Video del hero de D» más abajo). Los archivos y la lista quedan en el repositorio, sin uso, por si se quiere volver atrás.
 
-**No publicadas:** `WhatsApp Image 2026-12-17 at 133.31.41.jpeg` y `19.34.41.jpeg` (platinados sobre chicos que podrían ser menores de edad) quedan fuera hasta tener autorización expresa.
+**No publicadas:** `WhatsApp Image 2026-12-17 at 133.31.41.jpeg` y `19.34.41.jpeg` (platinados masculinos). Se confirmó que no son menores (23/12/2026); no se incorporaron para no modificar las galerías aprobadas.
 
 Las fotos de cejas son de baja resolución (819×337 y 832×329). Conviene pedir originales de mayor calidad.
 

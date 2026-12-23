@@ -27,7 +27,7 @@ GitHub Actions (`.github/workflows/deploy.yml`) publica en GitHub Pages en cada 
 | Mensajes e invitaciones de WhatsApp | `src/lib/whatsapp.ts`; el botón flotante está en `src/components/WaFlotante.astro` |
 | Cursos y talleres | `src/data/formacion.ts` |
 | Tratamientos | `src/data/servicios.ts` |
-| Legales (borradores) | `src/data/legales.ts` |
+| Legales (para validar) | `src/data/legales.ts`; se publican al completar `vigencia` |
 | Datos estructurados | `src/lib/schema.ts` |
 | robots.txt y sitemap | `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts` |
 | Fecha de convocatorias | `src/data/convocatorias.ts` (`publicarFechas = false`) |
@@ -42,7 +42,7 @@ Los componentes del sitio están en `src/components/d/` y su sistema visual en `
 - **`seo-auditoria.md`:** informe SEO técnico y local.
 - **`geo-aeo.md`:** asistentes de IA y rastreadores.
 - **`legales-pendientes.md`:** estado de los documentos legales.
-- **`pendientes-reunion-gabriela.md`:** lo que falta confirmar con Gabriela.
+- **`pendientes-reunion-gabriela.md`:** datos para confirmar en la presentación y acciones del lanzamiento, por separado.
 - **`FUENTES.md`:** origen y licencia de cada imagen y video.
 
 ## Reglas del contenido
@@ -50,4 +50,4 @@ Los componentes del sitio están en `src/components/d/` y su sistema visual en `
 - Sin precios, aranceles, cuotas ni valores de inscripción en ningún archivo.
 - Sin agenda, reservas, pagos ni cuentas: el canal de contacto es WhatsApp.
 - `noindex` en todas las páginas hasta la autorización expresa del lanzamiento.
-- Las fotos ilustrativas se rotulan y están registradas en `FUENTES.md`. No se publican documentos de la clienta.
+- Las fotos de banco de imágenes no llevan rótulo encima, no se presentan como trabajos propios y están registradas en `FUENTES.md`. No se publican documentos de la clienta.

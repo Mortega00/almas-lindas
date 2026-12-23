@@ -1,34 +1,36 @@
 /**
- * Términos y condiciones y Política de privacidad de Almas Lindas — PREPARADOS PARA LA VALIDACIÓN FINAL.
+ * Términos y condiciones y Política de privacidad de Almas Lindas.
  *
- * - Datos del establecimiento confirmados por Gabriela el 20/12/2026 (titular, CUIT, domicilio, WhatsApp, Instagram).
- * - La privacidad describe solo lo que el sitio hace de verdad (auditado en el código el 20/12/2026): sitio
- *   informativo, sin registro de usuarios, formularios, base de datos propia, pagos, inscripción automática,
- *   cookies ni analítica; solo almacenamiento de sesión en el navegador.
- * - No se inventan condiciones de inscripción, señas, cancelación ni devolución, ni plazos de conservación:
- *   quedan como `pendientes` (se ven solo en el borrador, en recuadros «A confirmar»).
- * - Mientras `publicar` sea false la página sale como BORRADOR: aviso visible, noindex, fuera del sitemap y sin
- *   enlace en el pie. Para publicar: resolver pendientes, revisión profesional y `publicar: true` con la fecha.
- *   El build se detiene si un documento publicado tiene pendientes.
+ * ESTADO: textos terminados, pendientes de la aprobación de Gabriela y de la revisión jurídica final.
+ *
+ * PARA PUBLICAR un documento, una vez aprobado: escribir en `vigencia` (abajo) la fecha de publicación.
+ * Con ese único cambio se quita el aviso de versión para validar, aparece la fecha de vigencia, se activa el enlace
+ * en el pie y la página entra en el sitemap. Sin fecha no se publica.
+ *
+ * - Datos del establecimiento confirmados por Gabriela el 20/12/2026.
+ * - La privacidad describe solo lo que el sitio hace (auditado en el código): no agregar tratamientos de datos ni
+ *   procedimientos internos que no existan.
+ * - Términos no fija condiciones comerciales (inscripción, cancelación, devolución): no están definidas.
  * Fuentes normativas y estado: docs/legales-pendientes.md.
  */
-export interface SeccionLegal { titulo: string; parrafos: string[]; lista?: string[]; cierre?: string[]; pendientes?: string[] }
-export interface DocumentoLegal { slug: 'terminos' | 'privacidad'; titulo: string; publicar: boolean; actualizado?: string; intro: string; secciones: SeccionLegal[] }
+export interface SeccionLegal { titulo: string; parrafos: string[]; lista?: string[]; cierre?: string[] }
+export interface DocumentoLegal { slug: 'terminos' | 'privacidad'; titulo: string; vigencia?: string; intro: string; secciones: SeccionLegal[] }
 
 const negocio = 'Almas Lindas — Estética & Formación';
 const titular = 'Gabriela Gisela Coronel';
 const cuit = '27-36532642-3';
 const domicilio = 'Sáenz 114, Lomas de Zamora, Buenos Aires, Argentina';
 const whatsapp = '+54 9 11 2873-8528';
-/** Fecha de esta versión. Al publicar, reemplazarla por la fecha real de aprobación. */
-const fecha = '20 de diciembre de 2026';
+/** Alojamiento actual. Actualizar al migrar al hosting definitivo (también revisar qué datos técnicos registra). */
+const alojamiento = 'GitHub Pages (GitHub, Inc.)';
+/** Fecha de publicación definitiva de cada documento aprobado, por ejemplo '15 de enero de 2027'. Vacía = sin publicar. */
+const vigencia: Record<DocumentoLegal['slug'], string | undefined> = { terminos: undefined, privacidad: undefined };
 
 export const legales: DocumentoLegal[] = [
   {
     slug: 'terminos',
     titulo: 'Términos y condiciones',
-    publicar: false,
-    actualizado: fecha,
+    vigencia: vigencia.terminos,
     intro: 'Estas condiciones explican cómo funciona nuestro sitio web y cómo se usa la información que publicamos.',
     secciones: [
       {
@@ -52,10 +54,6 @@ export const legales: DocumentoLegal[] = [
           'Las consultas se realizan principalmente a través de nuestro WhatsApp oficial. Los botones del sitio abren WhatsApp con un mensaje sugerido que podés modificar antes de enviarlo; el mensaje no se envía solo.',
           'El envío de una consulta no implica una inscripción, una reserva de turno ni la contratación de un servicio. El sitio no inscribe, no reserva lugares y no procesa pagos.',
           'Las condiciones particulares de cada capacitación o tratamiento se informan antes de concretar su contratación.',
-        ],
-        pendientes: [
-          'Condiciones de inscripción, señas (todavía no está confirmado si existen), cancelación y devolución. Se resuelven en la reunión con Gabriela; hasta entonces no se publica ninguna condición.',
-          'Revisión profesional: si la inscripción o la contratación se concretan por WhatsApp, evaluar las reglas de contratación a distancia (Ley 24.240, arts. 33 y 34; Código Civil y Comercial, arts. 1105 a 1111, que prevén un derecho de revocación de 10 días e informarlo por escrito).',
         ],
       },
       {
@@ -105,8 +103,7 @@ export const legales: DocumentoLegal[] = [
   {
     slug: 'privacidad',
     titulo: 'Política de privacidad',
-    publicar: false,
-    actualizado: fecha,
+    vigencia: vigencia.privacidad,
     intro: 'Nuestro sitio es informativo. Esta política explica qué información podemos recibir cuando nos contactás, para qué la usamos y cómo podés ejercer tus derechos según la Ley 25.326 de Protección de los Datos Personales.',
     secciones: [
       {
@@ -117,20 +114,19 @@ export const legales: DocumentoLegal[] = [
         titulo: '2. Qué información recibimos',
         parrafos: [
           'Navegar el sitio no requiere darnos ningún dato. El sitio no tiene registro de usuarios, cuentas, formularios ni pagos en línea, y no guarda datos de las personas que lo visitan en una base de datos propia.',
-          'Solo recibimos la información que nos das voluntariamente cuando nos escribís por WhatsApp o Instagram, por ejemplo:',
+          'Las consultas se hacen por WhatsApp o Instagram, fuera de esta página. Si nos escribís, recibimos ahí la información que elegís darnos, por ejemplo:',
         ],
         lista: ['tu nombre;', 'tu número de teléfono o usuario;', 'tu consulta y lo que nos contás para responderla.'],
       },
       {
         titulo: '3. Para qué la usamos',
-        parrafos: ['Usamos esa información para:'],
+        parrafos: ['Usamos la información que nos das en esas conversaciones para:'],
         lista: [
           'responder tus consultas;',
           'brindarte información sobre cursos, talleres y tratamientos;',
           'coordinar el servicio o la capacitación que nos pidas;',
           'cumplir las obligaciones legales que correspondan.',
         ],
-        cierre: ['No vendemos tus datos ni los usamos para publicidad de terceros.'],
       },
       {
         titulo: '4. Comunicaciones por WhatsApp',
@@ -149,12 +145,12 @@ export const legales: DocumentoLegal[] = [
       },
       {
         titulo: '6. Conservación',
-        parrafos: ['Conservamos la información solo durante el tiempo necesario para atender tu consulta, prestar el servicio solicitado y cumplir las obligaciones legales aplicables.'],
+        parrafos: ['El sitio no conserva datos personales ni de inscripción. Las conversaciones quedan en WhatsApp o Instagram, fuera de esta página. Podés pedirnos la supresión de tus datos como se explica en la sección 10.'],
       },
       {
         titulo: '7. Seguridad',
         parrafos: [
-          'El sitio se sirve mediante una conexión cifrada (HTTPS) y no recopila datos personales de sus visitantes. Usamos la información que nos das solo para los fines indicados en esta política.',
+          'El sitio se sirve mediante una conexión cifrada (HTTPS) y no recopila datos personales de sus visitantes. La información que nos das por WhatsApp o Instagram la usamos para los fines indicados en esta política.',
         ],
       },
       {
@@ -172,8 +168,8 @@ export const legales: DocumentoLegal[] = [
       {
         titulo: '9. Servicios de terceros',
         parrafos: [
-          'El sitio está alojado en GitHub Pages (GitHub, Inc.), que puede registrar datos técnicos de las visitas, como la dirección IP, para su funcionamiento y seguridad, según su propia política de privacidad.',
-          'Los enlaces a WhatsApp, Instagram y Google Maps te llevan a esos servicios: el sitio no los incorpora ni les envía información mientras navegás; tratan tus datos según sus propias políticas solo cuando los abrís.',
+          `El sitio está alojado en ${alojamiento}, que puede registrar datos técnicos de las visitas, como la dirección IP, para su funcionamiento y seguridad, según su propia política de privacidad.`,
+          'Los enlaces a WhatsApp, Instagram, Google Maps y NODO Digital (que desarrolló el sitio) te llevan a páginas externas, con sus propias políticas. El sitio no las incorpora ni les envía información mientras navegás.',
         ],
       },
       {
@@ -194,7 +190,4 @@ export const legales: DocumentoLegal[] = [
   },
 ];
 
-for (const l of legales) {
-  if (l.publicar && l.secciones.some((s) => s.pendientes?.length)) throw new Error(`«${l.titulo}» no puede publicarse: tiene datos pendientes.`);
-}
-export const legalesPublicados = legales.filter((l) => l.publicar);
+export const legalesPublicados = legales.filter((l) => l.vigencia);

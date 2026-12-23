@@ -1,23 +1,26 @@
 # Términos y condiciones · Política de privacidad: estado
 
-Al 20/12/2026: **textos completos con los datos confirmados, listos para la validación final.** Todavía no están aprobados ni enlazados.
+Al 23/12/2026: **textos terminados y listos para la validación final. La revisión jurídica todavía no se hizo.** No están vigentes ni enlazados.
 
-La aprobación del diseño por parte de Gabriela no incluye estos documentos. El texto definitivo se publica solo cuando se cumplen los pasos de «Para publicar».
+La aprobación del diseño por parte de Gabriela no incluye estos documentos.
 
-## Qué está implementado
+## Para publicar
 
-- **Contenido:** `src/data/legales.ts`. Cada sección tiene su texto (`parrafos`, `lista`, `cierre`) y, si corresponde, lo que falta confirmar (`pendientes`).
-- **Página:** `src/pages/[legal].astro`. Usa el mismo diseño, navegación, tipografías, footer y WhatsApp que el resto del sitio.
-- **Direcciones para revisar:**
-  - https://mortega00.github.io/almas-lindas/terminos/
-  - https://mortega00.github.io/almas-lindas/privacidad/
-- **Mientras `publicar` sea `false`:**
-  - aparece un aviso de «Borrador para revisión»;
-  - lo pendiente se ve en recuadros «A confirmar»;
-  - la página lleva `noindex` y no figura en el sitemap;
-  - **el pie no la enlaza**.
-- **Acceso en el pie (preparado):** al pasar un documento a `publicar: true`, su enlace aparece en la parte inferior del pie, junto a «Un proyecto de NODO».
-- **Control:** el build se detiene si se intenta publicar un documento con pendientes.
+1. Aprobación de los textos por parte de Gabriela.
+2. Revisión jurídica final por un profesional matriculado.
+3. Escribir la fecha de publicación en `vigencia`, en `src/data/legales.ts` (por ejemplo `'15 de enero de 2027'`), y publicar.
+
+Con ese único dato, en cada documento:
+- se quita el aviso «Versión para validar» y aparece «Vigente desde el …»;
+- se activa su enlace en el pie, junto a «Un proyecto de NODO»;
+- la página entra en el sitemap y sigue la misma regla de indexación que el resto del sitio (hoy, `noindex`).
+
+Se probó el 23/12/2026 con una compilación local, en 1440, 768, 390 y 320 px.
+
+## Dónde se revisan
+
+- https://mortega00.github.io/almas-lindas/terminos/
+- https://mortega00.github.io/almas-lindas/privacidad/
 
 ## Datos confirmados (Gabriela, 20/12/2026)
 
@@ -30,7 +33,7 @@ La aprobación del diseño por parte de Gabriela no incluye estos documentos. El
 | WhatsApp (canal oficial) | +54 9 11 2873-8528 |
 | Instagram | @almas__lindas |
 | Correo comercial | No hay. No se inventó ninguno |
-| Uso de imágenes | Autorizado para el material aprobado. Excepto posibles menores (autorización de su responsable) y el tramo con rostro del video facial |
+| Uso de imágenes | Autorizado para el material aprobado. No hay menores en las fotos proporcionadas (confirmado el 23/12/2026). Excepto el tramo con rostro del video facial |
 
 ## Auditoría técnica del sitio (20/12/2026)
 
@@ -59,39 +62,13 @@ Revisado en el código y en el build publicado. La Política de privacidad descr
 
 Los textos son borradores orientativos: **no están certificados ni aprobados por un profesional.**
 
-## Obligaciones que dependen de cómo se inscribe y contrata
+## Notas para la revisión jurídica
 
-- **Inscripción concretada a distancia (por WhatsApp):** puede encuadrar como contratación a distancia (Ley 24.240, art. 33; CCyC, art. 1105). En ese caso:
-  - existe un derecho de revocación de 10 días que no se puede renunciar (art. 34; CCyC, art. 1110);
-  - hay que informarlo por escrito y en caracteres destacados (CCyC, art. 1111).
+- **Condiciones comerciales:** no están definidas y el documento no incluye ninguna sobre inscripción, señas, cancelación o devolución. Términos (sección 3) dice que las condiciones de cada servicio se informan antes de contratar, y la sección 8, que no se limitan los derechos del consumidor.
+- **Contratación por WhatsApp:** si una inscripción se concreta a distancia, evaluar la Ley 24.240 (arts. 33 y 34) y el CCyC (arts. 1105 a 1111): derecho de revocación de 10 días, irrenunciable, que hay que informar por escrito.
+- **Datos personales:** Privacidad describe el sitio, que no guarda datos. No describe procedimientos internos del centro, porque no hay ninguno confirmado.
+- **Correo electrónico:** en la normativa revisada no se encontró que sea obligatorio para un sitio informativo. Los documentos ofrecen WhatsApp y el domicilio.
 
-  Lo debe evaluar el profesional cuando se definan las condiciones. No se agregó ninguna cláusula al respecto.
-- **Inscripción concretada en el salón:** aplican las reglas generales de información y de oferta (arts. 4 y 7).
-- **Correo electrónico:** la normativa revisada no exige un correo para un sitio informativo, y los documentos ofrecen WhatsApp y el domicilio. Se recomienda evaluarlo con el profesional, porque deja constancia escrita de los pedidos y reclamos.
+## Al migrar de hosting
 
-## Pendientes reales
-
-1. **Condiciones de inscripción, señas, cancelación y devolución.** No está confirmado si existen señas. Se resuelve en la reunión con Gabriela. Es el único pendiente que figura en el texto (Términos, sección 3) y **bloquea la publicación de Términos**.
-2. **Revisión de un profesional matriculado** de ambos documentos, incluido el encuadre de la contratación a distancia.
-3. **Fecha de vigencia:** hoy dice 20/12/2026; al publicar, poner la fecha real (`fecha` en `src/data/legales.ts`).
-4. **Conservación y eliminación de datos (procedimiento interno, no publicado).** La política dice «el tiempo necesario», sin plazos. Falta que Gabriela defina:
-   - dónde quedan las conversaciones y los datos de inscripción (teléfono, planilla, papel);
-   - cuánto tiempo se guardan;
-   - quién los borra;
-   - si se envían a la Cámara Argentina para emitir certificados.
-
-   Si se envían datos a la Cámara, hay que agregarlo a Privacidad (sección 3).
-5. **Hosting definitivo:** al dejar GitHub Pages, actualizar Privacidad (sección 9).
-6. **Menores de edad:** las fotos de posibles menores siguen sin publicarse hasta tener la autorización de su responsable.
-
-## Para publicar
-
-1. Resolver el pendiente 1 en `src/data/legales.ts` y borrar la lista `pendientes` de esa sección.
-2. Hacer revisar ambos textos por un profesional matriculado.
-3. Poner `publicar: true` y la fecha real, y compilar. Al hacerlo:
-   - se quita el aviso de borrador;
-   - aparecen los enlaces en el pie;
-   - las páginas pasan al sitemap;
-   - se aplica la misma regla de indexación que al resto del sitio.
-
-   Privacidad no tiene pendientes en el texto: podría publicarse antes que Términos si el profesional la aprueba.
+Actualizar `alojamiento` en `src/data/legales.ts` y revisar qué datos técnicos registra el nuevo proveedor (Privacidad, sección 9).
