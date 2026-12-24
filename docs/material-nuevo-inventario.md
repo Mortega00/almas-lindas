@@ -88,7 +88,7 @@ Preparación de las copias (`src/assets/egresados/`, fuera del repositorio):
 3. **Manicuría:**
    - El flyer dice «cursos y talleres avalados por la Cámara Argentina».
    - El PDF sólo dice «certificación de la formación».
-   - La ficha no menciona la Cámara hasta confirmarlo.
+   - *Resuelto el 24/12/2026: Gabriela confirmó que el certificado lo otorga la Cámara Argentina. La ficha ya lo informa.*
 4. **Peluquería Integral:** los certificados dicen 96 horas y el programa intensivo suma 108 horas. *Resuelto el 23/12/2026: Integral e Intensivo son dos cursos diferentes y lo publicado está aprobado.*
 5. **Nombre del curso:** los certificados dicen «Colorimetría Capilar – Nivel Inicial» y el sitio, «Colorimetría Inicial».
 6. **Máster en Colorimetría Avanzada:** la fecha cargada (sábado 16, 13 h) es de un posteo anterior y no está en los flyers nuevos.

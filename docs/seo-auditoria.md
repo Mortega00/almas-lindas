@@ -79,7 +79,7 @@ Medido en el celular de 390 px, con red de 1,6 Mbps, 150 ms de latencia y la CPU
 | Dato | Sitio | Google Maps (Perfil de Empresa) |
 | --- | --- | --- |
 | Nombre | Almas Lindas — Estética & Formación | «Almas Lindas Estetica y Formación» (sin tilde) |
-| Dirección | **Sáenz 114**, entre Pellegrini y Alem, Lomas de Zamora (confirmada) | **Antonio Sáenz 122** |
+| Dirección | **Sáenz 114**, entre Pellegrini y Alem, Lomas de Zamora (domicilio oficial, confirmado el 24/12/2026) | **Antonio Sáenz 122** |
 | Teléfono | 11 2873-8528 (WhatsApp) | No figura |
 | Horario | No se publica (sin confirmar) | No figura |
 | Sitio web | — | No figura |
@@ -88,7 +88,7 @@ Medido en el celular de 390 px, con red de 1,6 Mbps, 150 ms de latencia y la CPU
 **Discrepancia de dirección.**
 - Es el principal riesgo de SEO local: buscadores y asistentes cruzan fuentes, y una dirección distinta resta confianza.
 - Hay que corregirla en el Perfil de Empresa, junto con el teléfono, el sitio y el horario si se confirma.
-- Hay que unificar cómo se escribe la calle («Sáenz» o «Antonio Sáenz») en todos los canales.
+- Hay que escribirla igual en todos los canales: «Sáenz 114, entre Pellegrini y Alem, Lomas de Zamora».
 - El Perfil de Empresa **no se modificó**: hace falta la autorización de Gabriela.
 
 ### Limitaciones conocidas

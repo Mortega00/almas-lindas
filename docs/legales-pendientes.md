@@ -20,7 +20,7 @@ Editar el texto en `src/data/legales.ts`, actualizar su fecha en `vigencia` y pu
 | Nombre comercial | Almas Lindas — Estética & Formación |
 | Titular | Gabriela Gisela Coronel |
 | CUIT | 27-36532642-3 |
-| Dirección comercial | Sáenz 114, Lomas de Zamora, Buenos Aires, Argentina |
+| Dirección comercial | Sáenz 114, Lomas de Zamora, Buenos Aires, Argentina (entre Pellegrini y Alem; confirmada el 24/12/2026) |
 | WhatsApp (canal oficial) | +54 9 11 2873-8528 |
 | Instagram | @almas__lindas |
 | Correo comercial | No hay. No se inventó ninguno |

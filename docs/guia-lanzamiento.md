@@ -77,7 +77,7 @@ También conviene mantener el sitio de GitHub Pages publicado unas semanas, con 
    - Importar la propiedad desde Search Console o verificar por DNS, y enviar el sitemap.
    - Bing alimenta las respuestas de Microsoft Copilot.
 10. **Google Maps e Instagram.** Con la clienta:
-    - corregir la dirección del Perfil de Empresa (hoy figura «Antonio Sáenz 122»; la confirmada es Sáenz 114, entre Pellegrini y Alem);
+    - corregir la dirección del Perfil de Empresa (hoy figura «Antonio Sáenz 122»; la oficial es Sáenz 114, entre Pellegrini y Alem);
     - cargar el sitio web, el teléfono y el horario si se confirma;
     - poner el enlace del sitio en la biografía de Instagram.
 11. **Verificación posterior al lanzamiento.**

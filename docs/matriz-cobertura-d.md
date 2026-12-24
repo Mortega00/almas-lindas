@@ -46,7 +46,7 @@ Todas las capacitaciones son presenciales, en el salón.
 | Máster en Colorimetría Avanzada | 11 módulos | Cámara Argentina, con la evaluación final (**docente actual**) | colorimetria-formula-balanza (fotograma real) | Fórmula con balanza |
 | **Colorimetría para Barberos** | 4 módulos completos | Cámara Argentina, con el examen final | colorimetria-barberia-platinado (real) | — |
 | Cosmetología Inicial | 4 bloques | Cámara Argentina | cosmetologia-radiofrecuencia (real) | radiofrecuencia (3,7 s) + aparatología facial (5 s) |
-| Manicuría Inicial | 6 módulos | Sin mencionar la Cámara (**aval a confirmar**) | manicuria (Unsplash aprobada, sin rótulo) | — |
+| Manicuría Inicial | 6 módulos | Cámara Argentina (confirmado el 24/12) | manicuria (Unsplash aprobada, sin rótulo) | — |
 | Taller de Tratamientos Capilares | 4 módulos | Cámara Argentina | tratamientos-capilares-resultado-lacio (real, completa) + resultados capilares y comparación antes/después | — |
 | Taller de Alisado Fotónico Láser | 2 bloques | Cámara Argentina, según el programa | alisado-fotonico-aplicacion (fotograma real) + alisado-fotonico-equipo-salon | Aplicación con luz |
 | Taller de Cejas | 2 bloques | Cámara Argentina | servicio-cejas-laminado (real, baja resolución) | — |
@@ -66,7 +66,7 @@ El detalle está en `pendientes-reunion-gabriela.md`. No se cambió ningún dato
 | Barbería Nivel 1 | El flyer dice «Miércoles 7», pero el 7/1/2027 es jueves | Nada: las fechas no se publican |
 | Colorimetría para Barberos | Resuelto el 23/12: el programa dice «sin conocimientos previos» y ningún documento lo contradice | Los requisitos del programa |
 | Alisado Fotónico Láser | Gabriela dice «dos días»; el PDF dice 6 h (2 de teoría y 4 de práctica) | «6 horas», sin decir cuántas jornadas |
-| Manicuría | El flyer dice «avalados por la Cámara»; el programa no | Sin mencionar la Cámara |
+| Manicuría | Resuelto el 24/12: Gabriela confirmó que el certificado lo otorga la Cámara Argentina | El certificado de la Cámara |
 | Peluquería | Resuelto el 23/12: Integral e Intensivo son dos cursos diferentes | La carga horaria de cada uno, aprobada |
 | Colorimetría Inicial | El certificado dice «Colorimetría Capilar – Nivel Inicial» | «Colorimetría Inicial» |
 | Máster | La docente actual no está confirmada | No se nombra a ninguna docente |

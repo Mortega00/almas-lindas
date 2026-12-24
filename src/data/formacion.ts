@@ -679,14 +679,15 @@ export const capacitaciones: Capacitacion[] = [
         ],
       },
     ],
-    incluye: ['Formación presencial', 'Material de estudio', 'Demostraciones y prácticas guiadas', 'Acompañamiento docente', 'Certificación de la formación'],
-    // El programa dice "Certificación de la formación" sin nombrar el aval: no se afirma el de la Cámara hasta confirmarlo.
-    certificada: false,
+    incluye: ['Formación presencial', 'Material de estudio', 'Demostraciones y prácticas guiadas', 'Acompañamiento docente', 'Certificado otorgado por la Cámara Argentina'],
+    // Confirmado por Gabriela el 24/12/2026 (el programa sólo dice «Certificación de la formación»).
+    certificada: true,
+    certificacionDetalle: 'Certificado otorgado por la Cámara Argentina para la Formación Profesional y la Capacitación Laboral, según las condiciones del programa.',
     programaCompleto: true,
     relacionados: ['cosmetologia-inicial', 'taller-de-cejas'],
     seo: {
       titulo: 'Curso de Manicuría Inicial en Lomas de Zamora',
-      descripcion: 'Curso presencial de Manicuría Inicial en Lomas de Zamora: uña natural, esmaltado semipermanente y kapping gel. 2 meses, una clase por semana.',
+      descripcion: 'Curso presencial de Manicuría Inicial en Lomas de Zamora: uña natural, esmaltado semipermanente y kapping gel. 2 meses, una clase por semana, con certificado.',
     },
   },
   // ——— TALLERES ———

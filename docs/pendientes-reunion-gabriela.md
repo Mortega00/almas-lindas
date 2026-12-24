@@ -1,21 +1,18 @@
 # Estado del proyecto y pendientes
 
-Actualizado el 23/12/2026. **Gabriela aprobó el diseño, las funcionalidades y los documentos legales.** El sitio está listo para la entrega en https://mortega00.github.io/almas-lindas/ (dominio temporal, con `noindex`).
+Actualizado el 24/12/2026. **Gabriela aprobó el diseño, las funcionalidades y los documentos legales.** El sitio está listo para la entrega en https://mortega00.github.io/almas-lindas/ (dominio temporal, con `noindex`).
 
 El número entre corchetes identifica cada punto y no indica prioridad.
 
 ## Pendiente de confirmar
-- **[6]** **Aval del certificado de Manicuría Inicial.** Confirmar si cuenta con el aval de la Cámara Argentina.
-  - El flyer lleva el logo de la Cámara y el sello «cursos y talleres avalados por la Cámara Argentina».
-  - El programa solo menciona «certificación de la formación».
-  - Mientras tanto la ficha no menciona a la Cámara. El resto del contenido académico no cambia.
+Nada: Gabriela confirmó los últimos datos el 24/12/2026.
 
 ## Acciones del lanzamiento
 Ninguna se inició. Todas necesitan autorización expresa (`guia-lanzamiento.md`).
 - **[29]** **Dominio y hosting.** Elegirlos y registrarlos a nombre de Almas Lindas. No se compró ni contrató nada.
 - **[34]** **Hosting en Privacidad.** Al migrar, actualizar `alojamiento` y la fecha de `vigencia` en `src/data/legales.ts`, y revisar qué datos técnicos registra el nuevo proveedor.
 - **[15]** **Indexación.** El sitio sigue con `noindex` hasta que se autorice.
-- **[13]** y **[30]** **Google Maps.** El perfil figura como «Antonio Sáenz 122» y la dirección confirmada es Sáenz 114, entre Pellegrini y Alem. Autorizar la corrección y la carga de teléfono y sitio.
+- **[13]** y **[30]** **Google Maps.** El perfil figura como «Antonio Sáenz 122» y la dirección oficial es Sáenz 114, entre Pellegrini y Alem (confirmada el 24/12/2026). Autorizar la corrección y la carga de teléfono y sitio.
 
 ## Registro interno: datos que el sitio no afirma
 No son pendientes de la entrega ni hay que volver a consultarlos. Se anotan para no publicarlos por error si más adelante se amplía el contenido.
@@ -28,6 +25,10 @@ No son pendientes de la entrega ni hay que volver a consultarlos. Se anotan para
 - **[18]** y **[24]** Videos faciales: solo se publican tramos sin el rostro completo. Para usar el resto (18–30 s del video del 18/12) hace falta la autorización de la clienta.
 - **[19]** Fotograma del video `1905.49`: se muestra como resultado, sin decir si fue un servicio o una práctica.
 - **[27]** robots.txt no autoriza el entrenamiento de IA (`geo-aeo.md`).
+
+## Confirmado por Gabriela (24/12/2026)
+- **[6]** **Certificado de Manicuría Inicial:** lo otorga la Cámara Argentina para la Formación Profesional y la Capacitación Laboral. La ficha y sus datos estructurados ya lo informan.
+- **Domicilio comercial oficial:** Sáenz 114, entre Pellegrini y Alem, Lomas de Zamora. Es el que ya mostraba el sitio. Falta corregir Google Maps ([13] y [30]).
 
 ## Resuelto en el cierre (23/12/2026)
 - **[21]** **Términos y Privacidad:** aprobados por Gabriela y vigentes desde el 23/12/2026, con enlaces en el pie. No tuvieron revisión jurídica profesional (`legales-pendientes.md`).
