@@ -151,3 +151,15 @@ Son 5 archivos webp de 1536 px, sin EXIF ni C2PA.
 | `15.33.41` | Hero 4 (`4-color`) |
 | `15.33.45` | `peluqueria-practica-modelo`: foto de Peluquería Integral |
 | `15.33.37` | `peluqueria-lavado-tecnica`: foto de Peluquería Intensivo |
+
+## Material del 21/12/2026 (publicado el 24/12/2026)
+Autorización de publicación confirmada el 24/12/2026 para las dos piezas. Llegaron con el nombre de WhatsApp.
+
+| Archivo | Contenido | Uso |
+|---|---|---|
+| `WhatsApp Video 2026-12-21 at 10.33.39.mp4` (el «1000667310» del pedido; 352×624, 15 s) | Collage fijo: antes y después de la primera sesión de aclaramiento de axilas, con rótulos y adhesivos | `axilas-antes`, `axilas-despues` |
+| `WhatsApp Image 2026-12-21 at 10.33.41.jpeg` (el «1000667313» del pedido; 900×1600) | Collage de tres sesiones de un tratamiento corporal, misma persona | `corporal-sesion-1`, `-2`, `-3` |
+
+- **Proceso:** `docs/material/recortar-corporal.py`. Recorte, promedio de fotogramas idénticos y ampliación Lanczos ×3. Sin IA, filtros ni retoques; sin metadatos.
+- **Límite de calidad:** los recortes reales miden 197×119 px (axilas) y 237×317 px (sesiones). Se muestran chicos a propósito. Con las fotos originales de cámara se verían más nítidos.
+- **Dónde aparecen:** ficha de cada tratamiento, resultados de Estética corporal y Nosotros → Trabajos y prácticas → Resultados.

@@ -64,6 +64,12 @@ export const defs = {
   'cejas-laminado-detalle': { alt: 'Cejas peinadas y fijadas, vistas de cerca sobre la camilla', verificar: true },
   'labios-antes': { alt: 'Labios antes del tratamiento', verificar: true },
   'labios-despues': { alt: 'Los mismos labios después: más hidratados y con brillo', verificar: true },
+  // Material del 21/12/2026 (publicación autorizada el 24/12/2026). Recortes sin retoques: docs/material/recortar-corporal.py
+  'axilas-antes': { alt: 'Axila antes del tratamiento de aclaramiento', verificar: true },
+  'axilas-despues': { alt: 'La misma axila después de la primera sesión de aclaramiento', verificar: true },
+  'corporal-sesion-1': { alt: 'Abdomen de perfil en la sesión 1 del tratamiento corporal', verificar: true },
+  'corporal-sesion-2': { alt: 'La misma persona, de perfil, en la sesión 2 del tratamiento corporal', verificar: true },
+  'corporal-sesion-3': { alt: 'La misma persona, de perfil, en la sesión 3 del tratamiento corporal', verificar: true },
   'fachada-saenz-114': { alt: 'Frente de Almas Lindas en Sáenz 114, con el cartel de cursos y talleres avalados' },
   // Ilustrativas (Unsplash)
   'facial-brocha': { alt: 'Esteticista aplicando una máscara facial con pincel', ilustrativa: unsplash('Kimia Kazemi', 'Xxs9WvkUPLo') },

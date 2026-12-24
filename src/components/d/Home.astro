@@ -18,6 +18,7 @@ const r = rutasOp('D');
 // Mientras carga, sin JS, con movimiento reducido, con ahorro de datos o si el video falla, queda el primer fotograma fijo.
 import posterEsc from '../../assets/hero-video/poster-esc.jpg';
 import posterCel from '../../assets/hero-video/poster-cel.jpg';
+import logoMarca from '../../assets/marca/logo-almas-lindas.png';
 const srcset = async (src: ImageMetadata, ws: number[], format: 'avif' | 'webp' | 'jpg') =>
   (await Promise.all(ws.filter((w) => w <= src.width).concat(src.width < Math.min(...ws) ? [src.width] : []).map(async (w) => `${(await getImage({ src, width: w, format, quality: 72 })).src} ${w}w`))).join(', ');
 const poster = {
@@ -25,10 +26,13 @@ const poster = {
   celAvif: await srcset(posterCel, [540], 'avif'), celWebp: await srcset(posterCel, [540], 'webp'),
   fallback: (await getImage({ src: posterEsc, width: 1280, format: 'jpg', quality: 72 })).src,
 };
+/* Firma del cierre en el celular: el logo original va por encima del video, centrado por CSS en el espacio libre entre el
+   encabezado y el título. Grabado en el video quedaba recortado en algunas pantallas. En escritorio sigue dentro del video. */
+const firma = { src: (await getImage({ src: logoMarca, width: 344, format: 'webp', quality: 86 })).src, srcset: `${(await getImage({ src: logoMarca, width: 344, format: 'webp', quality: 86 })).src} 2x, ${(await getImage({ src: logoMarca, width: 516, format: 'webp', quality: 86 })).src} 3x` };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const videoHero = {
   esc: { webm: `${base}/video/hero/hero-esc.webm`, mp4: `${base}/video/hero/hero-esc.mp4` },
-  cel: { webm: `${base}/video/hero/hero-cel.webm`, mp4: `${base}/video/hero/hero-cel.mp4` },
+  cel: { webm: `${base}/video/hero/hero-cel-3.webm`, mp4: `${base}/video/hero/hero-cel-3.mp4` },
 };
 const alumnos = negocio.alumnosFormados;
 const estetica = [
@@ -56,6 +60,7 @@ const formacion = [
     <video class="d-hero-video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="d-hero-velo" aria-hidden="true"></div>
+  <div class="d-hero-firma" data-hero-firma aria-hidden="true"><img src={firma.src} srcset={firma.srcset} alt="" width="172" height="172" loading="lazy" decoding="async" /></div>
   <div class="wrap d-hero-txt">
     <h1 class="d-h1" id="d-hero-t">Estética y formación <em>profesional</em></h1>
     <p class="d-lead">Vení a cuidarte o a aprender un oficio con práctica real. Te esperamos en nuestro salón de Lomas de Zamora.</p>
@@ -200,6 +205,11 @@ const formacion = [
       decidir();
     };
     video.addEventListener('playing', () => { caja.classList.add('is-video'); pausa.hidden = false; }, { once: false });
+    // Celular: el logo aparece sobre el fondo ciruela del cierre (20,2 a 24,6 s) y se va antes de la vuelta a la primera escena
+    const firma = document.querySelector<HTMLElement>('[data-hero-firma]');
+    const firmar = () => firma?.classList.toggle('is-on', cel.matches && video.currentTime >= 20.2 && video.currentTime < 23.5);
+    video.addEventListener('timeupdate', firmar);
+    video.addEventListener('emptied', firmar);
     video.addEventListener('error', () => { caja.classList.remove('is-video'); pausa.hidden = true; });
     pausa.addEventListener('click', () => {
       pausado = !pausado;
@@ -263,6 +273,7 @@ const formacion = [
   .d-hero-velo { position: absolute; inset: 0; z-index: -1; background:
       linear-gradient(180deg, rgba(46, 29, 40, .28) 0%, rgba(46, 29, 40, 0) 22%, rgba(46, 29, 40, .5) 46%, rgba(46, 29, 40, .9) 72%, var(--d-ciruela-2) 100%); }
   .d-hero-txt { padding-block: var(--s-8) var(--s-6); }
+  .d-hero-firma { display: none; }
   .d-hero .d-h1 { color: #fffdfd; font-size: clamp(2.4rem, 1.2rem + 5vw, 3.5rem); max-width: 14ch; margin-bottom: var(--s-4); text-wrap: balance; text-shadow: 0 1px 24px rgba(30, 18, 26, .35); }
   .d-hero .d-h1 em { color: var(--d-acento-oscuro); }
   .d-hero .d-lead { color: #f4e9ee; max-width: 34ch; margin-bottom: var(--s-6); }
@@ -283,12 +294,18 @@ const formacion = [
   .d-hero-pausa .i-play, .d-hero-pausa[data-pausado='true'] .i-pausa { display: none; }
   .d-hero-pausa[data-pausado='true'] .i-play { display: inline; }
   @media (max-width: 699px) {
+    /* La firma ocupa exactamente el espacio libre entre el encabezado y el título: el margen negativo compensa el aire de arriba del texto */
+    .d-hero { flex-direction: column; align-items: stretch; }
+    .d-hero-firma { display: block; position: relative; flex: 1 1 0; min-height: 0; margin-bottom: calc(-1 * var(--s-8)); opacity: 0; pointer-events: none; transition: opacity .8s cubic-bezier(.4, 0, .2, 1); background: radial-gradient(circle closest-side at 50% 50%, rgba(96, 52, 68, .5) 30%, rgba(96, 52, 68, 0) 100%); }
+    .d-hero-firma.is-on { opacity: 1; transition-duration: 1.2s; }
+    .d-hero-firma img { position: absolute; top: 50%; left: 50%; width: auto; height: min(72%, 172px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+    .d-hero-txt { position: relative; flex: none; }
     .d-hero-pausa { top: var(--s-4); bottom: auto; padding: 0; width: 40px; justify-content: center; }
     .d-hero-pausa-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .d-hero-pausa-ic { box-shadow: none; }
   }
   @media (max-width: 479px) {
-    .d-hero .btn-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .d-hero .btn-row { display: grid; align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .d-hero .btn-row .btn { justify-content: center; padding-inline: .8em; white-space: normal; text-align: center; line-height: 1.2; }
   }
   @media (max-width: 359px) { .d-hero .btn-row { grid-template-columns: 1fr; } }

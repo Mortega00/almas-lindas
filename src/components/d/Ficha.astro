@@ -285,6 +285,16 @@ const vertical = principal.height > principal.width;
   .d-fi-datos dt { display: flex; align-items: center; gap: .45em; font-size: var(--t-xs); color: var(--muted); }
   .d-fi-datos dt :global(svg) { width: 15px; height: 15px; color: var(--magenta); }
   .d-fi-datos dd { margin: .3em 0 0; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  @media (max-width: 699px) {
+    .d-migas { align-items: center; margin-block: calc(-1 * var(--s-3)) var(--s-3); }
+    .d-migas a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  /* Dos columnas parejas en el celular: si queda un dato solo, ocupa el renglón entero (sin casillero vacío) */
+  @media (max-width: 519px) {
+    .d-fi-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .d-fi-datos div { padding: var(--s-4); }
+    .d-fi-datos div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
   @media (min-width: 960px) {
     .d-fi-hero-in { grid-template-columns: 1.05fr .95fr; gap: var(--s-8); }
     .d-fi-foto { aspect-ratio: 4 / 4.2; }
@@ -373,6 +383,7 @@ const vertical = principal.height > principal.width;
     .d-fi-extra--videos li.d-fi-extra-video { grid-column: auto; }
   }
   @media (max-width: 699px) {
+    .d-fi-extra li.d-fi-extra-video { width: 100%; max-width: 340px; justify-self: center; }
     .d-fi-extra--videos li.d-fi-extra-video { grid-column: auto; max-width: none; }
     .d-fi-extra--videos li.d-foto { grid-column: 1 / -1; }
   }

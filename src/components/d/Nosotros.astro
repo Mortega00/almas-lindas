@@ -107,6 +107,7 @@ const metodo = [
   .d-n-fachada .d-pie a { color: var(--magenta); }
   .d-n-video { width: min(300px, 78%); justify-self: center; }
   .d-n-video-t { margin: 0 0 var(--s-3); font-family: var(--f-display); font-size: var(--t-xl); color: var(--ink); }
+  @media (max-width: 599px) { .d-n-video { width: min(360px, 100%); } }
   @media (min-width: 900px) {
     .d-n-local-in--1 { grid-template-columns: 1fr minmax(240px, 300px); column-gap: var(--s-7); align-items: center; }
     .d-n-local-in--2 { grid-template-columns: 1fr minmax(200px, 260px) minmax(200px, 260px); column-gap: var(--s-6); align-items: center; }

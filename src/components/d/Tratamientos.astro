@@ -9,7 +9,8 @@ import Foto from '../Foto.astro';
 import Icon from '../Icon.astro';
 import Ampliable from './Ampliable.astro';
 import AntesDespues from './AntesDespues.astro';
-import { resultadosCategoria, comparacionCategoria, fotoServicio, esProcedimiento } from '../../data/trabajos';
+import Evolucion from './Evolucion.astro';
+import { resultadoServicio, resultadosCategoria, comparacionCategoria, fotoServicio, esProcedimiento } from '../../data/trabajos';
 import { categoriasServicios } from '../../data/servicios';
 import { fotoCategoriaD as fotoCategoria, esReferencia } from '../../data/fotos';
 import { waLink, mensajes } from '../../lib/whatsapp';
@@ -67,6 +68,11 @@ const ancha = (id: string) => id === 'cejas';
                 {fotoServicio[s.id] && (
                   <div class="d-foto d-t-sfoto" data-visor-grupo><Ampliable id={fotoServicio[s.id]} pie={s.nombre} sizes="(min-width: 760px) 30vw, 90vw" widths={[400, 800]} /></div>
                 )}
+                {[resultadoServicio(s.id)].map((x) => x?.tipo === 'evolucion' ? (
+                  <Evolucion fotos={x.fotos} titulo={x.t} texto={x.d} sizes="(min-width: 960px) 200px, (min-width: 600px) 28vw, 70vw" />
+                ) : x?.tipo === 'comparacion' ? (
+                  <AntesDespues class="d-t-scomp" antes={x.antes} despues={x.despues} pie={x.t} modo={x.modo} sizes="(min-width: 760px) 420px, 88vw" />
+                ) : null)}
                 <p class="d-t-label">Qué incluye</p>
                 <p>{s.incluye}</p>
                 {s.beneficios.length > 0 && (<ul class="d-t-ben">{s.beneficios.map((b) => <li>{b}</li>)}</ul>)}
@@ -84,7 +90,9 @@ const ancha = (id: string) => id === 'cejas';
           <ul class={`d-t-resul-grid d-t-resul-grid--${c.id}`} data-visor-grupo>
             {resultadosCategoria(c.id).map((x, j) => (
               <li class:list={[{ 'd-t-resul-alto': x.tipo === 'comparacion' && x.modo === 'par' }]} data-r="up" style={`--i:${j % 3}`}>
-                {x.tipo === 'comparacion' ? (
+                {x.tipo === 'evolucion' ? (
+                  <Evolucion fotos={x.fotos} titulo={x.t} texto={x.d} />
+                ) : x.tipo === 'comparacion' ? (
                   <AntesDespues antes={x.antes} despues={x.despues} pie={x.t} modo={x.modo} sizes="(min-width: 960px) 30vw, 92vw" />
                 ) : (
                   <figure class="d-t-resul-foto">
@@ -162,7 +170,7 @@ const ancha = (id: string) => id === 'cejas';
   .d-barra { margin-bottom: 0; }
   .d-t-barra { scroll-margin-top: var(--header-h); }
   /* En celular la barra ocupa dos líneas: no queda fija para no robar pantalla a las tarjetas */
-  @media (max-width: 599px) { .d-t-barra { position: static; } }
+  @media (max-width: 599px) { .d-t-barra { position: static; border-bottom: 0; padding-bottom: 0; } }
   /* Las cinco áreas entran completas: se acomodan en dos líneas si hace falta, sin desplazamiento lateral */
   .d-t-fila { flex-wrap: wrap; overflow: visible; }
   .d-t-fila .d-chip { min-height: 42px; padding: 0 1em; }
@@ -232,6 +240,11 @@ const ancha = (id: string) => id === 'cejas';
   /* Facial: fotogramas de un video de baja resolución; se muestran chicos para que no pierdan nitidez */
   .d-t-resul-grid.d-t-resul-grid--facial { grid-template-columns: repeat(2, minmax(0, 300px)); gap: var(--s-4); }
   .d-t-resul-grid--facial .d-foto { aspect-ratio: 3 / 4; }
+  /* Corporal: la secuencia de tres sesiones y, al lado, la comparación de axilas (material de baja resolución, sin agrandar) */
+  @media (min-width: 600px) { .d-t-resul-grid.d-t-resul-grid--corporal { grid-template-columns: 1fr; } .d-t-resul-grid--corporal :global(.d-ad) { max-width: 420px; } }
+  @media (min-width: 960px) { .d-t-resul-grid.d-t-resul-grid--corporal { grid-template-columns: 2fr 1fr; gap: var(--s-7); } }
+  .d-t-det :global(.d-ev) { margin-bottom: var(--s-4); }
+  .d-t-det :global(.d-t-scomp) { width: min(100%, 420px); margin-bottom: var(--s-2); }
   .d-t-sfoto { width: min(100%, 420px); aspect-ratio: 819 / 337; margin-bottom: var(--s-2); }
 
   .d-t-pie { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); font-size: var(--t-sm); color: var(--muted); }

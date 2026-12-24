@@ -100,7 +100,8 @@ Fondo ambiental y decorativo del inicio de D. **Es material de bancos de stock: 
   - El logo aparece con un fundido de 1,2 s, queda unos 2 s y se desvanece en 0,8 s. Después hay un fundido de 1,2 s hacia el primer cuadro de la escena 1, así el bucle no se corta.
   - Ubicación: a la derecha en escritorio (centro en 880×360, 200 px) y arriba en celular (270×150, 190 px), fuera de la zona de textos. Se midió en 11 tamaños de pantalla, de 320×568 a 1920×1080.
   - Script: `docs/hero/montar-cierre.sh`. La versión anterior, sin cierre, está en `respaldo/hero-v1/`.
-- Archivos: `hero-esc.webm` (VP9, 1,61 MB), `hero-esc.mp4` (H.264, 2,01 MB), `hero-cel.webm` (1,56 MB), `hero-cel.mp4` (1,66 MB). 25,8 s, 24 cuadros por segundo, sin audio, sin metadatos, `faststart`. Portadas: `src/assets/hero-video/poster-esc.jpg` y `poster-cel.jpg` (primer cuadro de cada versión).
+- Archivos: `hero-esc.webm` (VP9, 1,61 MB), `hero-esc.mp4` (H.264, 2,01 MB), `hero-cel-3.webm` (1,44 MB), `hero-cel-3.mp4` (1,71 MB). 25,8 s, 24 cuadros por segundo, sin audio, sin metadatos, `faststart`. Portadas: `src/assets/hero-video/poster-esc.jpg` y `poster-cel.jpg` (primer cuadro de cada versión).
+- Celular (24/12/2026): el video va sin el logo grabado (`docs/hero/montar-cel-sinlogo.sh`). El logo original se superpone por CSS entre el encabezado y el título, entre los segundos 20,2 y 23,5. Escritorio no cambió.
 - Comportamiento: se carga después del evento `load`, sólo la versión del tamaño de pantalla; no se carga con movimiento reducido, ahorro de datos o conexión 2G (queda la portada); se pausa fuera de pantalla o con la pestaña oculta; botón «Pausar video» accesible con teclado.
 
 ## Fotos de alumnas y alumnos con su certificado (`src/assets/egresados`)

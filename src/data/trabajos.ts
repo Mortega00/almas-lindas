@@ -12,7 +12,16 @@ import { hay, type FotoId } from './fotos';
 
 export type ItemTrabajo =
   | { tipo: 'foto'; id: FotoId; t: string; position?: string; inicio?: boolean; alto?: boolean }
-  | { tipo: 'comparacion'; antes: FotoId; despues: FotoId; t: string; modo: 'deslizador' | 'par'; inicio?: boolean; alto?: boolean };
+  | { tipo: 'comparacion'; antes: FotoId; despues: FotoId; t: string; modo: 'deslizador' | 'par'; inicio?: boolean; alto?: boolean; chica?: boolean }
+  | { tipo: 'evolucion'; fotos: FotoId[]; t: string; d: string; inicio?: false; alto?: false };
+
+// `chica`: material de baja resolución, no se agranda a dos columnas para que no pierda nitidez.
+const axilas: ItemTrabajo = { tipo: 'comparacion', antes: 'axilas-antes', despues: 'axilas-despues', t: 'Aclaramiento de axilas: antes y después de la primera sesión', modo: 'deslizador', chica: true };
+const evolucionCorporal: ItemTrabajo = {
+  tipo: 'evolucion', fotos: ['corporal-sesion-1', 'corporal-sesion-2', 'corporal-sesion-3'],
+  t: 'Evolución del tratamiento corporal',
+  d: 'Te compartimos el seguimiento de un tratamiento realizado en nuestro salón a lo largo de tres sesiones.',
+};
 
 const resultadosTodos: ItemTrabajo[] = [
   { tipo: 'comparacion', antes: 'cejas-1-antes', despues: 'cejas-1-despues', t: 'Cejas peinadas y con más presencia', modo: 'deslizador' },
@@ -26,6 +35,8 @@ const resultadosTodos: ItemTrabajo[] = [
   { tipo: 'comparacion', antes: 'capilar-alisado-antes', despues: 'capilar-alisado-despues', t: 'De ondas con frizz a un lacio con brillo', modo: 'deslizador', inicio: true },
   { tipo: 'foto', id: 'barberia-fade-terminacion', t: 'Degradado con terminación prolija', position: '50% 30%', inicio: true },
   { tipo: 'foto', id: 'colorimetria-barberia-platinado', t: 'Platinado en un corte masculino', position: '50% 35%', inicio: true },
+  evolucionCorporal,
+  axilas,
   { tipo: 'foto', id: 'servicio-capilar-resultado', t: 'Largo y lacio, con reflejos cobrizos', position: '50% 35%' },
 ];
 
@@ -41,7 +52,7 @@ const momentosTodos: ItemTrabajo[] = [
   { tipo: 'foto', id: 'facial-cabezal-frente', t: 'Aparatología facial en el gabinete, con guantes y gel' },
 ];
 
-const disponible = (x: ItemTrabajo) => (x.tipo === 'foto' ? hay(x.id) : hay(x.antes) && hay(x.despues));
+const disponible = (x: ItemTrabajo) => (x.tipo === 'foto' ? hay(x.id) : x.tipo === 'evolucion' ? x.fotos.every(hay) : hay(x.antes) && hay(x.despues));
 export const resultados = resultadosTodos.filter(disponible);
 export const momentos = momentosTodos.filter(disponible);
 
@@ -62,6 +73,7 @@ const porCategoria: Record<string, ItemTrabajo[]> = {
     { tipo: 'foto', id: 'capilar-resultado-lacio-oscuro', t: 'Lacio profundo, con brillo de punta a punta', position: '50% 30%' },
     { tipo: 'foto', id: 'capilar-resultado-castano-brillo', t: 'Castaño largo, lacio y luminoso', position: '50% 30%' },
   ],
+  corporal: [evolucionCorporal, axilas],
 };
 export const resultadosCategoria = (id: string) => (porCategoria[id] ?? []).filter(disponible);
 /** Áreas cuyo bloque muestra el procedimiento y no resultados terminados. */
@@ -77,4 +89,10 @@ export const comparacionCategoria = (id: string) => { const x = ladoCategoria[id
 export const fotoServicio: Record<string, FotoId> = {
   'diseno-perfilado': 'servicio-cejas-perfilado',
   'brow-lamination': 'servicio-cejas-laminado',
+};
+
+/** Resultado real que se muestra dentro de la ficha de un tratamiento puntual. */
+export const resultadoServicio = (id: string): ItemTrabajo | undefined => {
+  const x = ({ 'aclaramiento-axilas': axilas, 'reductor-corporal': evolucionCorporal } as Record<string, ItemTrabajo>)[id];
+  return x && disponible(x) ? x : undefined;
 };

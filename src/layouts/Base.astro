@@ -109,10 +109,42 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         );
         document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
       }
-      // El WhatsApp flotante se oculta cuando el footer (que ya tiene su botón) está a la vista
+      // El WhatsApp flotante se oculta cuando el footer (que ya tiene su botón) está a la vista.
+      // En el celular, además, se corre mientras un botón o un control pasa por su esquina: nunca tapa ni queda pegado a otra acción.
       const wa = document.querySelector<HTMLElement>('[data-wa-flotante]');
       const pie = document.querySelector('.site-footer');
-      if (wa && pie) new IntersectionObserver(([e]) => wa.classList.toggle('wa-oculto', e.isIntersecting)).observe(pie);
+      if (wa) {
+        let enPie = false;
+        const debajo = new Set<Element>(), bajoGlobo = new Set<Element>();
+        const aplicar = () => {
+          wa.classList.toggle('wa-oculto', enPie || debajo.size > 0);
+          wa.classList.toggle('wa-sin-globo', bajoGlobo.size > 0); // la invitación espera a no tapar ningún control
+        };
+        if (pie) new IntersectionObserver(([e]) => { enPie = e.isIntersecting; aplicar(); }).observe(pie);
+        const movil = matchMedia('(max-width: 699px)');
+        // Las fotos ampliables quedan afuera: son grandes y siempre hay lugar para tocarlas
+        const controles = document.querySelectorAll('main .btn, main button:not(.d-ampliable):not(.d-eg-foto), main summary, main .d-chip, main .link-arrow, main .d-contacto a, main .d-sub a');
+        let ios: IntersectionObserver[] = [], w = 0, h = 0;
+        const armar = () => {
+          if (innerWidth === w && innerHeight === h) return;
+          w = innerWidth; h = innerHeight;
+          ios.forEach((x) => x.disconnect()); ios = []; debajo.clear(); bajoGlobo.clear();
+          if (movil.matches) {
+            // Esquina del flotante (52 px + 16 de margen) con 24 px de aire arriba y 12 a la izquierda
+            const vigilar = (zona: Set<Element>, alto: number, ancho: number) => {
+              const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? zona.add(e.target) : zona.delete(e.target))); aplicar(); }, { rootMargin: `-${h - alto}px 0px 0px -${Math.max(0, w - ancho)}px` });
+              controles.forEach((c) => io.observe(c));
+              ios.push(io);
+            };
+            vigilar(debajo, 92, 80);
+            vigilar(bajoGlobo, 176, 310);
+          }
+          aplicar();
+        };
+        let t = 0;
+        addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(armar, 150); });
+        armar();
+      }
     </script>
   </body>
 </html>

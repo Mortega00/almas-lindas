@@ -114,3 +114,15 @@ html.op-d { --wrap: 1280px; }
 .op-d .site-footer .f-top a.btn { --bg: #fffdfd; --fg: var(--ink); --bd: var(--d-oro-claro); min-height: 54px; padding-inline: 1.3em 1.7em; font-size: 1rem; }
 .op-d .site-footer .f-top a.btn:hover { --bg: var(--d-oro-luz); --bd: var(--d-oro-vivo); }
 .op-d .site-footer .f-top a.btn:focus-visible { outline-color: var(--d-oro-claro); }
+
+/* ---------- Celular (refinamiento dic. 2026) ----------
+   Áreas táctiles de 44 px, botones apilados del mismo ancho y footer sin el hueco que se reservaba para el flotante. */
+@media (max-width: 699px) {
+  .op-d main .link-arrow { min-height: 44px; }
+  .op-d .site-footer { padding-bottom: var(--s-6); }
+  .op-d .site-footer a:not(.btn) { min-height: 44px; }
+}
+@media (max-width: 479px) {
+  .op-d main .btn-row { display: grid; gap: var(--s-3); }
+  .op-d main .btn-row .btn { justify-content: center; }
+}

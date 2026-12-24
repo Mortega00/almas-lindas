@@ -75,3 +75,6 @@ No son pendientes de la entrega ni hay que volver a consultarlos. Se anotan para
 ## Sin cambios en esta etapa
 - Sin agenda, reservas, pagos, cuentas, panel ni inscripciones online.
 - Sin precios ni documentos originales.
+
+## Refinamiento móvil (24/12/2026)
+- **Opcional:** pedir las fotos originales de cámara del aclaramiento de axilas y de las tres sesiones corporales. Las publicadas salen de collages de baja resolución.

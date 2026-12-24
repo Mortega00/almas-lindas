@@ -8,6 +8,7 @@
  */
 import Ampliable from './Ampliable.astro';
 import AntesDespues from './AntesDespues.astro';
+import Evolucion from './Evolucion.astro';
 import Icon from '../Icon.astro';
 import { foto } from '../../data/fotos';
 import { resultados, momentos, type ItemTrabajo } from '../../data/trabajos';
@@ -19,8 +20,8 @@ const carriles = [
   { k: 'resultados', t: 'Resultados', d: 'Trabajos terminados en nuestro salón, en tratamientos y en las prácticas de los cursos.', items: elegir(resultados) },
   { k: 'momentos', t: 'Momentos', d: 'Así se vive una clase en Almas Lindas: práctica con modelos y una docente al lado.', items: elegir(momentos) },
 ];
-const prop = (x: ItemTrabajo) => { const s = foto(x.tipo === 'foto' ? x.id : x.antes).src; return `${s.width} / ${s.height}`; };
-const ancha = (x: ItemTrabajo) => { if (x.tipo !== 'comparacion') return false; const s = foto(x.antes).src; return s.width / s.height > 1.4; };
+const prop = (x: ItemTrabajo) => { const s = foto(x.tipo === 'foto' ? x.id : x.tipo === 'evolucion' ? x.fotos[0] : x.antes).src; return `${s.width} / ${s.height}`; };
+const ancha = (x: ItemTrabajo) => { if (x.tipo === 'evolucion') return true; if (x.tipo !== 'comparacion' || x.chica) return false; const s = foto(x.antes).src; return s.width / s.height > 1.4; };
 const sizes = breve ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 960px) 30vw, (min-width: 600px) 50vw, 92vw';
 ---
 <section class={`d-sec d-tj d-tj--${modo}`} id="trabajos" aria-labelledby={`${id}-t`} data-tj>
@@ -44,7 +45,9 @@ const sizes = breve ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 960px) 30vw
         <ul class={`d-tj-grid d-tj-grid--${c.k}`} data-visor-grupo>
           {c.items.map((x, j) => (
             <li class:list={[{ 'd-tj-ancha': !breve && ancha(x), 'd-tj-alta': !breve && x.alto }]} data-r="up" style={`--i:${j % 3}`}>
-              {x.tipo === 'comparacion' ? (
+              {x.tipo === 'evolucion' ? (
+                <Evolucion fotos={x.fotos} titulo={x.t} texto={x.d} />
+              ) : x.tipo === 'comparacion' ? (
                 <AntesDespues antes={x.antes} despues={x.despues} pie={x.t} modo={x.modo} sizes={sizes} />
               ) : (
                 <figure>

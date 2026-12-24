@@ -1,0 +1,90 @@
+---
+/**
+ * Seguimiento de un mismo tratamiento en varias sesiones (fotos reales de una misma persona, sin retoques).
+ * Con lugar suficiente: secuencia horizontal. En el celular: carril de fotos grandes que se desliza con el dedo o con los botones.
+ * Cada foto se amplía en el visor compartido y desde ahí se recorren todas.
+ */
+import Ampliable from './Ampliable.astro';
+import { foto, type FotoId } from '../../data/fotos';
+interface Props { fotos: FotoId[]; titulo: string; texto: string; sizes?: string }
+const { fotos, titulo, texto, sizes = '(min-width: 960px) 240px, (min-width: 600px) 30vw, 76vw' } = Astro.props;
+const { width, height } = foto(fotos[0]).src;
+---
+<div class="d-ev" data-ev>
+<div class="d-ev-in">
+  <div class="d-ev-cab">
+    <p class="d-ev-t">{titulo}</p>
+    <p class="d-ev-d">{texto}</p>
+  </div>
+  <ol class="d-ev-carril" data-ev-carril data-visor-grupo aria-label={titulo}>
+    {fotos.map((id, i) => (
+      <li>
+        <figure>
+          <div class="d-foto" style={`aspect-ratio:${width} / ${height}`}><Ampliable id={id} pie={`Sesión ${i + 1} · ${titulo}`} sizes={sizes} widths={[360, 711]} /></div>
+          <figcaption>Sesión {i + 1}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ol>
+  <div class="d-ev-nav" data-ev-nav hidden>
+    <button type="button" class="d-ev-btn" data-ev-prev aria-label="Sesión anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <span class="d-ev-pos" data-ev-pos aria-live="polite">1 de {fotos.length}</span>
+    <button type="button" class="d-ev-btn" data-ev-next aria-label="Sesión siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </div>
+</div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ev]').forEach((ev) => {
+    const carril = ev.querySelector<HTMLElement>('[data-ev-carril]')!;
+    const prev = ev.querySelector<HTMLButtonElement>('[data-ev-prev]')!;
+    const next = ev.querySelector<HTMLButtonElement>('[data-ev-next]')!;
+    const pos = ev.querySelector<HTMLElement>('[data-ev-pos]')!;
+    const n = carril.children.length;
+    ev.querySelector<HTMLElement>('[data-ev-nav]')!.hidden = false;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let actual = 0;
+    const estado = () => {
+      const max = carril.scrollWidth - carril.clientWidth;
+      actual = max > 4 ? Math.round((carril.scrollLeft / max) * (n - 1)) : 0;
+      const t = `${actual + 1} de ${n}`;
+      if (pos.textContent !== t) pos.textContent = t;
+      prev.disabled = actual === 0;
+      next.disabled = actual === n - 1;
+    };
+    const ir = (i: number) => {
+      const max = carril.scrollWidth - carril.clientWidth;
+      carril.scrollTo({ left: (max * Math.max(0, Math.min(n - 1, i))) / (n - 1), behavior: quieto ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => ir(actual - 1));
+    next.addEventListener('click', () => ir(actual + 1));
+    carril.addEventListener('scroll', estado, { passive: true });
+    // La ficha puede estar cerrada al cargar: se vuelve a medir cuando aparece o cambia de ancho
+    new ResizeObserver(estado).observe(carril);
+  });
+</script>
+<style>
+  /* Según el ancho disponible (no el de la pantalla): dentro de una ficha angosta también conviene el carril */
+  .d-ev { container-type: inline-size; width: 100%; min-width: 0; }
+  .d-ev-in { display: grid; gap: var(--s-4); }
+  .d-ev-in > * { min-width: 0; }
+  .d-ev-cab { display: grid; gap: var(--s-1); }
+  .d-ev .d-ev-t { margin: 0; font-family: var(--f-display); font-size: var(--t-lg); font-weight: 440; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+  .d-ev .d-ev-d { margin: 0; font-size: var(--t-sm); line-height: 1.5; color: var(--muted); max-width: 52ch; }
+  .d-ev-carril { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 300px); gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .d-ev-carril::-webkit-scrollbar { display: none; }
+  .d-ev-carril li { min-width: 0; scroll-snap-align: center; }
+  .d-ev-carril li:first-child { scroll-snap-align: start; }
+  .d-ev-carril li:last-child { scroll-snap-align: end; }
+  .d-ev-carril figure { margin: 0; }
+  .d-ev-carril figcaption { margin-top: var(--s-2); font-size: var(--t-sm); font-weight: 500; color: var(--ink); padding-left: var(--s-3); border-left: 1px solid var(--d-oro); }
+  .d-ev-nav { display: flex; align-items: center; gap: var(--s-3); }
+  .d-ev-nav[hidden] { display: none; }
+  .d-ev-pos { min-width: 3.6em; text-align: center; font-size: var(--t-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .d-ev-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .2s var(--ease), opacity .2s; }
+  .d-ev-btn:focus-visible { outline: 2px solid var(--d-oro-hondo); outline-offset: 2px; }
+  .d-ev-btn:disabled { opacity: .35; cursor: default; }
+  @container (min-width: 470px) {
+    .d-ev-carril { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+    .d-ev-nav { display: none; }
+  }
+</style>
