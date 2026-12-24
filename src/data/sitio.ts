@@ -10,8 +10,10 @@ export const sitio = {
   urlBase: `${String(import.meta.env.SITE).replace(/\/$/, '')}${base}`,
   /** Ruta base interna (vacía en el dominio propio). */
   base,
-  /** Imagen para compartir (Open Graph), relativa a la base. */
-  imagenSocial: '/og/almas-lindas-estetica-formacion.jpg',
+  /** Imagen para compartir (logo oficial, docs/marca/imagen-compartir.py), relativa a la base. Si cambia, cambiar también el nombre. */
+  imagenSocial: '/og/almas-lindas-logo.jpg',
+  /** Foto real del salón para los datos estructurados del negocio. */
+  imagenNegocio: '/og/almas-lindas-estetica-formacion.jpg',
   /**
    * Rastreadores de IA que usan el contenido para ENTRENAR modelos (no los buscadores).
    * false: robots.txt los bloquea. Es una decisión de Almas Lindas; ver docs/geo-aeo.md.

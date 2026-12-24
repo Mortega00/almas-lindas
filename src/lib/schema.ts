@@ -17,7 +17,7 @@ export function negocioLocal() {
     alternateName: negocio.nombreCompleto,
     description: negocio.descripcion,
     url: `${sitio.urlBase}/`,
-    image: `${sitio.urlBase}${sitio.imagenSocial}`,
+    image: `${sitio.urlBase}${sitio.imagenNegocio}`,
     telephone: negocio.whatsapp.e164,
     address: {
       '@type': 'PostalAddress',

@@ -25,7 +25,7 @@ Fecha: 20/12/2026.
 | Indexabilidad | `noindex, nofollow, noarchive` en todas las páginas hasta que se autorice el lanzamiento. En producción será `index, follow, max-image-preview:large`. |
 | Enlaces internos | 23 URL revisadas, 0 rotas. Ningún enlace lleva al antiguo selector. |
 | Textos alternativos | Todas las imágenes tienen `alt`; las decorativas, vacío. |
-| Open Graph | Título, descripción, URL, imagen de 1200×630 con URL absoluta (`public/og/almas-lindas-estetica-formacion.jpg`: firma, título y foto real del salón) y `twitter:card`. Cada página y cada ficha de curso o taller tiene título y descripción propios. Los tratamientos comparten una sola página. Si se cambia la imagen, cambiar también el nombre: WhatsApp y Facebook guardan la anterior. |
+| Open Graph | Título, descripción, URL, imagen de 1200×630 con URL absoluta (`public/og/almas-lindas-logo.jpg`: logo circular original centrado, generado con `docs/marca/imagen-compartir.py`) y etiquetas de Twitter Cards (`src/components/Compartir.astro`). Cada página y cada ficha de curso o taller tiene título y descripción propios. Los tratamientos comparten una sola página. Si se cambia la imagen, cambiar también el nombre: WhatsApp y Facebook guardan la anterior. |
 | Favicon | `favicon.ico`, PNG de 32 px y `apple-touch-icon` (180 px, fondo blanco sólido porque iOS pinta de negro las transparencias), con el logo circular original. |
 | 404 | Propia, con el diseño del sitio y enlaces al inicio, tratamientos, formación y contacto. Responde 404. |
 | Lighthouse (celular, inicio) | Accesibilidad 100, Buenas prácticas 100. SEO 66: la única falla es el `noindex`, que es intencional. |

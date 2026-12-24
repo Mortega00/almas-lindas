@@ -9,6 +9,7 @@ import { capacitaciones } from '../../data/formacion';
 import { legales } from '../../data/legales';
 import { u } from '../../lib/rutas';
 import { sitio } from '../../data/sitio';
+import Compartir from '../../components/Compartir.astro';
 export function getStaticPaths() {
   const rutas = ['', 'formacion', 'nosotros', 'tratamientos', ...capacitaciones.map((c) => `formacion/${c.slug}`), ...legales.map((l) => l.slug)];
   return ['A', 'B', 'C', 'D'].flatMap((op) => rutas.map((r) => ({ params: { antigua: `opcion${op}`, ruta: r || undefined }, props: { destino: r ? `/${r}/` : '/' } })));
@@ -25,6 +26,7 @@ const canonica = `${sitio.urlBase}${destino}`;
     <title>Almas Lindas</title>
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href={canonica} />
+    <Compartir titulo="Almas Lindas" descripcion="Almas Lindas — Estética y formación profesional en Lomas de Zamora." url={canonica} />
     <script is:inline define:vars={{ href }}>location.replace(href + location.search + location.hash);</script>
     <meta http-equiv="refresh" content={`0; url=${href}`} />
     <link rel="icon" href={u('/favicon.ico')} sizes="48x48" />

@@ -7,6 +7,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
 import WaFlotante from '../components/WaFlotante.astro';
+import Compartir from '../components/Compartir.astro';
 import type { ContextoWa } from '../lib/whatsapp';
 import { u, type Op } from '../lib/rutas';
 import { sitio } from '../data/sitio';
@@ -31,7 +32,6 @@ const esD = true;
 const tituloPagina = tituloSeo ?? `${title} · Almas Lindas`;
 const ruta = sitio.base && Astro.url.pathname.startsWith(sitio.base) ? Astro.url.pathname.slice(sitio.base.length) : Astro.url.pathname;
 const canonica = `${sitio.urlBase}${ruta || '/'}`;
-const imagenSocial = `${sitio.urlBase}${sitio.imagenSocial}`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
@@ -45,17 +45,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {esD && (
       <>
         <link rel="canonical" href={canonica} />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="es_AR" />
-        <meta property="og:site_name" content="Almas Lindas" />
-        <meta property="og:title" content={tituloPagina} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={canonica} />
-        <meta property="og:image" content={imagenSocial} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Almas Lindas — Estética y formación profesional" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <Compartir titulo={tituloPagina} descripcion={description} url={canonica} />
         {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
       </>
     )}
